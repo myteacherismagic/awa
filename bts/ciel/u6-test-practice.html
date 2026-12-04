@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 6 – Technology and Working Practices · Test practice</title>
+<style>
+:root{--navy:#16324F;--teal:#2E6F9E;--red:#A83232;--ok:#2E7D4F;--grey:#F4F6F7;--line:#D5DCE1;--warn:#FFF7D6;--warnb:#E0B000;--redp:#FBECEC;--tealp:#E8F1F8}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#1d2a35;background:#fff;line-height:1.5;font-size:16px}
+header{background:var(--navy);color:#fff;padding:18px 16px 14px}
+header .unit{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+header h1{margin:4px 0 2px;font-size:1.35rem;line-height:1.25}
+header p{margin:0;font-size:.9rem;opacity:.9}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px;background:var(--grey);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav button{border:1px solid var(--line);background:#fff;color:var(--navy);padding:7px 11px;border-radius:999px;font-size:.88rem;cursor:pointer;font-weight:600}
+nav button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+main{max-width:860px;margin:0 auto;padding:6px 16px 30px}
+h2{color:var(--navy);font-size:1.3rem;margin:22px 0 8px}
+h3{color:var(--teal);font-size:1.08rem;margin:22px 0 8px;border-bottom:2px solid var(--tealp);padding-bottom:3px}
+.box{background:var(--grey);border-radius:10px;padding:12px 14px;margin:8px 0}
+.box p{margin:6px 0}
+.ex{font-style:italic;color:var(--navy);font-weight:600}
+.x{color:var(--red);font-weight:700}
+.warnm{color:#8A5410;font-weight:700}
+.v{color:var(--ok);font-weight:700}
+.small{font-size:.88rem;color:#4a5865}
+table.t{border-collapse:collapse;width:100%;margin:6px 0;font-size:.95rem}
+table.t td,table.t th{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+table.t th{background:var(--tealp);color:var(--navy)}
+.vs{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0}
+.vs .y,.vs .n{margin:2px 0}
+.vs .tr{font-size:.86rem;font-style:italic;color:#4a5865;margin:0 0 4px 22px}
+.vs .why{font-size:.92rem;color:#3c4a56;margin-top:4px}
+.dist{background:var(--redp);border-left:4px solid var(--red);border-radius:6px;padding:10px 12px;margin:10px 0}
+.dist b.h{color:var(--red)}
+.warn{background:var(--warn);border-left:4px solid var(--warnb);border-radius:6px;padding:10px 12px;margin:10px 0}
+.good{background:var(--tealp);border-left:4px solid var(--teal);border-radius:6px;padding:10px 12px;margin:10px 0}
+.item{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0}
+.q{font-weight:600;margin-bottom:6px}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opts button,.btn{font-size:.95rem;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;text-align:left;color:#1d2a35}
+.opts button.good{border-color:var(--ok);background:#E7F4EC}
+.opts button.bad{border-color:var(--red);background:var(--redp)}
+.btn.p{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:600}
+.btn.n{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:600}
+.btn.g{background:var(--ok);color:#fff;border-color:var(--ok);font-weight:600}
+.btn.r{background:#fff;color:var(--red);border-color:var(--red);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.fb{margin-top:8px;font-size:.94rem}
+.fb p{margin:4px 0}
+.verdict{font-weight:700}
+.verdict.y{color:var(--ok)}.verdict.n{color:var(--red)}
+input[type=text],textarea{width:100%;font-size:1rem;padding:8px 10px;border:1px solid #b9c4cc;border-radius:8px;font-family:inherit}
+textarea{min-height:64px}
+.voc td{padding:6px 8px}
+.voc td.fr{width:46%}
+.voc .en{font-weight:600;color:var(--navy)}
+.voc .note{font-size:.84rem;color:#4a5865;font-weight:400;margin-top:2px}
+.say{border:none;background:var(--tealp);border-radius:999px;cursor:pointer;font-size:.95rem;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.steps button{flex:1 1 140px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px;cursor:pointer;font-weight:600;color:var(--navy);font-size:.9rem}
+.steps button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.card{border:2px solid var(--teal);border-radius:14px;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;cursor:pointer;user-select:none;background:#fff;margin:10px 0}
+.card .big{font-size:1.45rem;font-weight:700;color:var(--navy)}
+.card .hint{font-size:.85rem;color:#6a7884;margin-top:8px}
+.card.back{background:var(--tealp)}
+.prog{height:10px;background:var(--grey);border-radius:6px;overflow:hidden;margin:6px 0}
+.prog div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.choice{border:2px dashed var(--teal);border-radius:12px;padding:12px 14px;margin:14px 0;background:#fff}
+.status{font-size:.86rem;margin:6px 0;color:#4a5865}
+.helpbtns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.modal{position:fixed;inset:0;background:rgba(10,25,40,.55);display:none;align-items:flex-start;justify-content:center;z-index:20;overflow-y:auto;padding:20px 12px}
+.modal.on{display:flex}
+.modal .in{background:#fff;border-radius:12px;max-width:640px;width:100%;padding:16px 18px}
+.modal h3{margin-top:4px}
+.modal li{margin:5px 0}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:9px 14px;border-radius:8px;font-size:.9rem;display:none;z-index:30;max-width:92%}
+.keys{list-style:none;padding:0;margin:6px 0}
+.keys li{margin:3px 0}
+.score{font-size:1.15rem;font-weight:700;color:var(--navy)}
+footer{text-align:center;font-size:.82rem;color:#6a7884;padding:16px;border-top:1px solid var(--line);margin-top:20px}
+@media (max-width:520px){header h1{font-size:1.18rem}.voc td.fr{width:42%}.card .big{font-size:1.25rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="unit">BTS · Unit 6</div>
+  <h1>Technology and Working Practices — Test practice</h1>
+  <p>Génitif · Possessifs · Réfléchi et réciproque · Vocabulaire · Thème</p>
+</header>
+<nav id="tabs"></nav>
+<main id="main"></main>
+<footer>© 2026 Ivan Puig-Otero. Tous droits réservés.</footer>
+
+<div class="modal" id="modal"><div class="in" id="modalIn"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===================== DONNÉES ===================== */
+const GROUPS = ['Nouvelles technologies','Industrie et fabrication','Maintenance et productivité'];
+const VOC = [
+ [0,`la réalité augmentée`,`augmented reality`,[`AR`],``],
+ [0,`la réalité virtuelle`,`virtual reality`,[`VR`],``],
+ [0,`un casque (de réalité virtuelle)`,`a headset`,[],`≠ <i>a helmet</i> (casque de chantier) ≠ <i>headphones</i> (casque audio).`],
+ [0,`des manettes`,`hand controllers`,[`controllers`],``],
+ [0,`une expérience immersive`,`an immersive experience`,[],``],
+ [0,`dans le monde réel`,`in real life`,[`IRL`],`Abréviation courante : <i>IRL</i>.`],
+ [0,`en temps réel`,`in real time`,[],`⚠ Ne pas confondre avec <i>in real life</i>.`],
+ [0,`suivre le mouvement`,`to track motion`,[`to track movement`,`to track movements`],``],
+ [0,`un appareil connecté`,`a connected device`,[],``],
+ [0,`l'Internet des objets`,`the Internet of Things`,[`IoT`,`the IoT`],`Abréviation : <i>IoT</i>. Dans l'industrie : <i>IIoT</i>.`],
+ [0,`un exosquelette`,`an exoskeleton`,[],``],
+ [0,`à distance`,`remotely`,[],`Adverbe. L'adjectif est <i>remote</i> : <i>remote work</i>.`],
+ [1,`la mécanisation`,`mechanisation`,[`mechanization`],`Orthographe US : <i>mechanization</i>.`],
+ [1,`une chaîne de montage`,`an assembly line`,[`a production line`],``],
+ [1,`la production de masse`,`mass production`,[],``],
+ [1,`la numérisation`,`digitisation`,[`digitization`,`digitalisation`,`digitalization`],``],
+ [1,`la fabrication additive`,`additive manufacturing`,[],`C'est le nom technique de l'impression 3D (<i>3D printing</i>).`],
+ [1,`un plan, une épure`,`a blueprint`,[],``],
+ [1,`une couche`,`a layer`,[],`<i>layer by layer</i> : couche par couche.`],
+ [1,`le moulage`,`moulding`,[`molding`],`Orthographe US : <i>molding</i>.`],
+ [1,`le forgeage`,`forging`,[],``],
+ [1,`un procédé`,`a process`,[],``],
+ [1,`une méthode standardisée`,`a standard means`,[],`<i>means</i> a la même forme au singulier et au pluriel.`],
+ [1,`la manutention`,`material handling`,[`materials handling`],``],
+ [1,`un équipement de convoyage`,`conveying equipment`,[],`<i>equipment</i> est indénombrable : <span class="x">✗</span> <i>an equipment</i>, <span class="x">✗</span> <i>equipments</i>.`],
+ [1,`un entrepôt`,`a warehouse`,[],``],
+ [1,`un opérateur de machine`,`a machine operator`,[],`Nom composé : <i>machine</i> reste au singulier.`],
+ [1,`un atelier d'usinage`,`a machining workshop`,[],``],
+ [1,`intégré, embarqué (capteur)`,`embedded`,[],`<i>embedded sensors</i> : des capteurs embarqués.`],
+ [2,`la maintenance prédictive`,`predictive maintenance`,[],``],
+ [2,`un bien, une ressource de l'entreprise`,`an asset`,[],`Tout ce que possède l'entreprise : machines, bâtiments, logiciels…`],
+ [2,`défectueux`,`faulty`,[`defective`],`Adjectif invariable : <i>faulty parts</i>.`],
+ [2,`une panne`,`a breakdown`,[],`Le verbe : <i>to break down</i> (tomber en panne).`],
+ [2,`un temps d'arrêt`,`downtime`,[],`Indénombrable : pas de <i>a</i>.`],
+ [2,`entraver`,`to hamper`,[],``],
+ [2,`se produire`,`to occur`,[`to happen`],`Pas réfléchi en anglais. Prétérit : <i>occurred</i> (deux r).`],
+ [2,`surveiller, contrôler`,`to monitor`,[],``],
+ [2,`un déploiement`,`a rollout`,[`a roll-out`],``],
+ [2,`monter en flèche`,`to skyrocket`,[`to soar`],``],
+ [2,`prospérer`,`to flourish`,[`to thrive`],``],
+ [2,`la charge de travail`,`the workload`,[`workload`,`a workload`],``],
+ [2,`les coûts de main-d'œuvre`,`labour costs`,[`labor costs`],`Orthographe US : <i>labor</i>.`],
+ [2,`chronophage`,`time-consuming`,[],``],
+ [2,`coûteux`,`costly`,[`expensive`],``],
+ [2,`rentable`,`profitable`,[`cost-effective`],``],
+ [2,`un logiciel hébergé dans le cloud`,`cloud-based software`,[`a cloud-based software`],`<i>software</i> est indénombrable : <span class="x">✗</span> <i>softwares</i>.`],
+ [2,`la durabilité (écologique)`,`sustainability`,[],``],
+ [2,`une situation gagnant-gagnant`,`a win-win situation`,[],``],
+ [2,`un arrêt maladie`,`sick leave`,[`a sick leave`],`<i>to be on sick leave</i> : être en arrêt maladie.`],
+ [2,`réaliser des tâches`,`to perform tasks`,[`to carry out tasks`,`to achieve tasks`],``]
+].map(([g,fr,en,alt,note],i)=>({i,g,fr,en,alt,note}));
+
+const G = [
+{ id:'gen', obs:{ex:`Conveying equipment is used to reduce the <b>companies'</b> operational costs.`,fr:`Les équipements de convoyage servent à réduire les coûts d'exploitation des entreprises.`,q:`❓ Que remarques-tu sur l'ordre des mots ? Et où est passée l'apostrophe de <i>companies'</i> ?`,a:`Le <b>possesseur</b> (<i>the companies</i>) vient <b>avant</b> ce qu'il possède (<i>operational costs</i>), et le « de » français disparaît : pas de <i>of</i>. Comme <i>companies</i> est un pluriel en -s, on ajoute <b>seulement une apostrophe</b> après le s.`},
+  ex:{i:`Rewrite using a genitive.`,p:`The tablet of the supervisor is broken.`,a:`The supervisor's tablet is broken.`,e:`Le possesseur (<i>the supervisor</i>) est une personne au singulier : on ajoute <b>'s</b> et on le place avant <i>tablet</i>, qui perd son article.`},
+  t:'Le génitif',
+  rule:`<p><b>En une phrase :</b> le génitif, c'est le « de » de possession… mais à l'envers. On dit d'abord <b>à qui</b>, puis <b>quoi</b>.<br><i>le casque de l'opérateur</i> → <span class="ex">the operator's headset</span></p>
+<p>On l'emploie quand le possesseur est une <b>personne</b>, un <b>animal</b>, un <b>groupe humain</b> (entreprise, équipe, pays), une <b>date ou une durée</b>.</p>
+<table class="t"><tr><th>Possesseur</th><th>Forme</th><th>Exemple</th></tr>
+<tr><td>singulier</td><td>+ <b>'s</b></td><td><span class="ex">the technician's tools</span> (les outils du technicien)</td></tr>
+<tr><td>pluriel en -s</td><td>+ <b>'</b></td><td><span class="ex">the workers' safety</span> (la sécurité des ouvriers)</td></tr>
+<tr><td>pluriel irrégulier</td><td>+ <b>'s</b></td><td><span class="ex">the women's jobs, people's needs</span> (les emplois des femmes, les besoins des gens)</td></tr>
+<tr><td>plusieurs possesseurs, une seule chose</td><td><b>'s</b> sur le dernier</td><td><span class="ex">Tom and Léa's office</span> (le bureau de Tom et Léa)</td></tr>
+<tr><td>temps</td><td>+ <b>'s</b> / <b>'</b></td><td><span class="ex">today's meeting, an hour's drive, two days' work</span> (la réunion d'aujourd'hui, une heure de route, deux jours de travail)</td></tr>
+<tr><td>lieu sous-entendu</td><td>+ <b>'s</b></td><td><span class="ex">at the doctor's</span> (= chez le médecin)</td></tr></table>`,
+  vs:[
+   [`Tom's laptop`,`the Tom's laptop`,`Le nom possédé n'a jamais d'article. Dans <i>the company's warehouse</i>, le <i>the</i> appartient à <i>company</i>, pas à <i>warehouse</i>.`,`l'ordinateur portable de Tom`],
+   [`the workers' helmets`,`the workers's helmets`,`Pluriel en -s : on ajoute seulement l'apostrophe.`,`les casques des ouvriers`],
+   [`the women's jobs`,`the womens' jobs`,`<i>women</i> est déjà un pluriel (sans -s) : on ajoute <b>'s</b>, comme au singulier.`,`les emplois des femmes`],
+   [`today's meeting`,`the meeting of today`,`Avec un mot de temps (<i>today, yesterday, next week</i>), l'anglais emploie le génitif.`,`la réunion d'aujourd'hui`],
+   [`the safety rules`,`the safety's rules`,`<i>safety</i> ne possède rien : ce n'est ni une personne ni un groupe. On fait un <b>nom composé</b> : le premier nom joue le rôle d'un adjectif.`,`les règles de sécurité`],
+   [`Tom and Léa's office`,`Tom's and Léa's office`,`Un seul bureau pour deux personnes : <b>'s</b> sur le dernier possesseur seulement.`,`le bureau de Tom et Léa`],
+   [`the operator's headset`,`the headset's operator`,`L'ordre est toujours <b>possesseur → objet possédé</b>. <i>the headset's operator</i> voudrait dire « l'opérateur du casque ».`,`le casque de l'opérateur`]
+  ],
+  dist:[
+   `<b class="h">⚠ À distinguer : 's ou s' ?</b><br><span class="ex">the worker's exoskeleton</span> = l'exosquelette d'<b>un</b> ouvrier.<br><span class="ex">the workers' exoskeletons</span> = ceux de <b>plusieurs</b> ouvriers.<br>À l'oral, c'est identique : seule l'écriture fait la différence.`,
+   `<b class="h">⚠ À distinguer : génitif ou nom composé ?</b><br>Une <b>personne ou un groupe</b> possède → génitif : <span class="ex">the manager's office</span>, <span class="ex">the company's profits</span>.<br>Une <b>fonction, une matière, une catégorie</b> → nom composé : <span class="ex">safety rules, labour costs, a steel frame, a machine operator</span>.`,
+   `<b class="h">⚠ À distinguer : le 's du génitif et le 's de <i>is</i></b><br><span class="ex">The company's growing fast.</span> = The company <b>is</b> growing fast.<br><span class="ex">The company's growth</span> = la croissance de l'entreprise (génitif).`
+  ],
+  warn:`<b>⚠ Pour aller plus loin</b><br>• Deux possesseurs, deux choses distinctes : <span class="ex">Tom's and Léa's laptops</span> = chacun son ordinateur.<br>• Possesseur singulier terminé par -s : <span class="ex">the boss's office</span> (on prononce /ˈbɒsɪz/).`,
+  mcq:[
+   {q:`« Le casque de l'opérateur »`,o:[`the operator's headset`,`the headset's operator`,`the operator headset's`],a:0,e:[`Possesseur (operator) + 's, puis objet possédé (headset).`,`Ordre inversé : cela signifie « l'opérateur du casque ».`,`Le 's se place sur le possesseur, jamais sur l'objet possédé.`]},
+   {q:`« Les vestiaires des femmes »`,o:[`the womens' changing rooms`,`the women's changing rooms`,`the woman's changing rooms`],a:1,e:[`<i>women</i> est déjà un pluriel : on n'ajoute pas s'.`,`Pluriel irrégulier (sans -s) + 's.`,`<i>woman</i> = une seule femme.`]},
+   {q:`« La réunion d'aujourd'hui »`,o:[`the meeting of today`,`today meeting`,`today's meeting`],a:2,e:[`Calque du français : l'anglais emploie le génitif avec un mot de temps.`,`Il manque le génitif.`,`Génitif de temps : today + 's.`]},
+   {q:`« Les coûts des entreprises » (plusieurs entreprises)`,o:[`the company's costs`,`the companies' costs`,`the companies's costs`],a:1,e:[`<i>company's</i> = une seule entreprise.`,`Pluriel en -s : on ajoute seulement l'apostrophe.`,`Jamais de 's après un pluriel en -s.`]},
+   {q:`« Le bureau de Tom et Léa » (un seul bureau)`,o:[`Tom and Léa's office`,`Tom's and Léa's office`,`the Tom and Léa's office`],a:0,e:[`Une seule chose pour deux possesseurs : 's sur le dernier.`,`Deux 's = deux choses distinctes : il faudrait alors <i>offices</i>.`,`Pas d'article devant un nom propre au génitif.`]},
+   {q:`« Les règles de sécurité »`,o:[`the safety's rules`,`the safety rules`,`the rules's safety`],a:1,e:[`<i>safety</i> ne possède rien : pas de génitif.`,`Nom composé : <i>safety</i> joue le rôle d'un adjectif.`,`Forme impossible : ordre inversé et 's mal placé.`]},
+   {q:`« Deux jours de travail »`,o:[`two days work`,`two day's work`,`two days' work`],a:2,e:[`Il manque l'apostrophe du génitif de durée.`,`<i>day's</i> = un seul jour.`,`Durée au pluriel en -s : on ajoute seulement l'apostrophe.`]},
+   {q:`Dans « <i>The company's growing fast</i> », le <b>'s</b> signifie…`,o:[`le génitif (possession)`,`<i>is</i> (forme contractée)`,`<i>has</i> (forme contractée)`],a:1,e:[`Aucun nom ne suit <i>company's</i> : ce n'est pas un génitif.`,`<i>The company is growing fast</i> : présent en be + V-ing.`,`<i>has growing</i> n'existe pas.`]}
+  ],
+  tr:[
+   {p:`The headset of the technician is new.`,i:`Rewrite using a genitive.`,acc:[`The technician's headset is new.`],e:`Le possesseur, <i>the technician</i>, est une personne au singulier : on ajoute <b>'s</b> et on le place <b>avant</b> l'objet possédé. Le <i>the</i> reste devant <i>technician</i> ; <i>headset</i> n'a plus d'article.`},
+   {p:`The safety of the workers is essential. (plusieurs ouvriers)`,i:`Rewrite using a genitive.`,acc:[`The workers' safety is essential.`,`Workers' safety is essential.`],e:`<i>workers</i> est un pluriel en -s : on ajoute <b>seulement l'apostrophe</b> (<i>workers'</i>), jamais <i>'s</i> en plus. Comme on parle des ouvriers en général, le <i>the</i> est facultatif.`},
+   {p:`The exoskeletons of the women are lighter.`,i:`Rewrite using a genitive.`,acc:[`The women's exoskeletons are lighter.`],e:`<i>women</i> est un pluriel <b>irrégulier</b> (il ne finit pas par -s) : on ajoute <b>'s</b>, comme au singulier → <i>women's</i>. Jamais <i>womens'</i>.`},
+   {p:`The office of Paul and Emma is on the first floor. (un seul bureau)`,i:`Rewrite using a genitive.`,acc:[`Paul and Emma's office is on the first floor.`],e:`Paul et Emma partagent <b>un seul</b> bureau : on met <b>'s sur le dernier nom seulement</b>. Pas d'article devant des prénoms.`},
+   {p:`The rollout of tomorrow has been postponed.`,i:`Rewrite using a genitive.`,acc:[`Tomorrow's rollout has been postponed.`],e:`<i>tomorrow</i> est un mot de <b>temps</b> : là où le français dit « de demain », l'anglais emploie le génitif → <i>tomorrow's rollout</i>. <i>rollout</i> perd son article.`},
+   {p:`The profits of the company skyrocketed.`,i:`Rewrite using a genitive.`,acc:[`The company's profits skyrocketed.`],e:`Une entreprise est un <b>groupe humain</b> : génitif <i>the company's</i>. Le <i>the</i> reste devant <i>company</i>, <i>profits</i> n'a plus d'article.`}
+  ]
+},
+{ id:'poss', obs:{ex:`Known as an exoskeleton, a wearable robot can multiply <b>its</b> user's strength.`,fr:`Connu sous le nom d'exosquelette, un robot portable peut multiplier la force de <b>son</b> utilisateur.`,q:`❓ « son utilisateur » : pourquoi l'anglais dit-il <i>its</i>, et pas <i>his</i> ni <i>her</i> ?`,a:`Parce que le <b>possesseur</b> est le robot, <b>une chose</b> → <i>its</i>. Que l'utilisateur soit un homme ou une femme ne change rien : en anglais, le possessif dépend du possesseur, jamais de l'objet possédé.`},
+  ex:{i:`Rewrite with a possessive pronoun.`,p:`This toolbox belongs to you.`,a:`This toolbox is yours.`,e:`« elle est à toi » = c'est <b>la tienne</b> → <i>yours</i> : pronom seul, sans article ni apostrophe.`},
+  t:'Les possessifs',
+  rule:`<p><b>En une phrase :</b> en français, <i>son / sa / ses</i> s'accordent avec l'objet. En anglais, le possessif dépend <b>uniquement du possesseur</b>.</p>
+<p><i>Léa a réparé <b>son</b> robot.</i> → <span class="ex">Léa repaired <b>her</b> robot.</span> (Léa = une femme)<br>
+<i>Tom a vérifié <b>sa</b> machine.</i> → <span class="ex">Tom checked <b>his</b> machine.</span> (Tom = un homme)<br>
+<i>L'entreprise a réduit <b>ses</b> coûts.</i> → <span class="ex">The company reduced <b>its</b> costs.</span> (une chose, un groupe)<br>
+<i>Les ouvriers portent <b>leur</b> casque.</i> → <span class="ex">The workers wear <b>their</b> helmets.</span></p>
+<table class="t"><tr><th>Possesseur</th><th>Adjectif + nom</th><th>Pronom seul</th></tr>
+<tr><td>I</td><td><b>my</b> = mon, ma, mes</td><td><b>mine</b> = le mien, la mienne, les miens, les miennes</td></tr>
+<tr><td>you</td><td><b>your</b> = ton, ta, tes / votre, vos</td><td><b>yours</b> = le tien, la tienne… / le vôtre, la vôtre, les vôtres</td></tr>
+<tr><td>he</td><td><b>his</b> = son, sa, ses (à lui)</td><td><b>his</b> = le sien, la sienne, les siens… (à lui)</td></tr>
+<tr><td>she</td><td><b>her</b> = son, sa, ses (à elle)</td><td><b>hers</b> = le sien, la sienne, les siens… (à elle)</td></tr>
+<tr><td>it</td><td><b>its</b> = son, sa, ses (chose, machine, animal, entreprise)</td><td><b>—</b> (pas d'usage : voir l'encadré ci-dessous)</td></tr>
+<tr><td>we</td><td><b>our</b> = notre, nos</td><td><b>ours</b> = le nôtre, la nôtre, les nôtres</td></tr>
+<tr><td>they</td><td><b>their</b> = leur, leurs</td><td><b>theirs</b> = le leur, la leur, les leurs</td></tr></table>
+<p><b>Adjectif ou pronom ?</b> L'adjectif est <b>toujours suivi d'un nom</b> : <span class="ex">This is my tablet.</span> (c'est ma tablette). Le pronom est <b>seul</b>, il remplace le nom : <span class="ex">This tablet is mine.</span> (cette tablette est la mienne).</p>
+<p><b>L'astuce :</b> si en français tu peux mettre <b>le, la, les</b> devant (<i>le mien, la vôtre, les leurs</i>), c'est le pronom. Presque tous les pronoms anglais se terminent par <b>-s</b> (<i>yours, hers, ours, theirs</i>) : seul <i>mine</i> fait exception.</p>
+<p>• Les possessifs sont <b>invariables</b> : <span class="ex">their machines</span>.<br>
+• Le pronom remplace le nom : <span class="ex">This toolbox is mine.</span><br>
+• Devant les <b>parties du corps et les vêtements</b>, l'anglais met un possessif : <span class="ex">He hurt his back. She put on her helmet.</span></p>`,
+  vs:[
+   [`Léa repaired her robot.`,`Léa repaired his robot.`,`« son robot » = le robot de Léa. La possesseuse est une femme → <i>her</i>. <i>his</i> = le robot d'un homme.`,`Léa a réparé son robot.`],
+   [`Tom checked his machine.`,`Tom checked her machine.`,`« sa machine » est féminin en français, mais le possesseur est Tom → <i>his</i>.`,`Tom a vérifié sa machine.`],
+   [`The company reduced its costs.`,`The company reduced it's costs.`,`<i>it's</i> = <i>it is</i>. Le possessif <i>its</i> n'a jamais d'apostrophe.`,`L'entreprise a réduit ses coûts.`],
+   [`This laptop is mine.`,`This laptop is the mine.`,`Un pronom possessif ne prend jamais d'article.`,`Cet ordinateur portable est le mien.`],
+   [`Their exoskeletons are light.`,`Theirs exoskeletons are light.`,`Devant un nom, on emploie l'adjectif <i>their</i> ; <i>theirs</i> s'emploie seul.`,`Leurs exosquelettes sont légers.`],
+   [`The headset is yours.`,`The headset is your's.`,`Aucun pronom possessif ne prend d'apostrophe : <i>yours, hers, ours, theirs</i>.`,`Le casque est le tien (le vôtre).`],
+   [`He hurt his back at work.`,`He hurt the back at work.`,`Parties du corps : l'anglais emploie le possessif, pas l'article.`,`Il s'est fait mal au dos au travail.`],
+   [`a colleague of mine`,`a colleague of me`,`« un de mes collègues » : après <i>of</i>, on emploie le pronom possessif.`,`un de mes collègues`]
+  ],
+  dist:[
+   `<b class="h">⚠ À distinguer : <i>its</i> ≠ <i>it's</i></b><br><span class="ex">its</span> = son / sa / ses (chose, machine, entreprise).<br><span class="ex">it's</span> = <i>it is</i> ou <i>it has</i>.<br>Le test : si tu peux dire « it is », mets l'apostrophe.`,
+   `<b class="h">⚠ À distinguer : <i>their</i> ≠ <i>there</i> ≠ <i>they're</i></b> (même prononciation)<br><span class="ex">their tools</span> (leurs outils) · <span class="ex">over there</span> (là-bas) · <span class="ex">they're ready</span> (= they are).`,
+   `<b class="h">⚠ À distinguer : <i>his</i> ou <i>her</i> ?</b><br>On regarde le <b>possesseur</b>, jamais le genre du nom en français. <i>sa machine</i>, <i>son robot</i> : tout dépend de qui les possède.`,
+   `<b class="h">⚠ À distinguer, déjà en français : <i>votre</i> ≠ <i>la vôtre</i>, <i>notre</i> ≠ <i>le nôtre</i></b><br><b>votre maison</b>, <b>notre usine</b> : adjectif, suivi d'un nom, <b>sans accent</b> → <span class="ex">your house, our factory</span>.<br><b>la vôtre</b>, <b>le nôtre</b> : pronom, seul, avec <b>le / la / les</b> et un <b>accent circonflexe</b> → <span class="ex">yours, ours</span>.<br><i>Cette maison est <b>la vôtre</b>.</i> → <span class="ex">This house is <b>yours</b>.</span>`
+  ],
+  good:`<b>Bon à savoir : pourquoi pas de pronom pour <i>it</i> ?</b><br>En théorie, <i>its</i> pourrait s'employer seul, mais en pratique on ne le fait pas : une chose ou une machine « possède » rarement quelque chose qu'on oppose à ce que possède quelqu'un d'autre. On ne dit donc pas « c'est le sien » en parlant d'un robot. À la place, on <b>répète le nom</b> avec un génitif, ou on emploie <b>its own</b> (le sien propre) :<br><span class="ex">This battery is the robot's.</span> (cette batterie est celle du robot) · <span class="ex">The robot has its own battery.</span> (le robot a sa propre batterie)`,
+  warn:`<b>⚠ Pour aller plus loin</b><br>• Possesseur de genre inconnu : on emploie <i>their</i> au singulier. <span class="ex">Each worker must wear their helmet.</span> (On peut aussi dire <i>his or her helmet</i>.)<br>• En anglais britannique, on entend aussi <i>their</i> pour une entreprise (<i>The company reduced their costs</i>). À l'écrit, <i>its</i> reste le choix le plus sûr.`,
+  mcq:[
+   {q:`« Emma utilise son casque VR. »`,o:[`Emma uses his VR headset.`,`Emma uses her VR headset.`,`Emma uses its VR headset.`],a:1,e:[`<i>his</i> = le casque d'un homme.`,`Emma est la possesseuse → <i>her</i>.`,`<i>its</i> s'emploie pour une chose ou un groupe, pas pour une personne.`]},
+   {q:`« Le robot a terminé sa tâche. »`,o:[`The robot has finished its task.`,`The robot has finished it's task.`,`The robot has finished his task.`],a:0,e:[`Une machine → <i>its</i>, sans apostrophe.`,`<i>it's</i> = it is.`,`Une machine n'est ni masculine ni féminine en anglais.`]},
+   {q:`« Ce n'est pas mon ordinateur, c'est le sien (à elle). »`,o:[`It's not my laptop, it's her.`,`It's not my laptop, it's hers.`,`It's not my laptop, it's her's.`],a:1,e:[`<i>her</i> est un adjectif : il faut un nom après.`,`Pronom possessif féminin : <i>hers</i>.`,`Jamais d'apostrophe dans un pronom possessif.`]},
+   {q:`« Les techniciens et leurs outils »`,o:[`the technicians and their tools`,`the technicians and theirs tools`,`the technicians and they're tools`],a:0,e:[`Adjectif possessif invariable devant un nom.`,`<i>theirs</i> s'emploie seul, jamais devant un nom.`,`<i>they're</i> = they are.`]},
+   {q:`« C'est un de mes collègues. »`,o:[`He's a colleague of me.`,`He's a colleague of mine.`,`He's a colleague of my.`],a:1,e:[`Après <i>of</i>, il faut le pronom possessif.`,`<i>a colleague of mine</i> : la tournure correcte.`,`<i>my</i> doit être suivi d'un nom.`]},
+   {q:`« Il s'est fait mal au dos. »`,o:[`He hurt the back.`,`He hurt his back.`,`He hurt him back.`],a:1,e:[`Parties du corps : possessif obligatoire.`,`Possessif devant la partie du corps.`,`<i>him</i> est un pronom complément, pas un possessif.`]},
+   {q:`« ___ the best conveying equipment on the market. »`,o:[`Its`,`It's`,`Its'`],a:1,e:[`<i>Its</i> est un possessif : il faudrait un nom juste après.`,`On peut dire « It is the best… » → <i>It's</i>.`,`Cette forme n'existe pas.`]},
+   {q:`« Chaque opérateur doit porter son casque de chantier. » (homme ou femme)`,o:[`Each operator must wear their helmet.`,`Each operator must wear its helmet.`,`Each operator must wear theirs helmet.`],a:0,e:[`Possesseur de genre inconnu : <i>their</i> (ou <i>his or her</i>).`,`<i>its</i> ne s'emploie pas pour une personne.`,`<i>theirs</i> ne se met jamais devant un nom.`]}
+  ],
+  tr:[
+   {p:`This tablet belongs to me.`,i:`Rewrite with a possessive pronoun.`,acc:[`This tablet is mine.`],e:`« belongs to me » = elle est à moi = c'est <b>la mienne</b> → <i>mine</i>. C'est un <b>pronom seul</b> (aucun nom après), donc pas <i>my</i>, et jamais d'article : <span class=\"x\">✗</span> <i>the mine</i>.`},
+   {p:`These tools belong to the technicians.`,i:`Rewrite with a possessive pronoun.`,acc:[`These tools are theirs.`],e:`Les possesseurs sont <b>plusieurs</b> (<i>the technicians</i>) → ce sont <b>les leurs</b> = <i>theirs</i>. Pronom seul : ni apostrophe (<span class=\"x\">✗</span> <i>their's</i>) ni article.`},
+   {p:`That headset belongs to Léa.`,i:`Rewrite with a possessive pronoun.`,acc:[`That headset is hers.`],e:`La possesseuse est Léa, une <b>femme</b> → <b>le sien (à elle)</b> = <i>hers</i>. Le -s final fait partie du mot : jamais d'apostrophe (<span class=\"x\">✗</span> <i>her's</i>).`},
+   {p:`The machine broke down: ___ motor was faulty.`,i:`Complete with a possessive.`,acc:[`its`,`The machine broke down: its motor was faulty.`],e:`Le possesseur est <b>la machine</b>, une chose → <i>its</i> (son moteur, à elle). Pas d'apostrophe : <i>it's</i> = <i>it is</i>, et « it is motor » n'a aucun sens.`},
+   {p:`Tom and I share an office. It's ___ office.`,i:`Complete with a possessive.`,acc:[`our`,`It's our office.`],e:`Tom et moi = <b>nous</b>. Le mot est suivi d'un nom (<i>office</i>) : c'est l'<b>adjectif</b> <i>our</i> (notre). <i>ours</i> (le nôtre) ne s'emploie que seul.`},
+   {p:`Mr Smith repaired ___ exoskeleton himself.`,i:`Complete with a possessive.`,acc:[`his`,`Mr Smith repaired his exoskeleton himself.`],e:`Mr Smith est un <b>homme</b> → <i>his</i> (son exosquelette, à lui). En français, « son » ne dit pas si le possesseur est un homme ou une femme ; en anglais, si.`}
+  ]
+},
+{ id:'refl', obs:{ex:`In the IIoT, connected machines send data to <b>each other</b>, and the system monitors <b>itself</b>.`,fr:`Dans l'IIoT, les machines connectées <b>s'</b>envoient des données, et le système <b>se</b> surveille lui-même.`,q:`❓ Le français emploie le même petit mot « se » deux fois. L'anglais emploie-t-il le même mot dans les deux cas ? Pourquoi ?`,a:`Non. Les machines s'envoient des données <b>les unes aux autres</b> : c'est <b>réciproque</b> → <i>each other</i>. Le système se surveille <b>lui-même</b> : c'est <b>réfléchi</b> → <i>itself</i>.`},
+  ex:{i:`Complete.`,p:`She taught ___ to code. (elle-même)`,a:`She taught herself to code.`,e:`« elle-même » : le sujet <i>she</i> agit sur lui-même, sans l'aide de personne → <i>herself</i>.`},
+  t:'Réfléchi et réciproque',
+  rule:`<p><b>En une phrase :</b> <i>-self / -selves</i>, c'est « soi-même » ; <i>each other</i>, c'est « l'un l'autre, mutuellement ».</p>
+<table class="t"><tr><th>Sujet</th><th>Réfléchi</th><th>Sujet</th><th>Réfléchi</th></tr>
+<tr><td>I</td><td><b>myself</b> (moi-même)</td><td>we</td><td><b>ourselves</b> (nous-mêmes)</td></tr>
+<tr><td>you (une personne)</td><td><b>yourself</b> (toi-même, vous-même)</td><td>you (plusieurs)</td><td><b>yourselves</b> (vous-mêmes)</td></tr>
+<tr><td>he / she / it</td><td><b>himself</b> (lui-même) / <b>herself</b> (elle-même) / <b>itself</b> (lui-même, elle-même : une chose)</td><td>they</td><td><b>themselves</b> (eux-mêmes, elles-mêmes)</td></tr>
+<tr><td colspan="2">réciproque</td><td colspan="2"><b>each other</b> / <b>one another</b> (l'un l'autre, les uns les autres, mutuellement)</td></tr></table>
+<p><b>1. Réfléchi</b> (le sujet agit sur lui-même) : <span class="ex">The worker hurt himself. The system protects itself.</span><br>
+<b>2. Insistance</b> (moi-même) : <span class="ex">I repaired it myself.</span><br>
+<b>3. Tout seul</b> : <span class="ex">The robot works by itself.</span><br>
+<b>4. Réciproque</b> (mutuellement) : <span class="ex">The machines send data to each other.</span></p>
+<p><b>Beaucoup de verbes réfléchis en français ne le sont pas en anglais :</b><br>
+se rencontrer → <span class="ex">meet</span> · se sentir → <span class="ex">feel</span> · se produire → <span class="ex">occur</span> · s'améliorer → <span class="ex">improve</span> · se déplacer → <span class="ex">move</span> · se concentrer → <span class="ex">focus</span> · se souvenir → <span class="ex">remember</span> · se demander → <span class="ex">wonder</span> · se détendre → <span class="ex">relax</span> · se disputer → <span class="ex">argue</span> · s'habiller → <span class="ex">dress</span> · se laver → <span class="ex">wash</span></p>`,
+  vs:[
+   [`They met at a trade fair.`,`They met themselves at a trade fair.`,`<i>meet</i> n'est pas réfléchi : « se rencontrer » = <i>meet</i>.`,`Ils se sont rencontrés à un salon professionnel.`],
+   [`A breakdown occurred.`,`A breakdown occurred itself.`,`« se produire » = <i>occur</i>, sans pronom.`,`Une panne s'est produite.`],
+   [`I feel tired after my shift.`,`I feel myself tired after my shift.`,`« se sentir » = <i>feel</i>, sans pronom.`,`Je me sens fatigué(e) après mon service.`],
+   [`The workers help each other.`,`The workers help themselves.`,`<i>each other</i> : ils s'aident mutuellement. <i>themselves</i> : chacun s'aide lui-même… ou « ils se servent » !`,`Les ouvriers s'entraident.`],
+   [`I set up the software myself.`,`I set up the software me.`,`« moi-même » = <i>myself</i>.`,`J'ai installé le logiciel moi-même.`],
+   [`The robot moves by itself.`,`The robot moves by it.`,`« tout seul » = <i>by itself</i>.`,`Le robot se déplace tout seul.`],
+   [`Production has improved.`,`Production has improved itself.`,`« s'améliorer » = <i>improve</i>, sans pronom.`,`La production s'est améliorée.`]
+  ],
+  dist:[
+   `<b class="h">⚠ À distinguer : <i>themselves</i> ≠ <i>each other</i></b><br><span class="ex">They blame themselves.</span> = chacun se reproche quelque chose à lui-même.<br><span class="ex">They blame each other.</span> = ils s'accusent mutuellement.`,
+   `<b class="h">⚠ À distinguer : ne pas traduire « se » automatiquement</b><br>Avant d'ajouter <i>-self</i>, demande-toi si le verbe anglais est réfléchi. <i>meet, feel, occur, improve, move…</i> ne le sont pas.`
+  ],
+  good:`<b>Bon à savoir : <i>one another</i></b><br><span class="ex">The machines communicate with one another.</span> = <i>with each other</i>, dans un registre un peu plus soutenu. Certaines grammaires réservent <i>each other</i> à deux personnes et <i>one another</i> à plus de deux, mais dans l'usage actuel les deux s'emploient indifféremment : <b>les deux sont acceptés</b>.`,
+  warn:`<b>⚠ Pour aller plus loin</b><br><i>enjoy</i> a toujours besoin d'un complément : <span class="ex">We enjoyed ourselves.</span> / <span class="ex">We enjoyed the visit.</span> — <span class="x">✗</span> <i>We enjoyed.</i>`,
+  mcq:[
+   {q:`« Les techniciens se sont rencontrés au salon. »`,o:[`The technicians met themselves at the fair.`,`The technicians met at the fair.`,`The technicians did meet them at the fair.`],a:1,e:[`<i>meet</i> n'est pas réfléchi.`,`« se rencontrer » = <i>meet</i>, sans pronom.`,`<i>them</i> désignerait d'autres personnes.`]},
+   {q:`« Les machines échangent des données entre elles. »`,o:[`with themselves`,`with each other`,`with them`],a:1,e:[`<i>themselves</i> : chacune avec elle-même. Ce n'est pas le sens.`,`Réciproque : <i>with each other</i> (ou <i>with one another</i>).`,`<i>with them</i> = avec d'autres (eux).`]},
+   {q:`« Elle s'est blessée avec une clé. »`,o:[`She hurt herself with a spanner.`,`She hurt her with a spanner.`,`She hurt each other with a spanner.`],a:0,e:[`Sujet = objet : <i>herself</i>.`,`<i>her</i> = une autre femme !`,`<i>each other</i> exige au moins deux personnes.`]},
+   {q:`« Je l'ai installé moi-même. »`,o:[`I installed it me.`,`I installed it myself.`,`I installed it by me.`],a:1,e:[`« moi-même » ne se traduit pas par <i>me</i>.`,`Insistance : <i>myself</i>.`,`« tout seul » se dirait <i>by myself</i>, pas <i>by me</i>.`]},
+   {q:`« Une panne s'est produite hier. »`,o:[`A breakdown occurred itself yesterday.`,`A breakdown occurred yesterday.`,`A breakdown has occurred itself yesterday.`],a:1,e:[`<i>occur</i> n'est pas réfléchi.`,`<i>occur</i> sans pronom, au prétérit (yesterday).`,`Double erreur : pronom en trop, et present perfect impossible avec <i>yesterday</i>.`]},
+   {q:`« Le système se protège. »`,o:[`The system protects itself.`,`The system protects himself.`,`The system protects it.`],a:0,e:[`Une chose → <i>itself</i>.`,`<i>himself</i> = un homme.`,`<i>it</i> = protège autre chose.`]},
+   {q:`« Les opérateurs s'accusent mutuellement de l'erreur. »`,o:[`They blame themselves for the mistake.`,`They blame each other for the mistake.`,`They blame them for the mistake.`],a:1,e:[`<i>themselves</i> : chacun s'accuse lui-même.`,`Mutuellement → <i>each other</i>.`,`<i>them</i> = d'autres personnes.`]},
+   {q:`« Est-ce que vous vous sentez prêts ? »`,o:[`Do you feel yourselves ready?`,`Do you feel ready?`,`Do you feel each other ready?`],a:1,e:[`<i>feel</i> n'est pas réfléchi.`,`« se sentir » = <i>feel</i>, sans pronom.`,`Le sens n'est pas réciproque.`]}
+  ],
+  tr:[
+   {p:`The robot can recharge ___.`,i:`Complete.`,acc:[`itself`,`The robot can recharge itself.`],e:`Le sujet, <i>the robot</i>, agit <b>sur lui-même</b> (il se recharge) : c'est un réfléchi. Pour une chose, on emploie <i>itself</i>.`},
+   {p:`Tom and Léa help ___ every day. (mutuellement)`,i:`Complete.`,acc:[`each other`,`one another`,`Tom and Léa help each other every day.`,`Tom and Léa help one another every day.`],e:`« mutuellement » : Tom aide Léa et Léa aide Tom → réciproque <i>each other</i> (<i>one another</i> est aussi accepté). <i>themselves</i> voudrait dire que chacun s'aide lui-même.`},
+   {p:`We repaired the conveyor belt ___. (nous-mêmes)`,i:`Complete.`,acc:[`ourselves`,`We repaired the conveyor belt ourselves.`],e:`« nous-mêmes » insiste sur le fait que c'est <b>nous</b> qui l'avons fait, sans aide : <i>we</i> → <i>ourselves</i>.`},
+   {p:`They met themselves in the warehouse.`,i:`Correct the mistake.`,acc:[`They met in the warehouse.`,`They met each other in the warehouse.`],e:`« se rencontrer » se dit simplement <i>meet</i> : en anglais, ce verbe <b>n'est pas réfléchi</b>. On supprime <i>themselves</i>.`},
+   {p:`I feel myself confident with this exoskeleton.`,i:`Correct the mistake.`,acc:[`I feel confident with this exoskeleton.`],e:`« se sentir » = <i>feel</i>, <b>sans pronom réfléchi</b> : <i>I feel confident</i>, comme <i>I feel tired</i>.`},
+   {p:`Be careful, you could hurt ___! (à une seule personne)`,i:`Complete.`,acc:[`yourself`,`Be careful, you could hurt yourself!`],e:`On s'adresse à <b>une seule personne</b> (<i>you</i> au singulier) → <i>yourself</i>. À plusieurs personnes, ce serait <i>yourselves</i>.`}
+  ]
+}];
+
+const THEME_TRAPS = [
+ [`Léa checked her tablet.`,`Léa checked his tablet.`,`<b>son / sa / ses</b> : regarde le possesseur → <i>his, her, its, their</i>.`,`Léa a vérifié sa tablette.`],
+ [`the company's warehouse · safety rules`,`the warehouse of the company · the rules of safety`,`« de » de possession → <b>génitif</b> ; « de » de catégorie → <b>nom composé</b>.`,`l'entrepôt de l'entreprise · les règles de sécurité`],
+ [`Exoskeletons protect workers.`,`The exoskeletons protect the workers.`,`Une <b>généralité</b> en anglais : pas d'article. Avec <i>the</i>, on parle de certains exosquelettes précis.`,`Les exosquelettes protègent les ouvriers.`],
+ [`faulty parts`,`faultys parts`,`Les <b>adjectifs sont invariables</b>.`,`des pièces défectueuses`],
+ [`conveying equipment · software`,`a conveying equipment · softwares`,`<b>Indénombrables</b> : <i>equipment, software, downtime</i>. Ni <i>a</i>, ni -s.`,`un équipement de convoyage · un logiciel`],
+ [`The system monitors the workload.`,`The system monitor the workload.`,`Présent simple, 3<sup>e</sup> personne du singulier : <b>-s</b>.`,`Le système surveille la charge de travail.`],
+ [`They meet every week. · They help each other.`,`They meet themselves. · They help themselves.`,`« se » ne se traduit pas toujours ; « entre eux / mutuellement » → <i>each other</i>.`,`Ils se rencontrent chaque semaine. · Ils s'entraident.`],
+ [`Robots enable workers to lift heavy loads.`,`Robots enable to workers to lift…`,`permettre <b>à qqn de</b> faire → <i>enable / allow <b>sb to</b> do</i>.`,`Les robots permettent aux ouvriers de soulever des charges lourdes.`]
+];
+
+const THEME = [
+ {fr:`Le casque de l'opérateur suit ses mouvements en temps réel.`,m:`The operator's headset tracks his movements in real time.`,alt:[`… tracks her / their movements …`,`… tracks his motion …`],
+  k:[{l:`génitif : <i>the operator's headset</i>`,a:[`operator's headset`]},{l:`<i>tracks</i> (3<sup>e</sup> personne : -s)`,a:[`tracks`]},{l:`ses → <i>his</i>, <i>her</i> ou <i>their</i> (selon l'opérateur)`,re:`\\b(his|her|their) (movements|motion|moves)\\b`},{l:`<i>in real time</i> (≠ <i>in real life</i>)`,a:[`in real time`]}]},
+ {fr:`Les exosquelettes permettent aux ouvriers de soulever des charges lourdes.`,m:`Exoskeletons enable workers to lift heavy loads.`,alt:[`Exoskeletons allow workers to lift heavy weights.`],
+  k:[{l:`généralité : <i>Exoskeletons</i> sans <i>the</i>`,re:`^exoskeletons\\b`},{l:`permettre à qqn de → <i>enable / allow workers to</i>`,re:`\\b(enable|allow|help) workers to lift\\b`},{l:`<i>heavy loads / heavy weights</i>`,a:[`heavy loads`,`heavy weights`,`heavy goods`]}]},
+ {fr:`Les machines de l'usine communiquent entre elles grâce à l'Internet des objets.`,m:`The factory's machines communicate with each other thanks to the Internet of Things.`,alt:[`The factory machines communicate with one another thanks to the IoT.`],
+  k:[{l:`génitif ou nom composé : <i>the factory's machines / the factory machines</i>`,a:[`factory's machines`,`factory machines`]},{l:`entre elles → <i>with each other / with one another</i>`,a:[`with each other`,`with one another`]},{l:`<i>thanks to</i>`,a:[`thanks to`]},{l:`<i>the Internet of Things</i> (ou <i>the IoT</i>)`,a:[`internet of things`,`iot`]}]},
+ {fr:`Grâce à la maintenance prédictive, les techniciens réparent les pièces défectueuses avant qu'une panne se produise.`,m:`Thanks to predictive maintenance, technicians repair faulty parts before a breakdown occurs.`,alt:[`… the technicians repair defective parts before a breakdown happens.`],
+  k:[{l:`<i>predictive maintenance</i>, sans article`,re:`\\bthanks to predictive maintenance\\b`},{l:`<i>repair</i> sans -s (sujet pluriel)`,re:`\\btechnicians repair\\b`},{l:`adjectif invariable : <i>faulty parts</i>`,a:[`faulty parts`,`defective parts`]},{l:`<i>before</i> + présent simple : <i>before a breakdown occurs</i>`,re:`\\bbefore a breakdown (occurs|happens)\\b`}]},
+ {fr:`L'entrepôt de l'entreprise utilise un équipement de convoyage pour réduire ses coûts de main-d'œuvre.`,m:`The company's warehouse uses conveying equipment to reduce its labour costs.`,alt:[`… in order to cut its labor costs.`],
+  k:[{l:`génitif : <i>the company's warehouse</i>`,a:[`company's warehouse`]},{l:`indénombrable : <i>uses conveying equipment</i> (sans <i>a</i>)`,re:`\\buses conveying equipment\\b`},{l:`ses (l'entrepôt) → <i>its</i>, sans apostrophe`,re:`\\bits (labour|labor) costs\\b`}]},
+ {fr:`Sans exosquelette, les ouvriers se blessent souvent.`,m:`Without an exoskeleton, workers often hurt themselves.`,alt:[`Without exoskeletons, workers often injure themselves.`],
+  k:[{l:`<i>without an exoskeleton</i> (ou <i>without exoskeletons</i>)`,a:[`without an exoskeleton`,`without exoskeletons`]},{l:`se blesser → <i>hurt / injure themselves</i>`,re:`\\b(hurt|injure) themselves\\b`},{l:`<i>often</i> avant le verbe`,re:`\\boften (hurt|injure)\\b`}]},
+ {fr:`Le logiciel de Tom et Léa surveille la charge de travail de l'équipe.`,m:`Tom and Léa's software monitors the team's workload.`,alt:[],
+  k:[{l:`deux possesseurs : <i>Tom and Léa's software</i>`,a:[`tom and lea's software`]},{l:`<i>monitors</i> (3<sup>e</sup> personne : -s)`,a:[`monitors`]},{l:`génitif : <i>the team's workload</i>`,a:[`team's workload`]}]},
+ {fr:`Ce casque n'est pas le mien : c'est le sien (celui de Léa).`,m:`This headset isn't mine: it's hers.`,alt:[`This headset is not mine, it is hers.`],
+  k:[{l:`<i>mine</i>, sans article`,re:`\\b(isn't|is not) mine\\b`},{l:`<i>hers</i>, sans apostrophe`,re:`\\b(it's|it is) hers\\b`}]},
+ {fr:`La fabrication additive crée des objets couche par couche à partir d'un plan.`,m:`Additive manufacturing creates objects layer by layer from a blueprint.`,alt:[`… based on a blueprint.`],
+  k:[{l:`<i>Additive manufacturing</i>, sans article`,re:`^additive manufacturing\\b`},{l:`<i>creates</i> (3<sup>e</sup> personne : -s)`,a:[`creates`,`makes`,`produces`]},{l:`<i>layer by layer</i>`,a:[`layer by layer`]},{l:`<i>a blueprint</i>`,a:[`a blueprint`]}]},
+ {fr:`Les ventes de l'entreprise ont monté en flèche depuis le déploiement du logiciel.`,m:`The company's sales have skyrocketed since the software rollout.`,alt:[`… since the rollout of the software.`],
+  k:[{l:`génitif : <i>the company's sales</i>`,a:[`company's sales`]},{l:`present perfect : <i>have skyrocketed</i>`,re:`\\bhave (skyrocketed|soared)\\b`},{l:`depuis + point de départ → <i>since</i>`,re:`\\bsince the (software rollout|rollout of the software|software roll out|roll out of the software)\\b`}],
+  tip:`⚠ <b>Défi</b> : « depuis » avec un point de départ → <i>since</i> + present perfect (l'action commence dans le passé et dure encore).`},
+ {fr:`Dans le monde réel, les techniciens ne se rencontrent jamais : ils se parlent grâce à leurs casques.`,m:`In real life, the technicians never meet: they talk to each other through their headsets.`,alt:[`… they speak to one another thanks to their headsets.`],
+  k:[{l:`<i>In real life</i>`,a:[`in real life`]},{l:`<i>never meet</i>, sans pronom réfléchi`,re:`\\bnever meet\\b`,not:`meet themselves`},{l:`se parler → <i>talk to each other</i>`,re:`\\b(talk|speak) (to|with) (each other|one another)\\b`},{l:`<i>their headsets</i>`,a:[`their headsets`]}]},
+ {fr:`Une méthode standardisée serait plus coûteuse et plus chronophage.`,m:`A standard means would be more costly and more time-consuming.`,alt:[`… would be more expensive and more time-consuming.`],
+  k:[{l:`<i>a standard means</i>`,a:[`a standard means`]},{l:`conditionnel : <i>would be</i>`,a:[`would be`]},{l:`<i>more costly / more expensive</i>`,a:[`more costly`,`costlier`,`more expensive`]},{l:`<i>more time-consuming</i>`,a:[`more time consuming`]}]},
+ {fr:`Grâce à la réalité augmentée, la technicienne voit les instructions sur sa tablette.`,m:`Thanks to augmented reality, the technician sees the instructions on her tablet.`,alt:[`… can see the instructions on her tablet.`],
+  k:[{l:`<i>augmented reality</i>, sans article`,re:`\\bthanks to augmented reality\\b`},{l:`<i>sees</i> (3<sup>e</sup> personne : -s) ou <i>can see</i>`,a:[`sees`,`can see`]},{l:`sa (à elle) → <i>her tablet</i>`,a:[`her tablet`]}]},
+ {fr:`En réalité virtuelle, les opérateurs utilisent des manettes pour vivre une expérience immersive.`,m:`In virtual reality, operators use hand controllers to live an immersive experience.`,alt:[`… to have / enjoy an immersive experience.`],
+  k:[{l:`<i>In virtual reality</i>`,a:[`in virtual reality`]},{l:`<i>use</i> sans -s (sujet pluriel)`,re:`\\boperators use\\b`},{l:`<i>hand controllers</i>`,a:[`hand controllers`]},{l:`<i>an immersive experience</i>`,a:[`an immersive experience`]}]},
+ {fr:`Mon appareil connecté me permet de travailler à distance.`,m:`My connected device enables me to work remotely.`,alt:[`My connected device allows me to work remotely.`],
+  k:[{l:`<i>My connected device</i>`,a:[`my connected device`]},{l:`permettre à qqn de → <i>enables / allows me to</i>`,re:`\\b(enables|allows) me to work\\b`},{l:`<i>remotely</i>`,a:[`remotely`]}]},
+ {fr:`La mécanisation a transformé l'industrie au XIX<sup>e</sup> siècle.`,m:`Mechanisation transformed industry in the 19th century.`,alt:[`Mechanization transformed industry in the nineteenth century.`],
+  k:[{l:`<i>Mechanisation</i>, sans article`,re:`^(mechanisation|mechanization)\\b`},{l:`prétérit : <i>transformed</i> (action datée)`,a:[`transformed`]},{l:`<i>in the 19th century</i>`,a:[`in the 19th century`,`in the nineteenth century`]}]},
+ {fr:`La chaîne de montage a permis la production de masse.`,m:`The assembly line made mass production possible.`,alt:[`The assembly line enabled mass production.`],
+  k:[{l:`<i>The assembly line</i>`,a:[`the assembly line`]},{l:`<i>mass production</i>, sans article`,re:`\\b(made|enabled|allowed) mass production\\b`}],
+  tip:`« permettre quelque chose » (sans personne) : <i>make sth possible</i> ou <i>enable sth</i>.`},
+ {fr:`La numérisation de l'usine a pris deux ans.`,m:`The factory's digitisation took two years.`,alt:[`The digitisation of the factory took two years.`],
+  k:[{l:`<i>the factory's digitisation</i> (ou <i>the digitisation of the factory</i>)`,a:[`factory's digitisation`,`factory's digitization`,`digitisation of the factory`,`digitization of the factory`]},{l:`prétérit irrégulier : <i>took</i>`,a:[`took`]},{l:`<i>two years</i>`,a:[`two years`]}]},
+ {fr:`Le moulage et le forgeage sont des procédés plus lents que la fabrication additive.`,m:`Moulding and forging are slower processes than additive manufacturing.`,alt:[`Molding and forging are slower processes than additive manufacturing.`],
+  k:[{l:`<i>Moulding and forging</i>, sans article`,re:`^(moulding|molding) and forging\\b`},{l:`comparatif : <i>slower … than</i>`,re:`\\bslower .*than\\b`},{l:`<i>additive manufacturing</i>, sans article`,re:`\\bthan additive manufacturing\\b`}]},
+ {fr:`Les ouvriers de l'atelier d'usinage portent leurs casques de chantier.`,m:`The workers in the machining workshop wear their helmets.`,alt:[`The machining workshop's workers wear their helmets.`],
+  k:[{l:`<i>the machining workshop</i>`,a:[`machining workshop`,`machining workshop's`]},{l:`<i>wear</i> sans -s (sujet pluriel)`,re:`\\bwear their\\b`},{l:`casque de chantier → <i>helmets</i> (≠ <i>headset</i>)`,a:[`their helmets`]}]},
+ {fr:`L'opératrice de machine vérifie son équipement elle-même.`,m:`The machine operator checks her equipment herself.`,alt:[],
+  k:[{l:`<i>The machine operator</i>`,a:[`machine operator`]},{l:`<i>checks</i> (3<sup>e</sup> personne : -s)`,a:[`checks`]},{l:`son (à elle) → <i>her equipment</i>, sans -s`,a:[`her equipment`]},{l:`elle-même → <i>herself</i>`,a:[`herself`]}]},
+ {fr:`Ces robots sont les nôtres, pas les leurs.`,m:`These robots are ours, not theirs.`,alt:[],
+  k:[{l:`les nôtres → <i>ours</i>, sans article`,re:`\\bare ours\\b`},{l:`les leurs → <i>theirs</i>, sans apostrophe`,a:[`not theirs`]}]},
+ {fr:`Les temps d'arrêt coûtent cher : ils entravent la croissance de l'entreprise.`,m:`Downtime is costly: it hampers the company's growth.`,alt:[`Downtime is expensive: it hampers the company's growth.`],
+  k:[{l:`indénombrable : <i>Downtime is</i> (singulier, sans article)`,re:`^downtime is\\b`},{l:`<i>it hampers</i> (singulier : -s)`,a:[`it hampers`]},{l:`génitif : <i>the company's growth</i>`,a:[`company's growth`]}],
+  tip:`<i>downtime</i> est indénombrable : il se construit au singulier, donc <i>it</i>, et non <i>they</i>.`},
+ {fr:`Le déploiement du nouveau logiciel hébergé dans le cloud a été rapide.`,m:`The rollout of the new cloud-based software was quick.`,alt:[`The new cloud-based software rollout was fast.`],
+  k:[{l:`<i>rollout</i>`,a:[`rollout`,`roll out`]},{l:`<i>cloud-based software</i>, sans -s`,a:[`cloud based software`]},{l:`prétérit : <i>was quick / fast</i>`,re:`\\bwas (quick|fast|rapid)\\b`}]},
+ {fr:`Grâce aux nouvelles machines, l'entreprise prospère et ses bénéfices montent en flèche.`,m:`Thanks to the new machines, the company is flourishing and its profits are skyrocketing.`,alt:[`… the company flourishes and its profits skyrocket.`],
+  k:[{l:`<i>is flourishing</i> ou <i>flourishes</i>`,re:`\\b(is flourishing|flourishes|is thriving|thrives)\\b`},{l:`ses (l'entreprise) → <i>its profits</i>`,a:[`its profits`]},{l:`<i>are skyrocketing</i> ou <i>skyrocket</i>`,re:`\\b(are skyrocketing|skyrocket|are soaring|soar)\\b`}]},
+ {fr:`C'est une situation gagnant-gagnant : les ouvriers sont plus en sécurité et l'entreprise est plus rentable.`,m:`It's a win-win situation: the workers are safer and the company is more profitable.`,alt:[`It is a win-win situation: workers are safer and the company is more profitable.`],
+  k:[{l:`<i>a win-win situation</i>`,a:[`a win win situation`]},{l:`comparatif court : <i>safer</i>`,a:[`safer`]},{l:`comparatif long : <i>more profitable</i>`,a:[`more profitable`,`more cost effective`]}]},
+ {fr:`Paul est en arrêt maladie : il s'est fait mal au dos.`,m:`Paul is on sick leave: he hurt his back.`,alt:[`Paul is on sick leave because he hurt his back.`],
+  k:[{l:`<i>is on sick leave</i>`,a:[`is on sick leave`]},{l:`partie du corps → possessif : <i>his back</i>`,a:[`hurt his back`,`injured his back`]}]},
+ {fr:`Les robots réalisent des tâches répétitives à la place des humains.`,m:`Robots perform repetitive tasks instead of humans.`,alt:[`Robots carry out repetitive tasks instead of humans.`],
+  k:[{l:`généralité : <i>Robots</i>, sans <i>the</i>`,re:`^robots\\b`},{l:`<i>perform / carry out tasks</i>`,re:`\\b(perform|carry out) repetitive tasks\\b`},{l:`<i>instead of humans</i>`,a:[`instead of humans`,`instead of people`]}]},
+ {fr:`Les techniciens et les ingénieurs se font confiance.`,m:`Technicians and engineers trust each other.`,alt:[`… trust one another.`],
+  k:[{l:`généralité : sans <i>the</i>`,re:`^technicians and engineers\\b`},{l:`mutuellement → <i>trust each other</i> (≠ <i>themselves</i>)`,re:`\\btrust (each other|one another)\\b`}]},
+ {fr:`Les exosquelettes facilitent la manutention dans les entrepôts.`,m:`Exoskeletons make material handling easier in warehouses.`,alt:[`Exoskeletons facilitate material handling in warehouses.`],
+  k:[{l:`généralité : <i>Exoskeletons</i>, sans <i>the</i>`,re:`^exoskeletons\\b`},{l:`<i>material handling</i>, sans article`,re:`\\b(make|facilitate) (material|materials) handling\\b`},{l:`<i>in warehouses</i>`,a:[`in warehouses`,`in the warehouses`]}],
+  tip:`« faciliter quelque chose » : <i>make sth easier</i> (ou <i>facilitate sth</i>).`}
+];
+
+/* ===================== OUTILS ===================== */
+const $ = s => document.querySelector(s);
+const el = h => { const d=document.createElement('div'); d.innerHTML=h.trim(); return d.firstElementChild; };
+const norm = s => (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/œ/g,'oe').replace(/[’‘`´]/g,"'").replace(/[-‐–—]/g,' ').replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
+const stripTo = s => s.replace(/^to /,'');
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const mk = (ok) => ok ? '<span class="v">✓</span>' : '<span class="x">✗</span>';
+function vocGrade(ans, w){
+  const a = norm(ans); if(!a) return {pts:0};
+  const cs=[w.en, ...w.alt].map(norm);
+  if(cs.includes(a)) return {pts:1};
+  for(const n of cs){
+    if(/^to /.test(n) && a===n.replace(/^to /,'')) return {pts:0.5, why:'to'};
+    if(/^(a|an|the) /.test(n) && a===n.replace(/^(a|an|the) /,'')) return {pts:0.5, why:'art'};
+  }
+  return {pts:0};
+}
+function vocOk(ans, w){ return vocGrade(ans,w).pts===1; }
+function trOk(ans, acc){ const a=norm(ans); return acc.some(x=>norm(x)===a); }
+function toast(t){ const d=$('#toast'); d.textContent=t; d.style.display='block'; clearTimeout(d._t); d._t=setTimeout(()=>d.style.display='none',3500); }
+
+/* ===================== SON ===================== */
+const TTS = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance!=='undefined';
+let VOICE = null, VOICES_N = 0;
+function pickVoice(){
+  if(!TTS) return;
+  const vs = speechSynthesis.getVoices(); VOICES_N = vs.length;
+  VOICE = vs.find(v=>/^en[-_]GB/i.test(v.lang)) || vs.find(v=>/^en/i.test(v.lang)) || null;
+  document.querySelectorAll('.status.snd').forEach(s=>s.innerHTML=soundStatus());
+}
+if(TTS){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function soundStatus(){
+  if(!TTS) return `🔇 Ton navigateur ne peut pas lire les mots à voix haute. <a href="#" onclick="openHelp('sound');return false">Pourquoi ?</a>`;
+  if(VOICE) return `🔊 Son disponible (voix : ${VOICE.name}). Appuie sur 🔊 à côté d'un mot pour l'entendre.`;
+  if(VOICES_N>0) return `🔇 Aucune voix anglaise trouvée sur cet appareil. <a href="#" onclick="openHelp('sound');return false">Comment en installer une ?</a>`;
+  return `🔊 Appuie sur 🔊 à côté d'un mot pour l'entendre. <a href="#" onclick="openHelp('sound');return false">Je n'entends rien ?</a>`;
+}
+function say(i){
+  if(!TTS){ openHelp('sound'); return; }
+  if(!VOICE) pickVoice();
+  if(!VOICE && VOICES_N>0){ toast('Aucune voix anglaise sur cet appareil : voir l’aide.'); openHelp('sound'); return; }
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(VOC[i].en);
+    if(VOICE){ u.voice = VOICE; u.lang = VOICE.lang; } else u.lang = 'en-GB';
+    u.rate = 0.9; speechSynthesis.speak(u);
+  }catch(e){ openHelp('sound'); }
+}
+const sayBtn = i => `<button class="say" title="Écouter" onclick="event.stopPropagation();say(${i})">🔊</button>`;
+
+/* ===================== AIDE ===================== */
+const HELP = {
+open:`<h3>Je n'arrive pas à ouvrir la page (ou les boutons ne réagissent pas)</h3><p style="background:#e8f1f8;border-left:4px solid #2E6F9E;padding:8px 10px;border-radius:6px"><b>✅ Le plus simple : ouvre le lien en ligne</b> dans le navigateur de ton téléphone ou de ton ordinateur :<br><a href="https://myteacherismagic.github.io/awa/bts/ciel/u6-test-practice.html" target="_blank" rel="noopener" style="word-break:break-all">https://myteacherismagic.github.io/awa/bts/ciel/u6-test-practice.html</a></p><p><b>Tu as reçu le fichier lui-même ?</b> Alors :</p>
+<ul>
+<li><b>Sur smartphone, évite l'aperçu de l'appli Pronote ou ENT.</b> Il affiche souvent la page mais bloque les boutons et le son. Il faut l'ouvrir dans un vrai navigateur.</li>
+<li><b>iPhone :</b> ouvre l'ENT ou Pronote <b>dans Safari</b> (et non dans l'appli), puis touche le fichier : il s'ouvre dans un onglet Safari. L'aperçu de l'appli <i>Fichiers</i> affiche la page mais ne fait pas fonctionner les boutons.</li>
+<li><b>Android :</b> télécharge le fichier, puis dans l'appli <i>Fichiers</i>, fais un appui long sur le fichier → <i>Ouvrir avec</i> → <b>Chrome</b> (ou Firefox).</li>
+<li><b>En dernier recours, et c'est la solution la plus sûre : ton ordinateur</b> (PC ou Mac). Télécharge le fichier et double-clique dessus : il s'ouvre dans Chrome, Edge, Firefox ou Safari.</li>
+</ul>`,
+sound:`<h3>Je n'entends rien</h3>
+<p>Le son ne vient pas d'internet : c'est <b>la voix de synthèse de ton appareil</b> qui lit le mot. Il faut donc qu'une <b>voix anglaise</b> y soit installée.</p>
+<ul>
+<li><b>Vérifie d'abord le volume.</b> Sur iPhone, <b>désactive le mode silencieux</b> : il coupe aussi cette voix.</li>
+<li><b>iPhone / iPad :</b> Réglages → Accessibilité → Contenu énoncé → Voix → Anglais : télécharge une voix.</li>
+<li><b>Android :</b> Paramètres → cherche « Synthèse vocale » → moteur Google → Installer les données vocales → English (UK ou US).</li>
+<li><b>Windows :</b> Paramètres → Heure et langue → Voix (ou Langue et région) → ajoute une voix English (United Kingdom).</li>
+<li><b>Mac :</b> Réglages Système → Accessibilité → Contenu énoncé → Voix du système → Gérer les voix → English.</li>
+<li>Sur ordinateur, <b>Chrome et Edge</b> proposent souvent déjà des voix anglaises : c'est le plus simple.</li>
+<li>Si la page est ouverte dans l'aperçu d'une appli (Pronote, ENT, Fichiers), le son est souvent bloqué : ouvre-la dans un navigateur (voir « Je n'arrive pas à ouvrir la page »).</li>
+</ul>
+<p class="small">Les chemins des menus peuvent varier selon le modèle. Et si rien ne marche, ce n'est pas grave : tout le reste de la page fonctionne. Lis les mots à voix haute toi-même !</p>`
+};
+function openHelp(k){
+  $('#modalIn').innerHTML = HELP[k] + `<div class="row"><button class="btn" onclick="openHelp('${k==='sound'?'open':'sound'}')">${k==='sound'?'Je n’arrive pas à ouvrir la page':'Je n’entends rien'}</button><button class="btn n" onclick="closeHelp()">Fermer</button></div>`;
+  $('#modal').classList.add('on');
+}
+function closeHelp(){ $('#modal').classList.remove('on'); }
+$('#modal').addEventListener('click', e=>{ if(e.target.id==='modal') closeHelp(); });
+const helpBtns = `<div class="helpbtns"><button class="btn" onclick="openHelp('sound')">🔇 Je n'entends rien, pourquoi ?</button><button class="btn" onclick="openHelp('open')">📵 Je n'arrive pas à ouvrir la page, pourquoi ?</button></div>`;
+
+/* ===================== ONGLETS ===================== */
+const TABS = [['intro','Mode d’emploi'], ...G.map(g=>[g.id,g.t]), ['voc','Vocabulaire'], ['theme','Thème']];
+const T = $('#tabs'), M = $('#main');
+TABS.forEach(([id,label])=>{ const b=el(`<button data-id="${id}">${label}</button>`); b.onclick=()=>show(id); T.appendChild(b); });
+function show(id){
+  [...T.children].forEach(b=>b.classList.toggle('on', b.dataset.id===id));
+  M.innerHTML='';
+  if(TTS) speechSynthesis.cancel();
+  if(id==='intro') intro(); else if(id==='voc') vocab(); else if(id==='theme') theme(); else grammar(G.find(g=>g.id===id));
+  window.scrollTo(0,0);
+}
+
+function intro(){
+  M.appendChild(el(`<section><h2>Comment s'entraîner</h2>
+  <div class="box"><p>Cette page couvre l'<b>Unit 6, <i>Technology and Working Practices</i></b>. Le test comporte trois parties :</p>
+  <p>• <b>Grammaire</b> : le génitif, les possessifs, le réfléchi et le réciproque (compléter, transformer, corriger) ;</p>
+  <p>• <b>Vocabulaire</b> : 20 expressions à traduire du <b>français vers l'anglais</b>, choisies parmi les 50 de la liste ;</p>
+  <p>• <b>Thème</b> : quelques phrases courtes à traduire en anglais, qui mélangent le vocabulaire et la grammaire.</p></div>
+  <h3>Méthode</h3>
+  <p>1. Pour chaque point de grammaire, lis la règle et surtout la rubrique <b>« Ceci plutôt que cela »</b> : elle explique pourquoi une forme fonctionne et pas l'autre.</p>
+  <p>2. Fais les <b>QCM</b> : chaque réponse, juste ou fausse, est expliquée. Puis les <b>transformations</b> : écris ta phrase, vérifie, compare avec le modèle.</p>
+  <p>3. En <b>vocabulaire</b>, avance à ton rythme : <b>Découvrir</b> (tu lis et tu écoutes), <b>Mémoriser</b> (cartes à retourner), puis, si tu veux, un <b>QCM</b> plein de pièges, et enfin le <b>test blanc</b>, le seul moment où tu écris.</p>
+  <p>4. Termine par le <b>thème</b> : traduis, vérifie les points clés, puis regarde le modèle.</p>
+  <h3>Un problème ?</h3>
+  <p class="small">La page fonctionne sans connexion internet, de préférence dans un navigateur (Safari, Chrome, Edge, Firefox).</p>
+  ${helpBtns}</section>`));
+}
+
+/* ===================== GRAMMAIRE ===================== */
+function grammar(g){
+  const s = el(`<section><h2>${g.t}</h2></section>`);
+  if(g.obs){ const o = el(`<div><h3>Observe</h3><div class="box"><p class="ex" style="font-size:1.05rem">${g.obs.ex}</p><p class="small"><i>${g.obs.fr}</i></p><p><b>${g.obs.q}</b></p><div class="row"><button class="btn p">Voir la réponse</button></div><div class="fb"></div></div></div>`);
+    o.querySelector('.btn').onclick = function(){ o.querySelector('.fb').innerHTML = `<p>${g.obs.a}</p>`; this.style.display='none'; }; s.appendChild(o); }
+  s.appendChild(el(`<h3>La règle</h3>`)); s.appendChild(el(`<div class="box">${g.rule}</div>`)); s.appendChild(el(`<h3>Ceci plutôt que cela</h3>`));
+  g.vs.forEach(([y,n,w,f])=> s.appendChild(el(`<div class="vs"><div class="y"><span class="v">✓</span> <span class="ex">${y}</span></div>${f?`<div class="tr">${f}</div>`:''}<div class="n"><span class="x">✗</span> <i>${n}</i></div><div class="why">${w}</div></div>`)));
+  g.dist.forEach(d=> s.appendChild(el(`<div class="dist">${d}</div>`)));
+  if(g.good) s.appendChild(el(`<div class="good">${g.good}</div>`));
+  if(g.warn) s.appendChild(el(`<div class="warn">${g.warn}</div>`));
+  s.appendChild(el(`<h3>QCM</h3>`));
+  g.mcq.forEach((m,k)=>{
+    const it = el(`<div class="item"><div class="q">${k+1}. ${m.q}</div><div class="opts"></div><div class="fb"></div></div>`);
+    const O = it.querySelector('.opts'), F = it.querySelector('.fb');
+    m.o.forEach((o,j)=>{ const b=el(`<button>${o}</button>`); b.onclick=()=>{
+      [...O.children].forEach((x,i)=>{ x.classList.remove('good','bad'); if(i===m.a) x.classList.add('good'); });
+      if(j!==m.a) b.classList.add('bad');
+      F.innerHTML = `<div class="verdict ${j===m.a?'y':'n'}">${j===m.a?'✓ Bien vu !':'✗ Pas tout à fait.'}</div><p>${m.e[j]}</p>${j!==m.a?`<p><b>Bonne réponse :</b> ${m.o[m.a]} — ${m.e[m.a]}</p>`:''}`;
+    }; O.appendChild(b); });
+    s.appendChild(it);
+  });
+  s.appendChild(el(`<h3>Transformations</h3>`));
+  if(g.ex) s.appendChild(el(`<div class="good"><b>Exemple résolu</b> · <span class="small">${g.ex.i}</span><br>${g.ex.p} → <span class="ex">${g.ex.a}</span><br><span class="small">${g.ex.e}</span></div>`));
+  g.tr.forEach((t,k)=>{
+    const it = el(`<div class="item"><div class="small">${t.i}</div><div class="q">${k+1}. ${t.p}</div><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="row"><button class="btn p">Vérifier</button><button class="btn">Voir le modèle</button></div><div class="fb"></div></div>`);
+    const inp = it.querySelector('input'), [bv,bm] = it.querySelectorAll('.btn'), F = it.querySelector('.fb');
+    const model = () => `<p><b>Modèle :</b> <span class="ex">${t.acc.reduce((a,b)=>b.length>a.length?b:a)}</span></p><p><b>Pourquoi ?</b> ${t.e}</p>`;
+    bv.onclick = ()=>{ const ok = trOk(inp.value, t.acc); F.innerHTML = `<div class="verdict ${ok?'y':'n'}">${ok?'✓ Correct !':'✗ Pas encore.'}</div><p><b>Pourquoi ?</b> ${t.e}</p>${ok?'':`<p class="small">Corrige ta phrase avec cette explication, puis vérifie à nouveau, ou clique sur « Voir le modèle ».</p>`}`; };
+    bm.onclick = ()=>{ F.innerHTML = model(); };
+    inp.addEventListener('keydown', e=>{ if(e.key==='Enter') bv.onclick(); });
+    s.appendChild(it);
+  });
+  M.appendChild(s);
+}
+
+/* ===================== VOCABULAIRE ===================== */
+let VSTEP = 'disc';
+function vocab(){
+  const s = el(`<section><h2>Vocabulaire</h2>
+  <p class="small">Avance à ton rythme. Tu n'écris qu'à la dernière étape.</p>
+  <div class="steps">
+    <button data-s="disc">1 · Découvrir</button><button data-s="cards">2 · Mémoriser</button>
+    <button data-s="qcm">3 · QCM (facultatif)</button><button data-s="test">4 · Test blanc</button>
+  </div>
+  <div class="status snd">${soundStatus()}</div>
+  <div id="vbody"></div></section>`);
+  s.querySelectorAll('.steps button').forEach(b=> b.onclick=()=>vstep(b.dataset.s));
+  M.appendChild(s); vstep(VSTEP);
+}
+function vstep(st){
+  VSTEP = st;
+  document.querySelectorAll('.steps button').forEach(b=>b.classList.toggle('on', b.dataset.s===st));
+  const B = $('#vbody'); B.innerHTML='';
+  if(TTS) speechSynthesis.cancel();
+  ({disc:vDisc, cards:vCards, qcm:vQcm, test:vTest})[st](B);
+}
+const choicePanel = (txt) => `<div class="choice"><p><b>${txt}</b></p><div class="row">
+  <button class="btn g" onclick="vstep('test')">Je me sens au point → test blanc</button>
+  <button class="btn p" onclick="vstep('qcm')">Je préfère une étape intermédiaire → QCM d'abord</button></div></div>`;
+
+function vDisc(B){
+  B.appendChild(el(`<p>Lis la liste tranquillement, écoute la prononciation, repère les petites notes. <b>Rien à écrire.</b></p>`));
+  GROUPS.forEach((gn,gi)=>{
+    const words = VOC.filter(w=>w.g===gi);
+    const tb = el(`<table class="t voc"><tr><th>Français</th><th>Anglais</th></tr></table>`);
+    words.forEach(w=> tb.appendChild(el(`<table><tr><td class="fr">${w.fr}</td><td><span class="en">${w.en}</span>${sayBtn(w.i)}${w.note?`<div class="note">${w.note}</div>`:''}</td></tr></table>`).querySelector('tr')));
+    B.appendChild(el(`<h3>${gn} (${words.length} mots)</h3>`)); B.appendChild(tb);
+  });
+  B.appendChild(el(`<div class="row"><button class="btn n" onclick="vstep('cards')">Étape suivante : mémoriser avec les cartes →</button></div>`));
+}
+
+let DECK=null;
+let AUTO=true; try{ AUTO = localStorage.getItem('u6_autoplay')!=='off'; }catch(e){}
+function autoBtn(){ return TTS ? `<button class="btn" id="autoT">${AUTO?'🔊 Lecture auto : activée':'🔇 Lecture auto : coupée'}</button>` : ''; }
+function bindAuto(){ const b=$('#autoT'); if(!b) return; b.onclick=()=>{ AUTO=!AUTO; try{localStorage.setItem('u6_autoplay',AUTO?'on':'off');}catch(e){} if(!AUTO && TTS) speechSynthesis.cancel(); b.textContent=AUTO?'🔊 Lecture auto : activée':'🔇 Lecture auto : coupée'; }; }
+function vCards(B){
+  const sel = el(`<div><p>Une carte = un mot en français. <b>Touche la carte</b> pour voir l'anglais, puis dis honnêtement si tu le savais. Les cartes « À revoir » repassent jusqu'à ce que le paquet soit vide.</p>
+  <div class="row" style="margin-bottom:8px">${autoBtn()}</div><label class="small">Paquet : <select id="deckSel" style="font-size:1rem;padding:4px"><option value="all">Les 50 mots</option>${GROUPS.map((g,i)=>`<option value="${i}">${g}</option>`).join('')}</select></label></div>`);
+  B.appendChild(sel); bindAuto();
+  const area = el(`<div id="cardArea"></div>`); B.appendChild(area);
+  B.appendChild(el(choicePanel(`Quand tu veux, choisis la suite :`)));
+  const start = ()=>{ const v=$('#deckSel').value; const list = VOC.filter(w=>v==='all'||w.g==+v); DECK={queue:shuffle(list.map(w=>w.i)), total:list.length, known:0, flipped:false}; drawCard(); };
+  $('#deckSel').onchange = start; start();
+}
+function drawCard(){
+  const A = $('#cardArea'); if(!A) return;
+  const d = DECK, pct = Math.round(100*d.known/d.total);
+  if(!d.queue.length){
+    A.innerHTML = `<div class="prog"><div style="width:100%"></div></div><div class="card back"><div class="big">🎉 Bravo !</div><div class="hint">Tu as vu tout le paquet (${d.total} mots).</div></div><div class="row"><button class="btn" id="again">Recommencer ce paquet</button></div>`;
+    $('#again').onclick = ()=>$('#deckSel').onchange();
+    return;
+  }
+  const w = VOC[d.queue[0]];
+  A.innerHTML = `<div class="small">Sus : <b>${d.known}</b> / ${d.total} · reste à voir : ${d.queue.length}</div><div class="prog"><div style="width:${pct}%"></div></div>
+  <div class="card${d.flipped?' back':''}" id="card">${d.flipped
+    ? `<div class="small">${w.fr}</div><div class="big">${w.en}</div><div>${sayBtn(w.i)}</div>${w.note?`<div class="hint">${w.note}</div>`:''}`
+    : `<div class="big">${w.fr}</div><div class="hint">Touche la carte pour voir l'anglais</div>`}</div>
+  <div class="row">${d.flipped
+    ? `<button class="btn g" id="kn">✓ Je savais</button><button class="btn r" id="rv">↻ À revoir</button>`
+    : `<button class="btn p" id="fl">Retourner la carte</button>`}</div>`;
+  const flip = ()=>{ if(!d.flipped){ d.flipped=true; drawCard(); if(TTS && VOICE && AUTO) say(w.i); } };
+  $('#card').onclick = flip;
+  if($('#fl')) $('#fl').onclick = flip;
+  if($('#kn')) $('#kn').onclick = ()=>{ d.queue.shift(); d.known++; d.flipped=false; drawCard(); };
+  if($('#rv')) $('#rv').onclick = ()=>{ d.queue.push(d.queue.shift()); d.flipped=false; drawCard(); };
+}
+
+const TRAPS = [[["increased reality", "<i>increased</i> = accru, en hausse (prix, ventes) : ce n'est pas le terme technique."], ["augmented realty", "<i>realty</i> = l'immobilier (US) : attention à l'orthographe de <i>reality</i>."]], [["virtuel reality", "orthographe française : en anglais, <i>virtual</i>."], ["visual reality", "<i>visual</i> = visuel : cette technologie n'existe pas."]], [["a helmet", "<i>a helmet</i> = un casque de protection (chantier, moto)."], ["headphones", "<i>headphones</i> = un casque audio."]], [["joysticks", "<i>a joystick</i> = un manche à balai (pilotage, anciennes consoles) : on ne l'emploie pas pour les manettes VR."], ["hand commands", "calque de « commandes » : <i>a command</i> = un ordre."]], [["an immersive experiment", "<i>an experiment</i> = une expérience scientifique, un test en laboratoire."], ["an immersed experience", "<i>immersed</i> = plongé (dans l'eau) : l'adjectif est <i>immersive</i>."]], [["in the world real", "ordre des mots français : en anglais, l'adjectif se place avant le nom."], ["in true life", "calque : <i>true</i> ne s'emploie pas dans cette expression."]], [["in real weather", "<i>weather</i> = le temps qu'il fait (la météo) : faux ami de « temps » !"], ["on real time", "mauvaise préposition : on dit <i>in real time</i>."]], [["to follow the movement", "calque mot à mot : en technique, on dit <i>to track</i> (pister, suivre à la trace)."], ["to trace motion", "<i>to trace</i> = tracer, ou retrouver l'origine de quelque chose."]], [["a connected apparel", "<i>apparel</i> = les vêtements : faux ami."], ["a connected engine", "<i>an engine</i> = un moteur."]], [["the Internet of Objects", "calque : l'expression consacrée est <i>the Internet of Things</i> (IoT)."], ["the Internet of Stuff", "<i>stuff</i> = des trucs, très familier."]], [["an exosqueleton", "orthographe française : en anglais, <i>skeleton</i> s'écrit avec un k."], ["an exoskelet", "forme incomplète : le mot anglais est <i>exoskeleton</i>."]], [["at distance", "calque : <i>at a distance</i> = de loin (regarder de loin), pas « travailler à distance »."], ["distantly", "<i>distantly</i> = de façon distante, froide (une attitude)."]], [["mecanisation", "il manque le h : <i>mechanisation</i>, comme <i>machine</i>."], ["mechanics", "<i>mechanics</i> = la mécanique (la science), ou des mécaniciens."]], [["a mounting chain", "calque mot à mot : <i>a chain</i> = une chaîne en métal."], ["an assembly chain", "<i>a chain</i> = une chaîne (métal, magasins) ; dans l'industrie, on dit <i>line</i>."]], [["massive production", "<i>massive</i> = énorme : l'expression consacrée est <i>mass production</i>."], ["production of mass", "calque : l'anglais met <i>mass</i> devant le nom (nom composé)."]], [["numerisation", "n'existe pas en anglais : <i>digital</i> = numérique."], ["numbering", "<i>numbering</i> = la numérotation."]], [["additive fabrication", "<i>a fabrication</i> = souvent une invention, un mensonge : faux ami."], ["added manufacturing", "<i>added</i> = ajouté : le terme technique est <i>additive</i>."]], [["a plan", "<i>a plan</i> = un projet, un programme : le plan technique d'un objet est <i>a blueprint</i>."], ["a blue print", "en un seul mot : <i>blueprint</i>."]], [["a diaper", "<i>a diaper</i> = une couche pour bébé !"], ["a coat", "<i>a coat</i> = une couche de peinture, ou un manteau."]], [["mould", "<i>a mould</i> = le moule (l'objet), ou la moisissure : le procédé est <i>moulding</i>."], ["melting", "<i>melting</i> = la fonte, le fait de faire fondre."]], [["forgery", "<i>forgery</i> = la contrefaçon, la falsification : faux ami."], ["forge", "<i>a forge</i> = l'atelier du forgeron : le procédé est <i>forging</i>."]], [["a processus", "mot latin ou français : en anglais, <i>a process</i>."], ["a proceeding", "<i>proceedings</i> = une procédure judiciaire."]], [["a standard mean", "sans -s, <i>mean</i> = la moyenne (en maths) : <i>means</i> garde son s au singulier."], ["a standard medium", "<i>a medium</i> = un support, un média."]], [["manutention", "n'existe pas en anglais."], ["maintenance", "<i>maintenance</i> = l'entretien des machines."]], [["a conveying equipment", "<i>equipment</i> est indénombrable : pas de <i>a</i>."], ["conveying equipments", "<i>equipment</i> est indénombrable : jamais de -s."]], [["a deposit", "<i>a deposit</i> = un dépôt d'argent, une caution."], ["an entrepot", "en anglais, <i>entrepôt</i> désigne un port de transit, sens très rare : on dit <i>a warehouse</i>."]], [["a machines operator", "nom composé : le premier nom reste au singulier."], ["an operator of machine", "calque : l'anglais forme un nom composé, <i>machine operator</i>."]], [["a usinage workshop", "<i>usinage</i> n'existe pas en anglais : <i>machining</i>."], ["a machining atelier", "en anglais, <i>atelier</i> désigne un atelier d'artiste : on dit <i>workshop</i>."]], [["embarked", "<i>embarked</i> = embarqué sur un bateau ou dans un avion."], ["onboarded", "<i>onboarded</i> = intégré dans une entreprise (un nouveau salarié)."]], [["preventive maintenance", "<i>preventive</i> = préventive, à dates fixes : ce n'est pas la même chose que prévoir les pannes."], ["predictable maintenance", "<i>predictable</i> = prévisible : l'adjectif technique est <i>predictive</i>."]], [["a good", "<i>goods</i> = des marchandises ; <i>a good</i> seul ne désigne pas un bien de l'entreprise."], ["a resort", "<i>a resort</i> = un lieu de vacances (station balnéaire)."]], [["defected", "<i>to defect</i> = faire défection, déserter : <i>defected</i> n'a pas ce sens."], ["failing", "<i>failing</i> = en train d'échouer, défaillant (santé, entreprise)."]], [["a fail", "n'existe pas comme nom courant : <i>to fail</i> = échouer."], ["a panne", "mot français : il n'existe pas en anglais."]], [["a stop time", "calque : on dit <i>downtime</i>, indénombrable."], ["break time", "<i>break time</i> = la pause, la récréation."]], [["to entrave", "n'existe pas en anglais."], ["to hammer", "<i>to hammer</i> = marteler, enfoncer au marteau : forme proche."]], [["to produce itself", "calque : « se produire » n'est pas réfléchi en anglais."], ["to perform", "<i>to perform</i> = se produire sur scène (un artiste)."]], [["to survey", "<i>to survey</i> = sonder, faire une enquête, examiner."], ["to control", "<i>to control</i> = maîtriser, diriger : « contrôler » au sens de vérifier se dit <i>to check</i> ou <i>to monitor</i>."]], [["an unfolding", "<i>to unfold</i> = déplier, ou se dérouler (un événement)."], ["a roll-on", "<i>a roll-on</i> = un déodorant à bille !"]], [["to arrow up", "calque de « flèche » : n'existe pas."], ["to skydive", "<i>to skydive</i> = faire du parachutisme."]], [["to flower", "<i>to flower</i> = fleurir (une plante) : forme proche."], ["to flush", "<i>to flush</i> = rougir, ou tirer la chasse d'eau."]], [["the work charge", "calque : <i>a charge</i> = des frais, ou une accusation."], ["the workforce", "<i>the workforce</i> = la main-d'œuvre, les effectifs."]], [["hand-work costs", "calque de « main-d'œuvre »."], ["labour coasts", "<i>a coast</i> = une côte (bord de mer) : attention à l'orthographe de <i>costs</i>."]], [["chronophagous", "n'existe pas en anglais courant."], ["time-saving", "<i>time-saving</i> = qui fait gagner du temps : c'est le contraire !"]], [["costy", "n'existe pas : l'adjectif est <i>costly</i>."], ["cheap", "<i>cheap</i> = bon marché : c'est le contraire !"]], [["rentable", "en anglais, <i>rentable</i> = qu'on peut louer (<i>to rent</i> = louer) : faux ami !"], ["beneficial", "<i>beneficial</i> = bénéfique, bon pour quelqu'un ou quelque chose."]], [["cloud-based softwares", "<i>software</i> est indénombrable : jamais de -s."], ["cloud-based logiciel", "<i>logiciel</i> est un mot français : en anglais, <i>software</i>."]], [["durability", "<i>durability</i> = la solidité d'un objet dans le temps : faux ami partiel."], ["sustainment", "n'existe pas dans ce sens : le mot est <i>sustainability</i>."]], [["a winner-winner situation", "calque : l'expression consacrée est <i>win-win</i>."], ["a win-lose situation", "c'est le contraire : l'un gagne, l'autre perd."]], [["a sickness stop", "calque mot à mot."], ["sick pay", "<i>sick pay</i> = les indemnités maladie (l'argent), pas l'arrêt lui-même."]], [["to realise tasks", "<i>to realise</i> = se rendre compte de quelque chose : faux ami."], ["to perform taxes", "<i>taxes</i> = les impôts : attention à l'orthographe de <i>tasks</i>."]]];
+let QZ=null;
+function vQcm(B){
+  B.appendChild(el(`<p>15 mots tirés au hasard : choisis la bonne traduction. Attention, chaque mot cache <b>deux pièges</b> (calque du français, faux ami, forme proche). <b>Toujours rien à écrire.</b></p>`));
+  const area = el(`<div id="qArea"></div>`); B.appendChild(area);
+  const picks = shuffle(VOC).slice(0,15);
+  QZ = {items:picks.map(w=>({w, opts:shuffle([{t:w.en,ok:true},...TRAPS[w.i].map(([t,e])=>({t,e,ok:false}))])})), k:0, score:0, answered:false};
+  drawQ();
+}
+function drawQ(){
+  const A = $('#qArea'); if(!A) return; const z = QZ;
+  if(z.k>=z.items.length){
+    A.innerHTML = `<div class="box"><p class="score">Score : ${z.score} / ${z.items.length}</p><p>${z.score>=12?'Très bien : tu es prêt(e) pour le test blanc.':z.score>=8?'C’est en bonne voie. Repasse un peu les cartes, ou tente le test blanc.':'Repasse par les cartes avant le test blanc : tu progresseras vite.'}</p></div>
+    <div class="row"><button class="btn g" onclick="vstep('test')">Passer au test blanc →</button><button class="btn" onclick="vstep('qcm')">Refaire un QCM</button><button class="btn" onclick="vstep('cards')">Revoir les cartes</button></div>`;
+    return;
+  }
+  const it = z.items[z.k];
+  A.innerHTML = `<div class="small">Question ${z.k+1} / ${z.items.length} · score : ${z.score}</div><div class="prog"><div style="width:${Math.round(100*z.k/z.items.length)}%"></div></div>
+  <div class="item"><div class="q">${it.w.fr}</div><div class="opts" id="qo"></div><div class="fb" id="qf"></div></div>`;
+  const O = $('#qo');
+  it.opts.forEach(o=>{ const b = el(`<button>${o.t}</button>`); b.onclick=()=>{
+    if(z.answered) return; z.answered=true; if(o.ok) z.score++;
+    [...O.children].forEach((x,j)=>{ if(it.opts[j].ok) x.classList.add('good'); });
+    if(!o.ok) b.classList.add('bad');
+    const others = it.opts.filter(x=>!x.ok && x!==o).map(x=>`<li><span class="x">✗</span> <i>${x.t}</i> : ${x.e}</li>`).join('');
+    const head = o.ok ? `<div class="verdict y">✓ Bien vu !</div>` : `<div class="verdict n">✗ C'est le piège !</div><p><i>${o.t}</i> : ${o.e}</p>`;
+    $('#qf').innerHTML = `${head}<p><b>Bonne réponse :</b> <span class="ex">${it.w.en}</span> ${sayBtn(it.w.i)}${it.w.note?` — <span class="small">${it.w.note}</span>`:''}</p><p class="small"><b>${o.ok?'Les deux pièges :':'L’autre piège :'}</b></p><ul class="keys">${others}</ul><div class="row"><button class="btn n" id="qn">Suivant →</button></div>`;
+    $('#qn').onclick = ()=>{ z.k++; z.answered=false; drawQ(); };
+  }; O.appendChild(b); });
+}
+
+function vTest(B){
+  const picks = shuffle(VOC).slice(0,20);
+  B.appendChild(el(`<div class="box"><p><b>Test blanc :</b> 20 expressions tirées au hasard parmi les 50, comme le jour du test. Écris la traduction anglaise, puis clique sur <b>Corriger</b>.</p><p class="small">N'oublie pas <i>to</i> devant les verbes, ni l'article (<i>a, an, the</i>) quand il y en a un : comme au test, un oubli coûte un demi-point (⚠ Presque).</p></div>`));
+  const form = el(`<div></div>`);
+  picks.forEach((w,k)=>{
+    form.appendChild(el(`<div class="item"><div class="q">${k+1}. ${w.fr}</div><input type="text" data-i="${w.i}" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="fb"></div></div>`));
+  });
+  B.appendChild(form);
+  const res = el(`<div></div>`);
+  const row = el(`<div class="row"><button class="btn p" id="corr">Corriger</button><button class="btn" id="redo">Nouveau tirage</button></div>`);
+  B.appendChild(row); B.appendChild(res);
+  $('#corr').onclick = ()=>{
+    let sc=0;
+    form.querySelectorAll('.item').forEach(it=>{
+      const inp = it.querySelector('input'), w = VOC[+inp.dataset.i], g = vocGrade(inp.value, w); sc += g.pts;
+      const safe = inp.value.replace(/</g,'&lt;');
+      it.querySelector('.fb').innerHTML = g.pts===1 ? `${mk(true)} <span class="ex">${w.en}</span> ${sayBtn(w.i)}`
+        : g.pts===0.5 ? `<span class="warnm">⚠ Presque (0,5 / 1)</span> ${safe} → <span class="ex">${w.en}</span> ${sayBtn(w.i)}<div class="small">${g.why==='to'?'Il manque <b>to</b> devant le verbe : au test, tu perdrais un demi-point.':'Il manque l’<b>article</b> : au test, tu perdrais un demi-point.'}</div>`
+        : `${mk(false)} ${inp.value?`<s>${safe}</s> → `:''}<span class="ex">${w.en}</span> ${sayBtn(w.i)}${w.note?`<div class="small">${w.note}</div>`:''}`;
+    });
+    res.innerHTML = `<div class="box"><p class="score">Score : ${String(sc).replace('.',',')} / 20</p><p>${sc>=16?'Excellent !':sc>=12?'Bien : revois les mots en rouge.':'Repasse par les cartes, puis retente un tirage.'}</p></div>`;
+    res.scrollIntoView({behavior:'smooth', block:'center'});
+  };
+  $('#redo').onclick = ()=>vstep('test');
+}
+
+/* ===================== THÈME ===================== */
+function theme(){
+  const s = el(`<section><h2>Thème</h2><p>Traduis chaque phrase en anglais. <b>Vérifier</b> contrôle les points clés ; <b>Voir le modèle</b> affiche une traduction possible. D'autres traductions peuvent être justes !</p>
+  <h3>Les pièges du thème</h3></section>`);
+  THEME_TRAPS.forEach(([y,n,w,f])=> s.appendChild(el(`<div class="vs"><div class="y"><span class="v">✓</span> <span class="ex">${y}</span></div>${f?`<div class="tr">${f}</div>`:''}<div class="n"><span class="x">✗</span> <i>${n}</i></div><div class="why">${w}</div></div>`)));
+  s.appendChild(el(`<div class="warn"><b>⚠ Défi</b> : « depuis » + point de départ → <i>since</i> + present perfect. <span class="ex">Sales have increased since 2020.</span> (Les ventes augmentent depuis 2020.)</div>`));
+  s.appendChild(el(`<h3>Phrases à traduire</h3>`));
+  s.appendChild(el(`<div class="box"><p>Il y a <b>${THEME.length} phrases</b>. Elles changent d'ordre à chaque fois : n'apprends pas les réponses par cœur, entraîne-toi à reconnaître les pièges.</p>
+  <div class="row"><label class="small">Afficher : <select id="thN" style="font-size:1rem;padding:4px"><option value="10">10 phrases au hasard</option><option value="all">les ${THEME.length} phrases</option></select></label>
+  <button class="btn p" id="thMix">🔀 Nouveau tirage</button></div></div>`));
+  const list = el(`<div></div>`); s.appendChild(list);
+  M.appendChild(s);
+  const draw = ()=>{
+    list.innerHTML='';
+    const v = $('#thN').value, picks = shuffle(THEME).slice(0, v==='all'?THEME.length:10);
+    picks.forEach((t,k)=>{
+      const it = el(`<div class="item"><div class="q">${k+1}. ${t.fr}</div><textarea autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><div class="row"><button class="btn p">Vérifier</button><button class="btn">Voir le modèle</button></div><div class="fb"></div></div>`);
+      const ta = it.querySelector('textarea'), [bv,bm] = it.querySelectorAll('.btn'), F = it.querySelector('.fb');
+      const model = ()=> `<p><b>Modèle :</b> <span class="ex">${t.m}</span></p>${t.alt.length?`<p class="small">Aussi accepté : ${t.alt.map(a=>`<i>${a}</i>`).join(' · ')}</p>`:''}${t.tip?`<p>${t.tip}</p>`:''}`;
+      bv.onclick = ()=>{
+        const a = norm(ta.value); if(!a){ F.innerHTML = `<p class="small">Écris d'abord ta traduction.</p>`; return; }
+        const pad = ` ${a} `; let n=0;
+        const lis = t.k.map(key=>{
+          let ok = key.a ? key.a.some(x=>pad.includes(` ${norm(x)} `)) : new RegExp(key.re).test(a);
+          if(ok && key.not && a.includes(key.not)) ok=false;
+          if(ok) n++; return `<li>${mk(ok)} ${key.l}</li>`;
+        }).join('');
+        F.innerHTML = `<p><b>Points clés : ${n} / ${t.k.length}</b></p><ul class="keys">${lis}</ul>${n===t.k.length?'<p class="verdict y">✓ Tous les points clés y sont. Compare quand même avec le modèle.</p>':'<p class="small">Corrige ce qui est en rouge, puis vérifie à nouveau, ou regarde le modèle.</p>'}`;
+      };
+      bm.onclick = ()=>{ F.innerHTML = (F.querySelector('.keys')? F.innerHTML : '') + model(); };
+      list.appendChild(it);
+    });
+  };
+  $('#thN').onchange = draw; $('#thMix').onclick = ()=>{ draw(); list.scrollIntoView({behavior:'smooth'}); };
+  draw();
+}
+
+show('intro');
+</script>
+<!-- awa-share v1 -->
+<style>
+#awa-share-btn{position:fixed;right:12px;bottom:12px;z-index:9999;background:#2E6F9E;color:#fff;border:0;border-radius:999px;padding:9px 14px;font:600 14px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer}
+#awa-share-btn:active{background:#16324F}
+#awa-share-toast{position:fixed;left:50%;bottom:62px;transform:translateX(-50%);z-index:9999;background:#2E7D4F;color:#fff;padding:8px 14px;border-radius:8px;font:14px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;display:none;max-width:90%;text-align:center;word-break:break-all}
+body{padding-bottom:64px}
+@media print{#awa-share-btn,#awa-share-toast{display:none!important}}
+</style>
+<button id="awa-share-btn" type="button">🔗 Partager</button>
+<div id="awa-share-toast"></div>
+<script>
+(function(){
+  var URL_ONLINE="https://myteacherismagic.github.io/awa/bts/ciel/u6-test-practice.html";
+  var btn=document.getElementById('awa-share-btn'),toast=document.getElementById('awa-share-toast');
+  function say(m){toast.textContent=m;toast.style.display='block';clearTimeout(say.t);say.t=setTimeout(function(){toast.style.display='none'},3000)}
+  function fallback(){
+    var t=document.createElement('textarea');t.value=URL_ONLINE;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';
+    document.body.appendChild(t);t.select();
+    var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+    document.body.removeChild(t);
+    say(ok?'✓ Lien copié : colle-le où tu veux':URL_ONLINE);
+  }
+  function copy(){
+    if(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext){
+      navigator.clipboard.writeText(URL_ONLINE).then(function(){say('✓ Lien copié : colle-le où tu veux')},fallback);
+    } else fallback();
+  }
+  btn.addEventListener('click',function(){
+    if(navigator.share){navigator.share({title:document.title,url:URL_ONLINE}).catch(function(e){if(e&&e.name!=='AbortError')copy();});}
+    else copy();
+  });
+})();
+</script>
+</body>
+</html>

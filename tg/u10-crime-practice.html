@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 10 – Crime in the Digital Age · Test practice</title>
+<style>
+:root{--navy:#16324F;--teal:#2E6F9E;--red:#A83232;--ok:#2E7D4F;--grey:#F4F6F7;--line:#D5DCE1;--warn:#FFF7D6;--warnb:#E0B000;--redp:#FBECEC;--tealp:#E8F1F8}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#1d2a35;background:#fff;line-height:1.5;font-size:16px}
+header{background:var(--navy);color:#fff;padding:18px 16px 14px}
+header .unit{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+header h1{margin:4px 0 2px;font-size:1.35rem;line-height:1.25}
+header p{margin:0;font-size:.9rem;opacity:.9}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px;background:var(--grey);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav button{border:1px solid var(--line);background:#fff;color:var(--navy);padding:7px 11px;border-radius:999px;font-size:.88rem;cursor:pointer;font-weight:600}
+nav button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+main{max-width:860px;margin:0 auto;padding:6px 16px 30px}
+h2{color:var(--navy);font-size:1.3rem;margin:22px 0 8px}
+h3{color:var(--teal);font-size:1.08rem;margin:22px 0 8px;border-bottom:2px solid var(--tealp);padding-bottom:3px}
+.box{background:var(--grey);border-radius:10px;padding:12px 14px;margin:8px 0}
+.box p{margin:6px 0}
+.ex{font-style:italic;color:var(--navy);font-weight:600}
+.x{color:var(--red);font-weight:700}
+.v{color:var(--ok);font-weight:700}
+.small{font-size:.88rem;color:#4a5865}
+table.t{border-collapse:collapse;width:100%;margin:6px 0;font-size:.95rem}
+table.t td,table.t th{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+table.t th{background:var(--tealp);color:var(--navy)}
+.vs{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0}
+.vs .y,.vs .n{margin:2px 0}
+.vs .tr{font-size:.86rem;font-style:italic;color:#4a5865;margin:0 0 2px 22px}
+.vs .why{font-size:.92rem;color:#3c4a56;margin-top:4px}
+.dist{background:var(--redp);border-left:4px solid var(--red);border-radius:6px;padding:10px 12px;margin:10px 0}
+.dist b.h{color:var(--red)}
+.warn{background:var(--warn);border-left:4px solid var(--warnb);border-radius:6px;padding:10px 12px;margin:10px 0}
+.good{background:var(--tealp);border-left:4px solid var(--teal);border-radius:6px;padding:10px 12px;margin:10px 0}
+.item{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0}
+.q{font-weight:600;margin-bottom:6px}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opts button,.btn{font-size:.95rem;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;text-align:left;color:#1d2a35}
+.opts button.good{border-color:var(--ok);background:#E7F4EC}
+.opts button.bad{border-color:var(--red);background:var(--redp)}
+.btn.p{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:600}
+.btn.n{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:600}
+.btn.g{background:var(--ok);color:#fff;border-color:var(--ok);font-weight:600}
+.btn.r{background:#fff;color:var(--red);border-color:var(--red);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.fb{margin-top:8px;font-size:.94rem}
+.fb p{margin:4px 0}
+.verdict{font-weight:700}
+.verdict.y{color:var(--ok)}.verdict.n{color:var(--red)}
+input[type=text],textarea{width:100%;font-size:1rem;padding:8px 10px;border:1px solid #b9c4cc;border-radius:8px;font-family:inherit}
+textarea{min-height:64px}
+.voc td{padding:6px 8px}
+.voc td.fr{width:46%}
+.voc .en{font-weight:600;color:var(--navy)}
+.voc .note{font-size:.84rem;color:#4a5865;font-weight:400;margin-top:2px}
+.say{border:none;background:var(--tealp);border-radius:999px;cursor:pointer;font-size:.95rem;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.steps button{flex:1 1 140px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px;cursor:pointer;font-weight:600;color:var(--navy);font-size:.9rem}
+.steps button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.card{border:2px solid var(--teal);border-radius:14px;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;cursor:pointer;user-select:none;background:#fff;margin:10px 0}
+.card .big{font-size:1.45rem;font-weight:700;color:var(--navy)}
+.card .hint{font-size:.85rem;color:#6a7884;margin-top:8px}
+.card.back{background:var(--tealp)}
+.prog{height:10px;background:var(--grey);border-radius:6px;overflow:hidden;margin:6px 0}
+.prog div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.choice{border:2px dashed var(--teal);border-radius:12px;padding:12px 14px;margin:14px 0;background:#fff}
+.status{font-size:.86rem;margin:6px 0;color:#4a5865}
+.helpbtns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.modal{position:fixed;inset:0;background:rgba(10,25,40,.55);display:none;align-items:flex-start;justify-content:center;z-index:20;overflow-y:auto;padding:20px 12px}
+.modal.on{display:flex}
+.modal .in{background:#fff;border-radius:12px;max-width:640px;width:100%;padding:16px 18px}
+.modal h3{margin-top:4px}
+.modal li{margin:5px 0}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:9px 14px;border-radius:8px;font-size:.9rem;display:none;z-index:30;max-width:92%}
+.keys{list-style:none;padding:0;margin:6px 0}
+.keys li{margin:3px 0}
+.score{font-size:1.15rem;font-weight:700;color:var(--navy)}
+footer{text-align:center;font-size:.82rem;color:#6a7884;padding:16px;border-top:1px solid var(--line);margin-top:20px}
+@media (max-width:520px){table.t{font-size:.82rem}table.t td,table.t th{padding:5px 5px}header h1{font-size:1.18rem}.voc td.fr{width:42%}.card .big{font-size:1.25rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="unit">Terminale · Tronc commun · Unit 10</div>
+  <h1>Crime in the Digital Age — Test practice</h1>
+  <p>Present perfect ou prétérit · If clauses · Vocabulaire · Thème</p>
+</header>
+<nav id="tabs"></nav>
+<main id="main"></main>
+<footer>© 2026 Ivan Puig-Otero. Tous droits réservés.</footer>
+
+<div class="modal" id="modal"><div class="in" id="modalIn"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===================== DONNÉES ===================== */
+const GROUPS = ['Surveillance et enquête','Vie privée et données','Sherlock 2.0'];
+const VOC = [
+ [0,`la vidéosurveillance`,`CCTV`,[`closed-circuit television`,`video surveillance`,`surveillance cameras`],`CCTV = <i>Closed-Circuit Television</i>.`,`speed camera`],
+ [0,`la reconnaissance faciale`,`facial recognition`,[`face recognition`],`Prononciation : /ˌrekəɡˈnɪʃn/.`,`face recognising`],
+ [0,`l'usurpation d'identité`,`identity theft`,[],`<i>theft</i> /θeft/ = le vol ; <i>a thief</i> = un voleur.`,`identity fly`],
+ [0,`espionner qqn`,`to spy on sb`,[],`<i>spy <b>on</b> sb</i> : n'oublie pas la préposition.`,`to spy sb`],
+ [0,`une caméra-piéton (portée par un policier)`,`a body camera`,[`a body cam`,`a bodycam`],``,`a dashcam`],
+ [0,`un suspect`,`a suspect`,[],`Nom : /ˈsʌspekt/ ; verbe <i>to suspect</i> : /səˈspekt/.`,`a suspicious`],
+ [0,`un mandat (de perquisition)`,`a warrant`,[`a search warrant`],`<span class="x">✗</span> <i>a mandate</i> = un mandat politique.`,`a mandate`],
+ [0,`une saisie (par la police)`,`a seizure`,[],`Le verbe : <i>to seize</i>. Prononciation : /ˈsiːʒə/.`,`a seize`],
+ [0,`une fouille, une perquisition`,`a search`,[],`<i>research</i> = la recherche scientifique.`,`a research`],
+ [0,`l'appartenance à un gang`,`gang membership`,[],`<i>a gang member</i> = un membre ; <i>membership</i> = l'appartenance.`,`gang member`],
+ [0,`des quantités massives (de)`,`massive amounts`,[`massive amounts of`,`huge amounts`,`huge amounts of`],`<i>an amount of</i> + indénombrable (data, information).`,`massive accounts`],
+ [0,`une inquiétude, une préoccupation`,`a concern`,[`concern`],`<i>privacy concerns</i> = des inquiétudes sur la vie privée.`,`a worried`],
+ [0,`déployer progressivement (une technologie)`,`to roll out`,[`to roll sth out`],``,`to roll over`],
+ [0,`des « yeux dans le ciel » (drones)`,`eyes in the sky`,[],`Expression de la vidéo 21.`,`heads in the clouds`],
+ [0,`orwellien (société de surveillance totale)`,`Orwellian`,[],`Majuscule : de George Orwell, <i>1984</i>.`,`Big Brotherly`],
+ [0,`pister qqn, suivre ses déplacements`,`to track sb`,[],``,`to trace sb`],
+ [0,`résoudre une affaire`,`to solve a case`,[`to crack a case`,`to solve the case`,`to crack the case`],``,`to resolve a case`],
+ [1,`la sécurité du domicile`,`home security`,[],`<i>security</i> : contre les intrus ; <i>safety</i> : contre les accidents.`,`home safety`],
+ [1,`la vie privée`,`privacy`,[`private life`],`UK /ˈprɪvəsi/, US /ˈpraɪvəsi/. <i>intimacy</i> = l'intimité affective.`,`intimacy`],
+ [1,`un justicier (qui se fait justice lui-même)`,`a vigilante`,[],`<span class="x">✗</span> <i>vigilant</i> = attentif. <i>a vigilante</i> /ˌvɪdʒɪˈlænti/.`,`a vigilant`],
+ [1,`numérique`,`digital`,[],`<i>numeric</i> = composé de chiffres (a numeric keypad).`,`numeric`],
+ [1,`efficace`,`efficient`,[`effective`],`<i>efficient</i> (qui fonctionne bien) ≈ <i>effective</i> (qui donne des résultats).`,`sufficient`],
+ [1,`intrusif`,`intrusive`,[],`Le nom : <i>an intrusion</i>.`,`intrusion`],
+ [1,`dénoncer qqn`,`to denounce sb`,[`to inform on sb`],`<i>denouncing = informing</i>.`,`to announce sb`],
+ [1,`dissuader qqn de faire qqch`,`to deter sb from doing sth`,[`to deter sb from`],`<i>deter</i> /dɪˈtɜː/ sb <b>from</b> + V-ing.`,`to deter sb to do sth`],
+ [1,`envahir la vie privée de qqn`,`to invade sb's privacy`,[`to invade one's privacy`,`to invade someone's privacy`,`to invade somebody's privacy`,`to invade their privacy`],``,`to invade sb's private`],
+ [1,`viser, cibler`,`to target`,[],`<i>to tackle</i> = s'attaquer à (un problème).`,`to tackle`],
+ [1,`une atteinte à la vie privée`,`an invasion of privacy`,[`invasion of privacy`],`<i>evasion</i> = l'évasion (tax evasion).`,`an evasion of privacy`],
+ [1,`des résultats concluants`,`conclusive results`,[],``,`concluding results`],
+ [1,`des résultats non concluants`,`inconclusive results`,[],`Préfixe <b>in-</b> : <span class="x">✗</span> <i>unconclusive</i>.`,`unconclusive results`],
+ [1,`bénéfique`,`beneficial`,[],`Le nom : <i>a benefit</i>.`,`benefit`],
+ [1,`utile`,`helpful`,[`useful`],`<i>helpful = useful</i> ≠ <i>useless</i>.`,`useless`],
+ [1,`transparent`,`transparent`,[],`Le nom : <i>transparency</i>.`,`transparency`],
+ [1,`aider, assister qqn`,`to assist`,[`to help`],`<span class="x">✗</span> <i>to attend</i> = assister à (un cours).`,`to attend`],
+ [1,`mettre sur écoute`,`to wiretap`,[`to bug`,`to tap`],`<i>wiretap = bug</i>.`,`to wire transfer`],
+ [1,`n'avoir rien à cacher`,`to have nothing to hide`,[],``,`to have something to hide`],
+ [1,`des données personnelles`,`personal data`,[],`<i>data</i> est indénombrable : <span class="x">✗</span> <i>datas</i>.`,`personal datas`],
+ [2,`selon`,`according to`,[],`<span class="x">✗</span> <i>according to me</i> : on dit <i>in my opinion</i>.`,`accorded to`],
+ [2,`actuel, d'aujourd'hui`,`present-day`,[`current`],`<i>actual</i> = réel. Trait d'union !`,`actual`],
+ [2,`soigneusement conçu`,`well-crafted`,[],`Trait d'union ! <i>crafty</i> = rusé.`,`well-crafty`],
+ [2,`adapté pour, fait pour`,`suited for`,[`suited to`,`suitable for`],``,`suited with`],
+ [2,`pour le dire gentiment`,`to put it kindly`,[],`Expression figée.`,`to say it kindly`],
+ [2,`éponyme`,`eponymous`,[],`/ɪˈpɒnɪməs/ : <i>the eponymous detective</i>.`,`anonymous`],
+ [2,`discret, qui ne se remarque pas`,`unobtrusive`,[],`≠ <i>intrusive</i>.`,`discreet`],
+ [2,`la pertinence`,`relevance`,[],`L'adjectif : <i>relevant</i>.`,`relevant`],
+ [2,`évident`,`obvious`,[`evident`],`<i>oblivious</i> = qui ne remarque rien.`,`oblivious`],
+ [2,`une loupe`,`a magnifying glass`,[],`<i>to magnify</i> = grossir.`,`a magnificent glass`],
+ [2,`mener ses propres expériences`,`to conduct one's own experiments`,[`to conduct his own experiments`,`to carry out one's own experiments`],``,`to drive one's own experiments`],
+ [2,`la représentation, l'interprétation (d'un personnage)`,`a portrayal`,[`portrayal`],`Le verbe : <i>to portray</i>.`,`a portrait`],
+ [2,`un indice`,`a clue`,[],`<span class="x">✗</span> <i>an indice</i> n'existe pas.`,`a hint`]
+].map(([g,fr,en,alt,note,trap],i)=>({i,g,fr,en,alt,note,trap}));
+
+const G = [
+{ id:'pp', t:'Present perfect ou prétérit',
+  rule:`<p><b>En une phrase :</b> le <b>prétérit</b> raconte un passé <b>coupé du présent</b> (daté, fini). Le <b>present perfect</b> relie le passé au présent : une <b>action passée qui a des conséquences aujourd'hui</b>, ou une <b>durée qui continue</b>.</p>
+<table class="t"><tr><th></th><th>Forme</th><th>Quand ?</th><th>Mots-signaux</th></tr>
+<tr><td><b>Prétérit</b></td><td>V-ed / 2<sup>e</sup> colonne</td><td>action datée, terminée</td><td><i>yesterday, in 2019, ago, last…, when…?</i></td></tr>
+<tr><td><b>Present perfect</b></td><td>have / has + V-en</td><td>conséquence aujourd'hui, bilan, durée qui continue</td><td><i>since, for, yet, already, never, ever, these days</i></td></tr></table>
+<p><span class="ex">Banksy painted this mural in 2008.</span> → c'est daté, c'est fini.<br><span class="ex">The police haven't found the culprit yet, so the case is still open.</span> → conséquence aujourd'hui : l'affaire reste ouverte.</p>
+<p>🇫🇷 Le <b>passé composé</b> français peut donner les deux : regarde le sens ! Et « ça existe <b>depuis</b> des années » (présent en français) → <b>present perfect</b> en anglais.<br>🇪🇸 C'est presque l'espagnol : <b>pretérito indefinido</b> (<i>Banksy pintó…</i>) = prétérit ; <b>pretérito perfecto</b> (<i>la policía no ha encontrado…</i>) = present perfect.</p>`,
+  vs:[
+   [`Banksy painted this mural in 2008.`,`Banksy has painted this mural in 2008.`,`Une date précise coupe l'action du présent : prétérit. Le present perfect ne s'emploie <b>jamais</b> avec une date.`,`Banksy a peint cette fresque en 2008.`],
+   [`CCTV cameras have been around for years.`,`CCTV cameras are around for years.`,`« depuis » + présent en français → <b>present perfect</b> en anglais : l'action a commencé dans le passé et continue.`,`Les caméras de vidéosurveillance existent depuis des années.`],
+   [`The police have used LFR for three years.`,`The police use LFR since three years.`,`Double piège : durée qui continue → present perfect, et une <b>durée</b> → <i>for</i> (pas <i>since</i>).`,`La police utilise la reconnaissance faciale en direct depuis trois ans.`],
+   [`I have known Sherlock's stories since I was ten.`,`I know Sherlock's stories since I was ten.`,`Même piège : « depuis que » + présent français → present perfect.`,`Je connais les histoires de Sherlock depuis que j'ai dix ans.`],
+   [`When did Apple refuse to help the FBI?`,`When has Apple refused to help the FBI?`,`<i>When…?</i> demande une date : toujours le prétérit.`,`Quand Apple a-t-il refusé d'aider le FBI ?`],
+   [`Digital photography has changed police work.`,`Digital photography has change police work.`,`Present perfect = have / has + <b>participe passé</b> (-ed ou 3<sup>e</sup> colonne).`,`La photographie numérique a changé le travail de la police.`]
+  ],
+  dist:[
+   `<b class="h">⚠ À distinguer : since ou for ?</b><br><i>since</i> + <b>point de départ</b> : <span class="ex">since 2019, since he was arrested</span>.<br><i>for</i> + <b>durée</b> : <span class="ex">for three years, for a long time</span>.<br>Les deux avec le present perfect. Et <i>ago</i> (<span class="ex">three years ago</span>) → prétérit.`,
+   `<b class="h">⚠ À distinguer : « j'ai vu la série »</b><br><span class="ex">I saw the series last year.</span> → daté, fini : prétérit.<br><span class="ex">I have seen the series twice.</span> → bilan jusqu'à aujourd'hui : present perfect.`
+  ],
+  warn:`<b>⚠ Pour aller plus loin</b><br>Un épisode <b>terminé</b>, même sans date, reste au prétérit : <span class="ex">Jorge Molina spent a week in jail.</span> Il est sorti, l'épisode est clos.`,
+  mcq:[
+   {q:`« Banksy a peint cette fresque en 2008. »`,o:[`Banksy painted this mural in 2008.`,`Banksy has painted this mural in 2008.`,`Banksy had painted this mural in 2008.`],a:0,e:[`Date précise → prétérit.`,`Le present perfect ne s'emploie jamais avec une date.`,`Le past perfect sert à un passé antérieur à un autre passé.`]},
+   {q:`« Les caméras existent depuis des années. »`,o:[`The cameras exist for years.`,`The cameras have existed for years.`,`The cameras existed since years.`],a:1,e:[`Calque du français : « depuis » ne se traduit pas par un présent.`,`Durée qui continue → present perfect + <i>for</i>.`,`Prétérit impossible, et <i>since</i> ne va pas avec une durée.`]},
+   {q:`« La police n'a pas encore trouvé le coupable. »`,o:[`The police don't find the culprit yet.`,`The police haven't found the culprit yet.`,`The police hasn't find the culprit yet.`],a:1,e:[`Présent impossible : on fait le bilan d'une action passée.`,`<i>yet</i> → present perfect ; <i>police</i> est un pluriel → <i>have</i>.`,`Deux erreurs : <i>the police</i> est pluriel, et il faut le participe <i>found</i>.`]},
+   {q:`« Quand Apple a-t-il refusé d'aider le FBI ? »`,o:[`When has Apple refused to help the FBI?`,`When did Apple refuse to help the FBI?`,`When Apple refused to help the FBI?`],a:1,e:[`<i>When…?</i> appelle le prétérit.`,`Question au prétérit : <i>did</i> + base verbale.`,`Il manque l'auxiliaire <i>did</i> dans la question.`]},
+   {q:`« Je connais Sherlock depuis que j'ai dix ans. »`,o:[`I know Sherlock since I am ten.`,`I have known Sherlock since I was ten.`,`I knew Sherlock since I was ten.`],a:1,e:[`Calque du français.`,`Durée qui continue → present perfect ; <i>since I was ten</i> (point de départ passé).`,`Le prétérit couperait l'action du présent : or tu le connais encore.`]},
+   {q:`« La reconnaissance faciale a changé le travail de la police. » (on le voit aujourd'hui)`,o:[`Facial recognition changes police work.`,`Facial recognition has changed police work.`,`Facial recognition has change police work.`],a:1,e:[`Présent : on perd l'idée d'une action passée.`,`Action passée, conséquence aujourd'hui → present perfect.`,`Il faut le participe passé : <i>changed</i>.`]},
+   {q:`« Jorge Molina a passé une semaine en prison, puis il a été libéré. »`,o:[`Jorge Molina has spent a week in jail, then he has been released.`,`Jorge Molina spent a week in jail, then he was released.`,`Jorge Molina spends a week in jail, then he is released.`],a:1,e:[`Épisode terminé : pas de present perfect.`,`Récit d'événements terminés → prétérit.`,`Le présent ne convient pas à un récit passé.`]},
+   {q:`« En 2016, Tim Cook a refusé de débloquer l'iPhone. »`,o:[`In 2016, Tim Cook refused to unlock the iPhone.`,`In 2016, Tim Cook has refused to unlock the iPhone.`,`Since 2016, Tim Cook refuses to unlock the iPhone.`],a:0,e:[`Date → prétérit.`,`Date + present perfect : impossible.`,`Le sens change (« depuis 2016 »), et il faudrait de toute façon un present perfect.`]}
+  ],
+  tr:[
+   {p:`Ever since it was conceived, the police's Live Facial Recognition software ___ (become) most efficient.`,i:`Complete with the right tense.`,acc:[`has become`,`Ever since it was conceived, the police's Live Facial Recognition software has become most efficient.`],m:`Ever since it was conceived, the police's Live Facial Recognition software has become most efficient.`,e:`<i>Ever since</i> : durée qui continue → present perfect.`},
+   {p:`Banksy ___ (paint) <i>One Nation Under CCTV</i> in 2008.`,i:`Complete with the right tense.`,acc:[`painted`,`Banksy painted One Nation Under CCTV in 2008.`],m:`Banksy painted One Nation Under CCTV in 2008.`,e:`Date précise → prétérit.`},
+   {p:`Digital photography ___ (change) police work dramatically.`,i:`Complete with the right tense.`,acc:[`has changed`,`Digital photography has changed police work dramatically.`],m:`Digital photography has changed police work dramatically.`,e:`Pas de date, conséquence aujourd'hui → present perfect.`},
+   {p:`In 2019, the Phoenix police ___ (arrest) Jorge Molina.`,i:`Complete with the right tense.`,acc:[`arrested`,`In 2019, the Phoenix police arrested Jorge Molina.`],m:`In 2019, the Phoenix police arrested Jorge Molina.`,e:`Date → prétérit.`},
+   {p:`CCTV cameras ___ (be) around for quite a while in London.`,i:`Complete with the right tense.`,acc:[`have been`,`CCTV cameras have been around for quite a while in London.`],m:`CCTV cameras have been around for quite a while in London.`,e:`<i>for</i> + durée qui continue → present perfect.`},
+   {p:`These days, criminals ___ (turn) into complete geeks.`,i:`Complete with the right tense.`,acc:[`have turned`,`These days, criminals have turned into complete geeks.`],m:`These days, criminals have turned into complete geeks.`,e:`<i>These days</i> : résultat visible aujourd'hui → present perfect.`}
+  ]
+},
+{ id:'if', t:'If clauses',
+  rule:`<p><b>En une phrase :</b> c'est le <b>temps du verbe après « si »</b> qui décide de tout, en anglais comme en français et en espagnol. Et <b>jamais de <i>will</i> ni de <i>would</i> juste après <i>if</i></b> (comme on ne dit pas « si j'aurais »).</p>
+<table class="t"><tr><th>Type</th><th>Subordonnée (if)</th><th>Principale</th><th>🇫🇷 / 🇪🇸</th></tr>
+<tr><td><b>1</b> · réel, possible</td><td>if + <b>présent</b></td><td><b>will</b> + V</td><td>si + présent → futur<br>si + presente → futuro</td></tr>
+<tr><td><b>2</b> · imaginaire (présent)</td><td>if + <b>prétérit</b></td><td><b>would</b> + V</td><td>si + imparfait → conditionnel<br>si + imperfecto de subjuntivo → condicional</td></tr>
+<tr><td><b>3</b> · passé qui n'a pas eu lieu</td><td>if + <b>past perfect</b> (had + V-en)</td><td><b>would have</b> + V-en</td><td>si + plus-que-parfait → conditionnel passé<br>si + pluscuamperfecto → condicional compuesto</td></tr></table>
+<p><span class="ex">If you install a Ring doorbell, the police will be able to ask for your videos.</span> (type 1)<br>
+<span class="ex">If I were Sherlock Holmes, I would solve the case in ten minutes.</span> (type 2)<br>
+<span class="ex">If Google hadn't shared the data, Jorge Molina wouldn't have gone to jail.</span> (type 3)</p>`,
+  vs:[
+   [`If the police find the culprit, the case will be solved.`,`If the police will find the culprit, the case will be solved.`,`Jamais <i>will</i> après <i>if</i> : présent dans la subordonnée.`,`Si la police trouve le coupable, l'affaire sera résolue.`],
+   [`If I were Sherlock, I would solve the case.`,`If I would be Sherlock, I would solve the case.`,`Jamais <i>would</i> après <i>if</i> : « si je serais » n'existe pas non plus en français.`,`Si j'étais Sherlock, je résoudrais l'affaire.`],
+   [`If Apple had agreed, the FBI could have hacked other iPhones.`,`If Apple would have agreed, the FBI could have hacked other iPhones.`,`Type 3 : <i>had</i> + participe passé après <i>if</i>.`,`Si Apple avait accepté, le FBI aurait pu pirater d'autres iPhone.`],
+   [`If technology had been more advanced, the criminals would have been caught.`,`If technology had been more advanced, the criminals would be caught.`,`Type 3 : la principale prend <i>would <b>have</b></i> + participe passé.`,`Si la technologie avait été plus avancée, les criminels auraient été arrêtés.`],
+   [`If you cover your face, you will be fined.`,`If you cover your face, you would be fined.`,`Situation réelle (type 1) : <i>will</i>, pas <i>would</i>.`,`Si tu te couvres le visage, tu auras une amende.`]
+  ],
+  dist:[
+   `<b class="h">⚠ À distinguer : had (prétérit) et had + V-en (past perfect)</b><br><span class="ex">If we had nothing to hide, we wouldn't be afraid.</span> → « si nous n'<b>avions</b> rien à cacher » : type 2.<br><span class="ex">If we had known, we would have stayed at home.</span> → « si nous <b>avions su</b> » : type 3.`,
+   `<b class="h">⚠ À distinguer : if ou when ?</b><br><i>If</i> = peut-être : <span class="ex">If the police find him…</span><br><i>When</i> = c'est sûr, c'est une question de temps : <span class="ex">When the police find him…</span><br>Dans les deux cas : <b>pas de will</b> juste après.`
+  ],
+  good:`<b>Bon à savoir</b> : la subordonnée peut venir en second, sans virgule : <span class="ex">The case will be solved if the police find the culprit.</span>`,
+  warn:`<b>⚠ If I were / If I was</b><br><i>If I were</i> est la forme soutenue, <i>If I was</i> est courant à l'oral. Les deux sont acceptés ; <i>were</i> est plus élégant à l'écrit. <span class="ex">If I were you…</span> = À ta place…`,
+  mcq:[
+   {q:`« Si la police trouve le coupable, l'affaire sera résolue. »`,o:[`If the police will find the culprit, the case will be solved.`,`If the police find the culprit, the case will be solved.`,`If the police found the culprit, the case will be solved.`],a:1,e:[`Jamais <i>will</i> après <i>if</i>.`,`Type 1 : if + présent, will + V.`,`Prétérit + will : les temps ne vont pas ensemble.`]},
+   {q:`« Si j'étais Sherlock, je résoudrais l'affaire. »`,o:[`If I am Sherlock, I will solve the case.`,`If I were Sherlock, I would solve the case.`,`If I would be Sherlock, I would solve the case.`],a:1,e:[`Type 1 : le sens devient réel, or tu n'es pas Sherlock.`,`Type 2 : if + prétérit, would + V.`,`Jamais <i>would</i> après <i>if</i>.`]},
+   {q:`« Si Google n'avait pas partagé les données, Molina ne serait pas allé en prison. »`,o:[`If Google didn't share the data, Molina wouldn't go to jail.`,`If Google hadn't shared the data, Molina wouldn't have gone to jail.`,`If Google wouldn't have shared the data, Molina wouldn't have gone to jail.`],a:1,e:[`Type 2 : le sens devient présent et imaginaire.`,`Type 3 : had + V-en, would have + V-en.`,`Jamais <i>would</i> après <i>if</i>.`]},
+   {q:`« Si tu installes une sonnette Ring, la police pourra demander tes vidéos. »`,o:[`If you install a Ring doorbell, the police will be able to ask for your videos.`,`If you install a Ring doorbell, the police would be able to ask for your videos.`,`If you will install a Ring doorbell, the police will be able to ask for your videos.`],a:0,e:[`Type 1 : « pourra » = <i>will be able to</i>.`,`Situation réelle : <i>will</i>, pas <i>would</i>.`,`Jamais <i>will</i> après <i>if</i>.`]},
+   {q:`« Si nous n'avions rien à cacher, nous n'aurions pas peur. »`,o:[`If we had nothing to hide, we wouldn't be afraid.`,`If we had had nothing to hide, we wouldn't be afraid.`,`If we have nothing to hide, we won't be afraid.`],a:0,e:[`Type 2 : <i>had</i> est ici un simple prétérit.`,`<i>had had</i> = type 3 (« si nous n'avions pas eu »).`,`Type 1 : le sens devient réel.`]},
+   {q:`« Si la technologie avait été plus avancée, les criminels auraient été arrêtés plus vite. »`,o:[`…the criminals would be arrested more quickly.`,`…the criminals would have been arrested more quickly.`,`…the criminals will have been arrested more quickly.`],a:1,e:[`Type 2 dans la principale : il faut <i>would have</i>.`,`Type 3 : would have been + participe (passif).`,`<i>will</i> ne convient pas à un passé imaginaire.`]},
+   {q:`« Si elle était sur la scène de crime, son téléphone le prouverait. »`,o:[`If she was on the crime scene, her phone would prove it.`,`If she had been on the crime scene, her phone would prove it.`,`If she was on the crime scene, her phone will prove it.`],a:0,e:[`Type 2 : if + prétérit (was / were), would + V.`,`<i>had been</i> = type 3 : la principale ne suit pas.`,`Prétérit + will : mélange de types.`]},
+   {q:`De quel type est « Si Apple avait accepté, le FBI aurait pu pirater d'autres iPhone » ?`,o:[`type 1`,`type 2`,`type 3`],a:2,e:[`Il faudrait « si Apple accepte ».`,`Il faudrait « si Apple acceptait ».`,`Si + plus-que-parfait → type 3 : <i>If Apple had agreed, the FBI could have hacked…</i>`]}
+  ],
+  tr:[
+   {p:`If the police ___ (find) the perpetrator, the case ___ (be) quickly solved.`,i:`Write the two verbs, separated by a comma.`,acc:[`find, will be`,`If the police find the perpetrator, the case will be quickly solved.`],m:`If the police find the perpetrator, the case will be quickly solved.`,e:`Type 1 : présent après <i>if</i>, <i>will</i> dans la principale.`},
+   {p:`If I ___ (memorise) Conan Doyle's complete works, I ___ (be) a great detective.`,i:`Write the two verbs, separated by a comma.`,acc:[`memorised, would be`,`memorized, would be`,`If I memorised Conan Doyle's complete works, I would be a great detective.`,`If I memorized Conan Doyle's complete works, I would be a great detective.`],m:`If I memorised Conan Doyle's complete works, I would be a great detective.`,e:`Type 2 : prétérit après <i>if</i>, <i>would</i> + V.`},
+   {p:`If technology ___ (be) more advanced at the time, the criminals ___ (be caught) more quickly.`,i:`Write the two verbs, separated by a comma.`,acc:[`had been, would have been caught`,`If technology had been more advanced at the time, the criminals would have been caught more quickly.`],m:`If technology had been more advanced at the time, the criminals would have been caught more quickly.`,e:`Type 3 : <i>had been</i>, <i>would have been caught</i>.`},
+   {p:`If she ___ (be) on the crime scene, her mobile phone ___ (prove) it.`,i:`Write the two verbs, separated by a comma.`,acc:[`was, would prove`,`were, would prove`,`If she was on the crime scene, her mobile phone would prove it.`,`If she were on the crime scene, her mobile phone would prove it.`],m:`If she was on the crime scene, her mobile phone would prove it.`,e:`Type 2 : <i>was</i> (ou <i>were</i>), <i>would prove</i>.`},
+   {p:`If facial recognition techniques ___ (become) more common, life ___ (become) intolerable.`,i:`Write the two verbs, separated by a comma.`,acc:[`become, will become`,`If facial recognition techniques become more common, life will become intolerable.`],m:`If facial recognition techniques become more common, life will become intolerable.`,e:`Type 1 : <i>become</i>, <i>will become</i>.`},
+   {p:`If Snowden ___ (not leak) this information, nobody ___ (know) about the surveillance programmes.`,i:`Write the two verbs, separated by a comma.`,acc:[`hadn't leaked, would have known`,`had not leaked, would have known`,`If Snowden hadn't leaked this information, nobody would have known about the surveillance programmes.`,`If Snowden had not leaked this information, nobody would have known about the surveillance programmes.`],m:`If Snowden hadn't leaked this information, nobody would have known about the surveillance programmes.`,e:`Type 3 : <i>hadn't leaked</i>, <i>would have known</i>.`}
+  ]
+}];
+
+const THEME_TRAPS = [
+ [`The police have arrested him.`,`The police has arrested him.`,`<i>the police</i> est un <b>pluriel</b> en anglais.`],
+ [`personal data · this information`,`personal datas · these informations`,`<b>Indénombrables</b> : <i>data, information, evidence</i>. Pas de -s.`],
+ [`Facial recognition is an invasion of privacy.`,`The facial recognition is an invasion of the privacy.`,`Une <b>généralité</b> en anglais : pas d'article.`],
+ [`If you have nothing to hide…`,`If you will have nothing to hide…`,`<b>Jamais will / would après if.</b>`],
+ [`Banksy painted it in 2008.`,`Banksy has painted it in 2008.`,`Une <b>date</b> → prétérit.`],
+ [`for three years · since 2019`,`since three years`,`<i>for</i> + durée, <i>since</i> + point de départ, avec le present perfect.`],
+ [`According to Big Brother Watch… · In my opinion…`,`According to me…`,`<i>according to</i> introduit l'avis de quelqu'un d'autre.`],
+ [`the right to privacy`,`the right to intimacy`,`la vie privée = <i>privacy</i>.`]
+];
+const THEME_WARN = `<b>⚠ Défi</b> : la dernière phrase est un <b>type 3 complet</b> : <i>had</i> + participe après <i>if</i>, <i>would have</i> + participe dans la principale.`;
+
+const THEME = [
+ {fr:`Selon Big Brother Watch, la reconnaissance faciale est une atteinte à la vie privée.`,m:`According to Big Brother Watch, facial recognition is an invasion of privacy.`,alt:[],
+  k:[{l:`<i>According to</i>`,a:[`according to`]},{l:`généralité : <i>facial recognition</i> sans <i>the</i>`,re:`\\bwatch facial recognition is\\b`},{l:`<i>an invasion of privacy</i>`,a:[`an invasion of privacy`]}]},
+ {fr:`En 2019, la police de Phoenix a arrêté Jorge Molina grâce aux données de Google.`,m:`In 2019, the Phoenix police arrested Jorge Molina thanks to Google's data.`,alt:[`… thanks to data from Google.`],
+  k:[{l:`date → prétérit : <i>arrested</i>`,re:`\\bpolice arrested\\b`},{l:`<i>thanks to</i>`,a:[`thanks to`]},{l:`<i>data</i>, sans -s`,a:[`google's data`,`data from google`,`google data`]}]},
+ {fr:`Si tu n'as rien à cacher, la vidéosurveillance ne te dérangera pas.`,m:`If you have nothing to hide, CCTV won't bother you.`,alt:[`If you have nothing to hide, surveillance cameras will not disturb you.`],
+  k:[{l:`<i>If you have nothing to hide</i> (pas de <i>will</i> après <i>if</i>)`,a:[`if you have nothing to hide`]},{l:`type 1 : <i>won't / will not</i>`,re:`\\b(won't|will not)\\b`},{l:`<i>CCTV</i> (ou <i>surveillance cameras</i>)`,a:[`cctv`,`surveillance cameras`,`video surveillance`]}]},
+ {fr:`La police n'a pas encore obtenu de mandat.`,m:`The police haven't got a warrant yet.`,alt:[`The police have not obtained a warrant yet.`],
+  k:[{l:`present perfect : <i>haven't got / haven't obtained</i>`,re:`\\b(haven't|have not) (got|gotten|obtained|received)\\b`},{l:`<i>a warrant</i>`,a:[`a warrant`,`a search warrant`]},{l:`<i>yet</i> en fin de phrase`,re:`\\byet$`}]},
+ {fr:`Si j'étais un justicier, je pisterais les criminels avec un drone.`,m:`If I were a vigilante, I would track criminals with a drone.`,alt:[`If I was a vigilante, I'd track criminals with a drone.`],
+  k:[{l:`type 2 : <i>If I were</i> (ou <i>was</i>)`,re:`^if i (were|was)\\b`},{l:`<i>a vigilante</i> (≠ <i>vigilant</i>)`,a:[`a vigilante`]},{l:`<i>would track</i>`,a:[`would track`,`'d track`,`i'd track`]}]},
+ {fr:`Les caméras-piétons ont radicalement changé le travail de la police.`,m:`Body cameras have dramatically changed police work.`,alt:[`Body cams have radically changed the work of the police.`],
+  k:[{l:`généralité : <i>Body cameras</i> sans <i>the</i>`,re:`^body (cameras|cams)\\b`},{l:`present perfect : <i>have (dramatically) changed</i>`,re:`\\bhave (\\w+ )?changed\\b`},{l:`<i>police work</i>`,a:[`police work`,`the work of the police`,`the police's work`]}]},
+ {fr:`Si Apple avait aidé le FBI, notre vie privée aurait été menacée.`,m:`If Apple had helped the FBI, our privacy would have been threatened.`,alt:[`If Apple had helped the FBI, our privacy would have been at risk.`],
+  k:[{l:`type 3 : <i>had helped</i>`,a:[`had helped`]},{l:`<i>our privacy</i>`,a:[`our privacy`]},{l:`<i>would have been</i>`,a:[`would have been`]}]},
+ {fr:`Depuis trois ans, la police utilise la reconnaissance faciale à Londres.`,m:`The police have used facial recognition in London for three years.`,alt:[`For three years, the police have been using facial recognition in London.`],
+  k:[{l:`present perfect : <i>have used / have been using</i>`,re:`\\bhave (used|been using)\\b`},{l:`<i>for three years</i>`,a:[`for three years`,`for 3 years`]},{l:`<i>facial recognition</i>`,a:[`facial recognition`]}]},
+ {fr:`Sherlock a remplacé sa loupe par son téléphone portable.`,m:`Sherlock has replaced his magnifying glass with his mobile phone.`,alt:[`Sherlock has replaced his magnifying glass by his smartphone.`],
+  k:[{l:`present perfect : <i>has replaced</i>`,a:[`has replaced`]},{l:`<i>his magnifying glass</i>`,a:[`his magnifying glass`]},{l:`<i>with / by his (mobile) phone</i>`,re:`\\b(with|by) his (mobile phone|phone|smartphone|cell phone|cellphone)\\b`}]},
+ {fr:`Si les criminels deviennent des geeks, la police devra s'adapter.`,m:`If criminals become geeks, the police will have to adapt.`,alt:[`If criminals turn into geeks, the police will need to adapt.`],
+  k:[{l:`<i>If criminals become</i> (présent, sans <i>the</i>)`,re:`^if criminals (become|turn into)\\b`},{l:`<i>will have to / will need to</i>`,re:`\\bwill (have|need) to adapt\\b`}]},
+ {fr:`Hier soir, j'ai regardé un épisode de <i>Sherlock</i> au lieu de réviser.`,m:`Last night, I watched an episode of Sherlock instead of revising.`,alt:[`Yesterday evening, I watched a Sherlock episode instead of studying.`],
+  k:[{l:`<i>Last night</i> (ou <i>Yesterday evening</i>)`,a:[`last night`,`yesterday evening`]},{l:`date → prétérit : <i>watched</i>`,a:[`watched`]},{l:`<i>instead of</i> + V-ing`,re:`\\binstead of (revising|studying|working)\\b`}]},
+ {fr:`Si Google n'avait pas partagé ses données de localisation, Jorge Molina n'aurait pas passé une semaine en prison.`,m:`If Google hadn't shared his location data, Jorge Molina wouldn't have spent a week in jail.`,alt:[`If Google had not shared his location data, Jorge Molina would not have spent a week in prison.`],
+  k:[{l:`type 3 : <i>hadn't shared</i>`,re:`\\b(hadn't|had not) shared\\b`},{l:`<i>his location data</i> (pas de -s)`,a:[`his location data`]},{l:`<i>wouldn't have spent</i>`,re:`\\b(wouldn't|would not) have spent\\b`},{l:`<i>a week in jail / in prison</i>`,a:[`a week in jail`,`a week in prison`]}],
+  tip:`⚠ <b>Défi</b> : type 3 complet. <i>data</i> reste indénombrable.`}
+];
+
+/* ===================== OUTILS ===================== */
+const $ = s => document.querySelector(s);
+const el = h => { const d=document.createElement('div'); d.innerHTML=h.trim(); return d.firstElementChild; };
+const norm = s => (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/œ/g,'oe').replace(/[’‘`´]/g,"'").replace(/[-‐–—]/g,' ').replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
+const stripTo = s => s.replace(/^to /,'');
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const mk = (ok) => ok ? '<span class="v">✓</span>' : '<span class="x">✗</span>';
+const canonV = s => stripTo(norm(s)).replace(/\b(somebody|someone|sb)\b/g,'sb').replace(/\b(something|sth)\b/g,'sth').replace(/\b(one's|your|his|her|their|sb's|someone's|somebody's)\b/g,'POSS');
+function vocOk(ans, w){
+  const a = canonV(ans); if(!a) return false;
+  for(const c of [w.en, ...w.alt]){
+    const n = canonV(c);
+    if(a===n) return true;
+    if(/^(a|an|the) /.test(n) && a===n.replace(/^(a|an|the) /,'')) return true;
+  }
+  return false;
+}
+function trOk(ans, acc){ const a=norm(ans); return acc.some(x=>norm(x)===a); }
+function toast(t){ const d=$('#toast'); d.textContent=t; d.style.display='block'; clearTimeout(d._t); d._t=setTimeout(()=>d.style.display='none',3500); }
+
+/* ===================== SON ===================== */
+const TTS = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance!=='undefined';
+let VOICE = null, VOICES_N = 0;
+function pickVoice(){
+  if(!TTS) return;
+  const vs = speechSynthesis.getVoices(); VOICES_N = vs.length;
+  VOICE = vs.find(v=>/^en[-_]GB/i.test(v.lang)) || vs.find(v=>/^en/i.test(v.lang)) || null;
+  document.querySelectorAll('.status.snd').forEach(s=>s.innerHTML=soundStatus());
+}
+if(TTS){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function soundStatus(){
+  if(!TTS) return `🔇 Ton navigateur ne peut pas lire les mots à voix haute. <a href="#" onclick="openHelp('sound');return false">Pourquoi ?</a>`;
+  if(VOICE) return `🔊 Son disponible (voix : ${VOICE.name}). Appuie sur 🔊 à côté d'un mot pour l'entendre.`;
+  if(VOICES_N>0) return `🔇 Aucune voix anglaise trouvée sur cet appareil. <a href="#" onclick="openHelp('sound');return false">Comment en installer une ?</a>`;
+  return `🔊 Appuie sur 🔊 à côté d'un mot pour l'entendre. <a href="#" onclick="openHelp('sound');return false">Je n'entends rien ?</a>`;
+}
+function say(i){
+  if(!TTS){ openHelp('sound'); return; }
+  if(!VOICE) pickVoice();
+  if(!VOICE && VOICES_N>0){ toast('Aucune voix anglaise sur cet appareil : voir l’aide.'); openHelp('sound'); return; }
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(VOC[i].en);
+    if(VOICE){ u.voice = VOICE; u.lang = VOICE.lang; } else u.lang = 'en-GB';
+    u.rate = 0.9; speechSynthesis.speak(u);
+  }catch(e){ openHelp('sound'); }
+}
+const sayBtn = i => `<button class="say" title="Écouter" onclick="event.stopPropagation();say(${i})">🔊</button>`;
+
+/* ===================== AIDE ===================== */
+const HELP = {
+open:`<h3>Je n'arrive pas à ouvrir la page (ou les boutons ne réagissent pas)</h3><p style="background:#e8f1f8;border-left:4px solid #2E6F9E;padding:8px 10px;border-radius:6px"><b>✅ Le plus simple : ouvre le lien en ligne</b> dans le navigateur de ton téléphone ou de ton ordinateur :<br><a href="https://myteacherismagic.github.io/awa/tg/u10-crime-practice.html" target="_blank" rel="noopener" style="word-break:break-all">https://myteacherismagic.github.io/awa/tg/u10-crime-practice.html</a></p><p><b>Tu as reçu le fichier lui-même ?</b> Alors :</p>
+<ul>
+<li><b>Sur smartphone, évite l'aperçu de l'appli Pronote ou ENT.</b> Il affiche souvent la page mais bloque les boutons et le son. Il faut l'ouvrir dans un vrai navigateur.</li>
+<li><b>iPhone :</b> ouvre l'ENT ou Pronote <b>dans Safari</b> (et non dans l'appli), puis touche le fichier : il s'ouvre dans un onglet Safari. L'aperçu de l'appli <i>Fichiers</i> affiche la page mais ne fait pas fonctionner les boutons.</li>
+<li><b>Android :</b> télécharge le fichier, puis dans l'appli <i>Fichiers</i>, fais un appui long sur le fichier → <i>Ouvrir avec</i> → <b>Chrome</b> (ou Firefox).</li>
+<li><b>En dernier recours, et c'est la solution la plus sûre : ton ordinateur</b> (PC ou Mac). Télécharge le fichier et double-clique dessus : il s'ouvre dans Chrome, Edge, Firefox ou Safari.</li>
+</ul>`,
+sound:`<h3>Je n'entends rien</h3>
+<p>Le son ne vient pas d'internet : c'est <b>la voix de synthèse de ton appareil</b> qui lit le mot. Il faut donc qu'une <b>voix anglaise</b> y soit installée.</p>
+<ul>
+<li><b>Vérifie d'abord le volume.</b> Sur iPhone, <b>désactive le mode silencieux</b> : il coupe aussi cette voix.</li>
+<li><b>iPhone / iPad :</b> Réglages → Accessibilité → Contenu énoncé → Voix → Anglais : télécharge une voix.</li>
+<li><b>Android :</b> Paramètres → cherche « Synthèse vocale » → moteur Google → Installer les données vocales → English (UK ou US).</li>
+<li><b>Windows :</b> Paramètres → Heure et langue → Voix (ou Langue et région) → ajoute une voix English (United Kingdom).</li>
+<li><b>Mac :</b> Réglages Système → Accessibilité → Contenu énoncé → Voix du système → Gérer les voix → English.</li>
+<li>Sur ordinateur, <b>Chrome et Edge</b> proposent souvent déjà des voix anglaises : c'est le plus simple.</li>
+<li>Si la page est ouverte dans l'aperçu d'une appli (Pronote, ENT, Fichiers), le son est souvent bloqué : ouvre-la dans un navigateur (voir « Je n'arrive pas à ouvrir la page »).</li>
+</ul>
+<p class="small">Les chemins des menus peuvent varier selon le modèle. Et si rien ne marche, ce n'est pas grave : tout le reste de la page fonctionne. Lis les mots à voix haute toi-même !</p>`
+};
+function openHelp(k){
+  $('#modalIn').innerHTML = HELP[k] + `<div class="row"><button class="btn" onclick="openHelp('${k==='sound'?'open':'sound'}')">${k==='sound'?'Je n’arrive pas à ouvrir la page':'Je n’entends rien'}</button><button class="btn n" onclick="closeHelp()">Fermer</button></div>`;
+  $('#modal').classList.add('on');
+}
+function closeHelp(){ $('#modal').classList.remove('on'); }
+$('#modal').addEventListener('click', e=>{ if(e.target.id==='modal') closeHelp(); });
+const helpBtns = `<div class="helpbtns"><button class="btn" onclick="openHelp('sound')">🔇 Je n'entends rien, pourquoi ?</button><button class="btn" onclick="openHelp('open')">📵 Je n'arrive pas à ouvrir la page, pourquoi ?</button></div>`;
+
+/* ===================== ONGLETS ===================== */
+const TABS = [['intro','Mode d’emploi'], ...G.map(g=>[g.id,g.t]), ['voc','Vocabulaire'], ['theme','Thème']];
+const T = $('#tabs'), M = $('#main');
+TABS.forEach(([id,label])=>{ const b=el(`<button data-id="${id}">${label}</button>`); b.onclick=()=>show(id); T.appendChild(b); });
+function show(id){
+  [...T.children].forEach(b=>b.classList.toggle('on', b.dataset.id===id));
+  M.innerHTML='';
+  if(TTS) speechSynthesis.cancel();
+  if(id==='intro') intro(); else if(id==='voc') vocab(); else if(id==='theme') theme(); else grammar(G.find(g=>g.id===id));
+  window.scrollTo(0,0);
+}
+
+function intro(){
+  M.appendChild(el(`<section><h2>Comment s'entraîner</h2>
+  <div class="box"><p>Cette page couvre l'<b>Unit 10, <i>Crime in the Digital Age</i></b> : la vidéo <i>High-Tech Crime-Fighting</i>, <i>Sherlock 2.0</i>, <i>Crime-Solving Gadgets</i> et le Language Lab. Le test portera sur :</p>
+  <p>• <b>Grammaire</b> : present perfect ou prétérit, et les <i>if clauses</i> (types 1, 2 et 3) ;</p>
+  <p>• <b>Vocabulaire</b> : 20 expressions à traduire du <b>français vers l'anglais</b>, choisies parmi les ${VOC.length} de la liste ;</p>
+  <p>• <b>Thème</b> : quelques phrases à traduire en anglais, qui mélangent le vocabulaire et la grammaire.</p></div>
+  <h3>Méthode</h3>
+  <p>1. Pour chaque point de grammaire, lis la règle et surtout la rubrique <b>« Ceci plutôt que cela »</b> : elle explique pourquoi une forme fonctionne et pas l'autre.</p>
+  <p>2. Fais les <b>QCM</b> : chaque réponse, juste ou fausse, est expliquée. Puis les <b>transformations</b> : écris ta réponse, vérifie, compare avec le modèle.</p>
+  <p>3. En <b>vocabulaire</b>, avance à ton rythme : <b>Découvrir</b> (tu lis et tu écoutes), <b>Mémoriser</b> (cartes à retourner), puis, si tu veux, un <b>QCM</b>, et enfin le <b>test blanc</b>, le seul moment où tu écris.</p>
+  <p>4. Termine par le <b>thème</b> : traduis, vérifie les points clés, regarde le modèle, puis <b>📒 recopie la phrase corrigée dans ton cahier</b>. Ton cahier sera vérifié.</p>
+  <h3>Un problème ?</h3>
+  <p class="small">La page fonctionne sans connexion internet, de préférence dans un navigateur (Safari, Chrome, Edge, Firefox).</p>
+  ${helpBtns}</section>`));
+}
+
+/* ===================== GRAMMAIRE ===================== */
+function grammar(g){
+  const s = el(`<section><h2>${g.t}</h2><h3>La règle</h3><div class="box">${g.rule}</div><h3>Ceci plutôt que cela</h3></section>`);
+  g.vs.forEach(([y,n,w,fr])=> s.appendChild(el(`<div class="vs"><div class="y"><span class="v">✓</span> <span class="ex">${y}</span></div>${fr?`<div class="tr">${fr}</div>`:''}<div class="n"><span class="x">✗</span> <i>${n}</i></div><div class="why">${w}</div></div>`)));
+  g.dist.forEach(d=> s.appendChild(el(`<div class="dist">${d}</div>`)));
+  if(g.good) s.appendChild(el(`<div class="good">${g.good}</div>`));
+  if(g.warn) s.appendChild(el(`<div class="warn">${g.warn}</div>`));
+  s.appendChild(el(`<h3>QCM</h3>`));
+  g.mcq.forEach((m,k)=>{
+    const it = el(`<div class="item"><div class="q">${k+1}. ${m.q}</div><div class="opts"></div><div class="fb"></div></div>`);
+    const O = it.querySelector('.opts'), F = it.querySelector('.fb');
+    m.o.forEach((o,j)=>{ const b=el(`<button>${o}</button>`); b.onclick=()=>{
+      [...O.children].forEach((x,i)=>{ x.classList.remove('good','bad'); if(i===m.a) x.classList.add('good'); });
+      if(j!==m.a) b.classList.add('bad');
+      F.innerHTML = `<div class="verdict ${j===m.a?'y':'n'}">${j===m.a?'✓ Bien vu !':'✗ Pas tout à fait.'}</div><p>${m.e[j]}</p>${j!==m.a?`<p><b>Bonne réponse :</b> ${m.o[m.a]} — ${m.e[m.a]}</p>`:''}`;
+    }; O.appendChild(b); });
+    s.appendChild(it);
+  });
+  s.appendChild(el(`<h3>Transformations</h3>`));
+  g.tr.forEach((t,k)=>{
+    const it = el(`<div class="item"><div class="small">${t.i}</div><div class="q">${k+1}. ${t.p}</div><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="row"><button class="btn p">Vérifier</button><button class="btn">Voir le modèle</button></div><div class="fb"></div></div>`);
+    const inp = it.querySelector('input'), [bv,bm] = it.querySelectorAll('.btn'), F = it.querySelector('.fb');
+    const model = () => `<p><b>Modèle :</b> <span class="ex">${t.m ? t.m : t.acc[t.acc.length>1 && t.acc[0].split(' ').length===1 ? t.acc.length-1 : 0]}</span></p><p>${t.e}</p>`;
+    bv.onclick = ()=>{ const ok = trOk(inp.value, t.acc); F.innerHTML = `<div class="verdict ${ok?'y':'n'}">${ok?'✓ Correct !':'✗ Pas encore.'}</div>${ok?`<p>${t.e}</p>`:`<p class="small">Relis la règle et réessaie, ou regarde le modèle.</p>`}`; };
+    bm.onclick = ()=>{ F.innerHTML = model(); };
+    inp.addEventListener('keydown', e=>{ if(e.key==='Enter') bv.onclick(); });
+    s.appendChild(it);
+  });
+  M.appendChild(s);
+}
+
+/* ===================== VOCABULAIRE ===================== */
+let VSTEP = 'disc';
+function vocab(){
+  const s = el(`<section><h2>Vocabulaire</h2>
+  <p class="small">Avance à ton rythme. Tu n'écris qu'à la dernière étape.</p>
+  <div class="steps">
+    <button data-s="disc">1 · Découvrir</button><button data-s="cards">2 · Mémoriser</button>
+    <button data-s="qcm">3 · QCM (facultatif)</button><button data-s="test">4 · Test blanc</button>
+  </div>
+  <div class="status snd">${soundStatus()}</div>
+  <div id="vbody"></div></section>`);
+  s.querySelectorAll('.steps button').forEach(b=> b.onclick=()=>vstep(b.dataset.s));
+  M.appendChild(s); vstep(VSTEP);
+}
+function vstep(st){
+  VSTEP = st;
+  document.querySelectorAll('.steps button').forEach(b=>b.classList.toggle('on', b.dataset.s===st));
+  const B = $('#vbody'); B.innerHTML='';
+  if(TTS) speechSynthesis.cancel();
+  ({disc:vDisc, cards:vCards, qcm:vQcm, test:vTest})[st](B);
+}
+const choicePanel = (txt) => `<div class="choice"><p><b>${txt}</b></p><div class="row">
+  <button class="btn g" onclick="vstep('test')">Je me sens au point → test blanc</button>
+  <button class="btn p" onclick="vstep('qcm')">Je préfère une étape intermédiaire → QCM d'abord</button></div></div>`;
+
+function vDisc(B){
+  B.appendChild(el(`<p>Lis la liste tranquillement, écoute la prononciation, repère les petites notes. <b>Rien à écrire.</b></p>`));
+  GROUPS.forEach((gn,gi)=>{
+    const words = VOC.filter(w=>w.g===gi);
+    const tb = el(`<table class="t voc"><tr><th>Français</th><th>Anglais</th></tr></table>`);
+    words.forEach(w=> tb.appendChild(el(`<table><tr><td class="fr">${w.fr}</td><td><span class="en">${w.en}</span>${sayBtn(w.i)}${w.note?`<div class="note">${w.note}</div>`:''}</td></tr></table>`).querySelector('tr')));
+    B.appendChild(el(`<h3>${gn} (${words.length} mots)</h3>`)); B.appendChild(tb);
+  });
+  B.appendChild(el(`<div class="row"><button class="btn n" onclick="vstep('cards')">Étape suivante : mémoriser avec les cartes →</button></div>`));
+}
+
+let DECK=null;
+let AUTO = true; try{ AUTO = localStorage.getItem('crimeAutoSay')!=='off'; }catch(e){}
+function autoBtn(){ return `<button class="btn" id="autoT" title="Lecture automatique au retournement">${AUTO?'🔊 Lecture auto : activée':'🔇 Lecture auto : coupée'}</button>`; }
+function toggleAuto(){ AUTO=!AUTO; try{ localStorage.setItem('crimeAutoSay', AUTO?'on':'off'); }catch(e){} if(!AUTO && TTS) speechSynthesis.cancel(); const b=$('#autoT'); if(b) b.outerHTML=autoBtn(); bindAuto(); }
+function bindAuto(){ const b=$('#autoT'); if(b) b.onclick=toggleAuto; }
+function vCards(B){
+  const sel = el(`<div><p>Une carte = un mot en français. <b>Touche la carte</b> pour voir l'anglais, puis dis honnêtement si tu le savais. Les cartes « À revoir » repassent jusqu'à ce que le paquet soit vide.</p>
+  <div class="row" style="align-items:center"><span id="autoWrap"></span></div><label class="small">Paquet : <select id="deckSel" style="font-size:1rem;padding:4px"><option value="all">Les ${VOC.length} mots</option>${GROUPS.map((g,i)=>`<option value="${i}">${g}</option>`).join('')}</select></label></div>`);
+  B.appendChild(sel);
+  if(TTS){ $('#autoWrap').innerHTML = autoBtn(); bindAuto(); }
+  const area = el(`<div id="cardArea"></div>`); B.appendChild(area);
+  B.appendChild(el(choicePanel(`Quand tu veux, choisis la suite :`)));
+  const start = ()=>{ const v=$('#deckSel').value; const list = VOC.filter(w=>v==='all'||w.g==+v); DECK={queue:shuffle(list.map(w=>w.i)), total:list.length, known:0, flipped:false}; drawCard(); };
+  $('#deckSel').onchange = start; start();
+}
+function drawCard(){
+  const A = $('#cardArea'); if(!A) return;
+  const d = DECK, pct = Math.round(100*d.known/d.total);
+  if(!d.queue.length){
+    A.innerHTML = `<div class="prog"><div style="width:100%"></div></div><div class="card back"><div class="big">🎉 Bravo !</div><div class="hint">Tu as vu tout le paquet (${d.total} mots).</div></div><div class="row"><button class="btn" id="again">Recommencer ce paquet</button></div>`;
+    $('#again').onclick = ()=>$('#deckSel').onchange();
+    return;
+  }
+  const w = VOC[d.queue[0]];
+  A.innerHTML = `<div class="small">Sus : <b>${d.known}</b> / ${d.total} · reste à voir : ${d.queue.length}</div><div class="prog"><div style="width:${pct}%"></div></div>
+  <div class="card${d.flipped?' back':''}" id="card">${d.flipped
+    ? `<div class="small">${w.fr}</div><div class="big">${w.en}</div><div>${sayBtn(w.i)}</div>${w.note?`<div class="hint">${w.note}</div>`:''}`
+    : `<div class="big">${w.fr}</div><div class="hint">Touche la carte pour voir l'anglais</div>`}</div>
+  <div class="row">${d.flipped
+    ? `<button class="btn g" id="kn">✓ Je savais</button><button class="btn r" id="rv">↻ À revoir</button>`
+    : `<button class="btn p" id="fl">Retourner la carte</button>`}</div>`;
+  const flip = ()=>{ if(!d.flipped){ d.flipped=true; drawCard(); if(TTS && VOICE && AUTO) say(w.i); } };
+  $('#card').onclick = flip;
+  if($('#fl')) $('#fl').onclick = flip;
+  if($('#kn')) $('#kn').onclick = ()=>{ d.queue.shift(); d.known++; d.flipped=false; drawCard(); };
+  if($('#rv')) $('#rv').onclick = ()=>{ d.queue.push(d.queue.shift()); d.flipped=false; drawCard(); };
+}
+
+let QZ=null;
+function vQcm(B){
+  B.appendChild(el(`<p>15 mots tirés au hasard : choisis la bonne traduction. <b>Toujours rien à écrire.</b></p>`));
+  const area = el(`<div id="qArea"></div>`); B.appendChild(area);
+  const picks = shuffle(VOC).slice(0,15);
+  QZ = {items:picks.map(w=>{ const pool = shuffle(VOC.filter(x=>x.g===w.g && x.i!==w.i)); const opts = w.trap ? [w, {i:-1, en:w.trap}, pool[0]] : [w, pool[0], pool[1]]; return {w, opts:shuffle(opts)}; }), k:0, score:0, answered:false};
+  drawQ();
+}
+function drawQ(){
+  const A = $('#qArea'); if(!A) return; const z = QZ;
+  if(z.k>=z.items.length){
+    A.innerHTML = `<div class="box"><p class="score">Score : ${z.score} / ${z.items.length}</p><p>${z.score>=12?'Très bien : tu es prêt(e) pour le test blanc.':z.score>=8?'C’est en bonne voie. Repasse un peu les cartes, ou tente le test blanc.':'Repasse par les cartes avant le test blanc : tu progresseras vite.'}</p></div>
+    <div class="row"><button class="btn g" onclick="vstep('test')">Passer au test blanc →</button><button class="btn" onclick="vstep('qcm')">Refaire un QCM</button><button class="btn" onclick="vstep('cards')">Revoir les cartes</button></div>`;
+    return;
+  }
+  const it = z.items[z.k];
+  A.innerHTML = `<div class="small">Question ${z.k+1} / ${z.items.length} · score : ${z.score}</div><div class="prog"><div style="width:${Math.round(100*z.k/z.items.length)}%"></div></div>
+  <div class="item"><div class="q">${it.w.fr}</div><div class="opts" id="qo"></div><div class="fb" id="qf"></div></div>`;
+  const O = $('#qo');
+  it.opts.forEach(o=>{ const b = el(`<button>${o.en}</button>`); b.onclick=()=>{
+    if(z.answered) return; z.answered=true; const ok = o.i===it.w.i; if(ok) z.score++;
+    [...O.children].forEach((x,j)=>{ if(it.opts[j].i===it.w.i) x.classList.add('good'); });
+    if(!ok) b.classList.add('bad');
+    $('#qf').innerHTML = `<div class="verdict ${ok?'y':'n'}">${ok?'✓ Bien vu !':(o.i===-1?'✗ C’est le piège !':'✗ Pas tout à fait.')}</div><p><span class="ex">${it.w.en}</span> ${sayBtn(it.w.i)}${it.w.note?` — <span class="small">${it.w.note}</span>`:''}</p><div class="row"><button class="btn n" id="qn">Suivant →</button></div>`;
+    $('#qn').onclick = ()=>{ z.k++; z.answered=false; drawQ(); };
+  }; O.appendChild(b); });
+}
+
+function vTest(B){
+  const picks = shuffle(VOC).slice(0,20);
+  B.appendChild(el(`<div class="box"><p><b>Test blanc :</b> 20 expressions tirées au hasard parmi les ${VOC.length}, comme le jour du test. Écris la traduction anglaise, puis clique sur <b>Corriger</b>.</p><p class="small">N'oublie pas <i>to</i> devant les verbes, ni l'article (<i>a, an, the</i>) quand il y en a un.</p></div>`));
+  const form = el(`<div></div>`);
+  picks.forEach((w,k)=>{
+    form.appendChild(el(`<div class="item"><div class="q">${k+1}. ${w.fr}</div><input type="text" data-i="${w.i}" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="fb"></div></div>`));
+  });
+  B.appendChild(form);
+  const res = el(`<div></div>`);
+  const row = el(`<div class="row"><button class="btn p" id="corr">Corriger</button><button class="btn" id="redo">Nouveau tirage</button></div>`);
+  B.appendChild(row); B.appendChild(res);
+  $('#corr').onclick = ()=>{
+    let sc=0;
+    form.querySelectorAll('.item').forEach(it=>{
+      const inp = it.querySelector('input'), w = VOC[+inp.dataset.i], ok = vocOk(inp.value, w); if(ok) sc++;
+      it.querySelector('.fb').innerHTML = ok ? `${mk(true)} <span class="ex">${w.en}</span> ${sayBtn(w.i)}` : `${mk(false)} ${inp.value?`<s>${inp.value.replace(/</g,'&lt;')}</s> → `:''}<span class="ex">${w.en}</span> ${sayBtn(w.i)}${w.note?`<div class="small">${w.note}</div>`:''}`;
+    });
+    res.innerHTML = `<div class="box"><p class="score">Score : ${sc} / 20</p><p>${sc>=16?'Excellent !':sc>=12?'Bien : revois les mots en rouge.':'Repasse par les cartes, puis retente un tirage.'}</p></div>`;
+    res.scrollIntoView({behavior:'smooth', block:'center'});
+  };
+  $('#redo').onclick = ()=>vstep('test');
+}
+
+/* ===================== THÈME ===================== */
+function theme(){
+  const s = el(`<section><h2>Thème</h2><p>Traduis chaque phrase en anglais. <b>Vérifier</b> contrôle les points clés ; <b>Voir le modèle</b> affiche une traduction possible. D'autres traductions peuvent être justes !</p>
+  <h3>Les pièges du thème</h3></section>`);
+  THEME_TRAPS.forEach(([y,n,w])=> s.appendChild(el(`<div class="vs"><div class="y"><span class="v">✓</span> <span class="ex">${y}</span></div><div class="n"><span class="x">✗</span> <i>${n}</i></div><div class="why">${w}</div></div>`)));
+  s.appendChild(el(`<div class="warn">${THEME_WARN}</div>`));
+  s.appendChild(el(`<h3>Phrases à traduire</h3>`));
+  THEME.forEach((t,k)=>{
+    const it = el(`<div class="item"><div class="q">${k+1}. ${t.fr}</div><textarea autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><div class="row"><button class="btn p">Vérifier</button><button class="btn">Voir le modèle</button></div><div class="fb"></div></div>`);
+    const ta = it.querySelector('textarea'), [bv,bm] = it.querySelectorAll('.btn'), F = it.querySelector('.fb');
+    const model = ()=> `<p><b>Modèle :</b> <span class="ex">${t.m}</span></p>${t.alt.length?`<p class="small">Aussi accepté : ${t.alt.map(a=>`<i>${a}</i>`).join(' · ')}</p>`:''}${t.tip?`<p>${t.tip}</p>`:''}<p class="small">📒 Recopie la phrase corrigée dans ton cahier.</p>`;
+    bv.onclick = ()=>{
+      const a = norm(ta.value); if(!a){ F.innerHTML = `<p class="small">Écris d'abord ta traduction.</p>`; return; }
+      const pad = ` ${a} `; let n=0;
+      const lis = t.k.map(key=>{
+        let ok = key.a ? key.a.some(x=>pad.includes(` ${norm(x)} `)) : new RegExp(key.re).test(a);
+        if(ok && key.not && a.includes(key.not)) ok=false;
+        if(ok) n++; return `<li>${mk(ok)} ${key.l}</li>`;
+      }).join('');
+      F.innerHTML = `<p><b>Points clés : ${n} / ${t.k.length}</b></p><ul class="keys">${lis}</ul>${n===t.k.length?'<p class="verdict y">✓ Tous les points clés y sont. Compare quand même avec le modèle.</p>':'<p class="small">Corrige ce qui est en rouge, puis vérifie à nouveau, ou regarde le modèle.</p>'}`;
+    };
+    bm.onclick = ()=>{ F.innerHTML = (F.querySelector('.keys')? F.innerHTML : '') + model(); };
+    s.appendChild(it);
+  });
+  M.appendChild(s);
+}
+
+show('intro');
+</script>
+<!-- awa-share v1 -->
+<style>
+#awa-share-btn{position:fixed;right:12px;bottom:12px;z-index:9999;background:#2E6F9E;color:#fff;border:0;border-radius:999px;padding:9px 14px;font:600 14px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer}
+#awa-share-btn:active{background:#16324F}
+#awa-share-toast{position:fixed;left:50%;bottom:62px;transform:translateX(-50%);z-index:9999;background:#2E7D4F;color:#fff;padding:8px 14px;border-radius:8px;font:14px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;display:none;max-width:90%;text-align:center;word-break:break-all}
+body{padding-bottom:64px}
+@media print{#awa-share-btn,#awa-share-toast{display:none!important}}
+</style>
+<button id="awa-share-btn" type="button">🔗 Partager</button>
+<div id="awa-share-toast"></div>
+<script>
+(function(){
+  var URL_ONLINE="https://myteacherismagic.github.io/awa/tg/u10-crime-practice.html";
+  var btn=document.getElementById('awa-share-btn'),toast=document.getElementById('awa-share-toast');
+  function say(m){toast.textContent=m;toast.style.display='block';clearTimeout(say.t);say.t=setTimeout(function(){toast.style.display='none'},3000)}
+  function fallback(){
+    var t=document.createElement('textarea');t.value=URL_ONLINE;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';
+    document.body.appendChild(t);t.select();
+    var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+    document.body.removeChild(t);
+    say(ok?'✓ Lien copié : colle-le où tu veux':URL_ONLINE);
+  }
+  function copy(){
+    if(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext){
+      navigator.clipboard.writeText(URL_ONLINE).then(function(){say('✓ Lien copié : colle-le où tu veux')},fallback);
+    } else fallback();
+  }
+  btn.addEventListener('click',function(){
+    if(navigator.share){navigator.share({title:document.title,url:URL_ONLINE}).catch(function(e){if(e&&e.name!=='AbortError')copy();});}
+    else copy();
+  });
+})();
+</script>
+</body>
+</html>

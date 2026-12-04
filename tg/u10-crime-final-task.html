@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Ivan Puig-Otero">
+<title>Unit 10, Crime in the Digital Age – Final task: Who dunnit? Death at the birthday party</title>
+<style>
+:root{--navy:#16324F;--teal:#2E6F9E;--red:#A83232;--green:#2E7D4F;--grey:#F4F6F7;--line:#D9DEE3;--ink:#1d2733;--muted:#5a6672;--yellow:#FFF8DC;--redsoft:#FBECEC;--bluesoft:#E8F1F8;--greensoft:#E7F3EC}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:hidden}
+body{background:var(--grey);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.55}
+header{background:var(--navy);color:#fff;padding:18px 16px 14px}
+header .unit{font-size:13px;letter-spacing:2px;text-transform:uppercase;opacity:.85}
+header h1{margin:4px 0 0;font-size:24px;line-height:1.2}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px 40px}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;position:sticky;top:0;background:var(--grey);z-index:5}
+nav button{flex:1 1 auto}
+button{font:inherit;cursor:pointer;border-radius:10px;border:2px solid var(--teal);background:#fff;color:var(--teal);padding:9px 14px;font-weight:600}
+button.on,button.primary{background:var(--teal);color:#fff}
+button.navy{background:var(--navy);border-color:var(--navy);color:#fff}
+button:disabled{opacity:.6;cursor:default}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+h2{color:var(--navy);font-size:22px;margin:6px 0 10px}
+h3{color:var(--teal);font-size:18px;margin:14px 0 8px}
+.hidden{display:none !important}
+.ok{color:var(--green);font-weight:800}.ko{color:var(--red);font-weight:800}
+.tr{display:block;font-size:14px;font-style:italic;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:16px}
+td,th{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--navy);color:#fff}
+.tablewrap{overflow-x:auto}
+.box-distinguish{background:var(--redsoft);border:2px solid var(--red);border-radius:12px;padding:10px 14px;margin:12px 0}
+.box-distinguish b.t{color:var(--red)}
+.box-info{background:var(--bluesoft);border-radius:12px;padding:10px 14px;margin:12px 0}
+.box-subtle{background:var(--yellow);border:1px solid #e8d48a;border-radius:12px;padding:10px 14px;margin:12px 0}
+.pair{border-left:4px solid var(--teal);padding:6px 12px;margin:10px 0;background:#fff}
+.pair p{margin:3px 0}
+.why{color:var(--muted);font-size:15px}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;border-color:var(--line);color:var(--ink);font-weight:500}
+.opt.right{background:var(--greensoft);border-color:var(--green)}
+.opt.wrong{background:var(--redsoft);border-color:var(--red)}
+.fb{border-radius:10px;padding:10px 12px;margin-top:10px;font-size:16px}
+.fb.good{background:var(--greensoft);border-left:5px solid var(--green)}
+.fb.bad{background:var(--redsoft);border-left:5px solid var(--red)}
+.fb.note{background:var(--bluesoft);border-left:5px solid var(--teal)}
+input.t,textarea.t{font:inherit;width:100%;padding:9px 10px;border:2px solid var(--line);border-radius:10px}
+input.t:focus,textarea.t:focus{outline:none;border-color:var(--teal)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.steps button{font-size:15px;padding:7px 10px}
+.progress{height:9px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0}
+.bar{height:100%;background:var(--teal);width:0;transition:width .3s}
+.flash{min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:2px solid var(--teal);border-radius:16px;background:#fff;padding:18px;cursor:pointer;font-size:24px;font-weight:700;color:var(--navy)}
+.flash small{font-size:14px;font-weight:500;color:var(--muted);margin-top:8px}
+.say{border:none;background:none;padding:0 4px;font-size:18px;cursor:pointer}
+.score{font-size:40px;font-weight:800;color:var(--navy)}
+.modal-bg{position:fixed;inset:0;background:rgba(10,20,30,.55);display:flex;align-items:flex-start;justify-content:center;padding:20px 12px;z-index:50;overflow-y:auto}
+.modal{background:#fff;border-radius:14px;max-width:640px;width:100%;padding:18px}
+.helpbtns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.status{font-size:14px;color:var(--muted)}
+.keys li{list-style:none;margin:3px 0}
+.keys{padding-left:0}
+footer{text-align:center;font-size:13px;color:var(--muted);padding:18px 16px 26px}
+@media (max-width:520px){header h1{font-size:20px}.flash{font-size:20px}}
+</style>
+</head>
+<body>
+<header><div class="unit">Unit 10, Crime in the Digital Age · Final task</div><h1>Who dunnit? Death at the birthday party</h1></header>
+<div class="wrap">
+<nav id="tabs">
+  <button data-tab="howto" class="on">Mode d'emploi</button>
+  <button data-tab="vocab">Vocabulary</button>
+  <button data-tab="phrases">Useful phrases</button>
+  <button data-tab="grammar">Grammar</button>
+  <button data-tab="phono">Phonology</button>
+  <button data-tab="cue">My cue card</button>
+</nav>
+
+<section id="howto">
+  <div class="card">
+    <h2>Mode d'emploi</h2>
+    <p><b>The scenario.</b> It's Saturday night. A Terminale student is celebrating his / her 18th birthday in a big house: music, friends, phones everywhere. Then, around midnight, for the first time ever, <b>someone is found dead in the pantry</b>. The police arrive: a detective duo, a 21st-century <b>Holmes and Watson</b>, armed with all the hi-tech tools of the unit. Nobody can leave the house. Everyone has a secret. <b>Who dunnit?</b></p>
+    <h3>Les quatre actes (12 à 15 minutes en tout)</h3>
+    <ul>
+      <li><b>Act 1 – the party</b> : la victime est bien vivante et au centre de tout : blagues, disputes, menaces. Puis on découvre le corps dans le cellier. Qui le trouve ? Qui crie ? Qui filme ?</li>
+      <li><b>Act 2 – the interrogations and flashbacks</b> : les enquêteurs interrogent les suspects un par un. Quand un suspect raconte, la scène avec la victime est jouée en <b>flashback</b> : elle révèle un mobile… ou un mensonge.</li>
+      <li><b>Act 3 – the evidence</b> : l'expert présente les preuves numériques et le téléphone de la victime « parle » : la victime lit ses derniers messages ou messages vocaux. L'avocat conteste au nom de la vie privée, et un rebondissement relance tout.</li>
+      <li><b>Act 4 – "Elementary"</b> : la déduction finale. Pendant que Holmes 2.0 explique, la vraie scène du cellier est rejouée en dernier flashback (arrêt sur image ou noir avant la fin). Les données ne suffisent pas : il faut <i>raisonner</i> pour démasquer le coupable.</li>
+    </ul>
+    <h3>Les flashbacks et les décors</h3>
+    <p>Chaque flashback se joue devant un <b>décor projeté</b> au vidéoprojecteur : le lycée, un arrêt de bus, une plage l'été dernier, une chambre… Préparez 3 ou 4 décors avec un générateur d'images par IA, en écrivant le prompt <b>en anglais</b>. Pour signaler le flashback : un narrateur (<i>Two weeks earlier…</i>), un changement de lumière, une musique.</p>
+    <div class="tablewrap"><table>
+      <tr><th>Prompt (example)</th><th>Pour quelle scène ?</th></tr>
+      <tr><td><i>An empty high school corridor with lockers, late afternoon light, realistic photo, no people</i></td><td>la dispute devant les casiers, deux semaines plus tôt</td></tr>
+      <tr><td><i>A bus stop at night in the rain, neon lights, cinematic, no people</i></td><td>le rendez-vous secret</td></tr>
+      <tr><td><i>A sunny beach in summer, a beach bar, cinematic, no people</i></td><td>les vacances où tout a commencé</td></tr>
+      <tr><td><i>A dark pantry in a big house, shelves of food, a party light under the door, no people</i></td><td>le flashback final</td></tr>
+    </table></div>
+    <div class="box-info"><b>Bon à savoir :</b> écrivez toujours <i>no people</i> (ce sont vous, les acteurs) et jamais de sang ni de personne réelle. Gardez les images en paysage, au format de l'écran.</div>
+    <h3>Les rôles</h3>
+    <div class="tablewrap"><table>
+      <tr><th>Rôle</th><th>Ce qu'il fait</th></tr>
+      <tr><td><b>The victim</b> (1)</td><td>vivant(e) à l'acte 1, présent(e) dans les flashbacks de l'acte 2, « parle » par son téléphone à l'acte 3, revient dans le flashback final</td></tr>
+      <tr><td><b>Holmes 2.0 et Watson 2.0</b> (2)</td><td>mènent l'enquête, posent les questions, déduisent</td></tr>
+      <tr><td><b>The tech / forensic expert</b> (1)</td><td>présente les preuves numériques : sonnette connectée, données de localisation, reconnaissance faciale, téléphone de la victime</td></tr>
+      <tr><td><b>The host</b> (1)</td><td>a organisé la soirée, connaît tout le monde… et cache quelque chose, lui aussi</td></tr>
+      <tr><td><b>The suspects</b> (4 ou 5)</td><td>chacun a un mobile, un alibi et un secret ; l'un d'eux est le coupable</td></tr>
+      <tr><td><b>The privacy lawyer</b> (1, facultatif)</td><td>conteste les preuves : <i>That's an unreasonable search! Do you have a warrant?</i></td></tr>
+      <tr><td><b>A witness, a journalist, a narrator</b> (1 ou 2, facultatifs)</td><td>ouvre ou ferme l'épisode, apporte un indice</td></tr>
+    </table></div>
+    <div class="box-info"><b>L'autre groupe est le jury.</b> Pendant votre épisode, il prend des notes. Avant l'acte 4, il doit désigner le coupable et dire pourquoi. Votre mystère doit donc être <b>résoluble</b> : de vrais indices… et quelques fausses pistes (<i>red herrings</i>).</div>
+    <div class="box-info"><b>La leçon de Sherlock.</b> <i>Today, we all have access to massive amounts of data, but genius is in how you use that information.</i> Les outils high-tech donnent des pistes, mais ils se trompent (Jorge Molina), filment tout le monde et posent la question de la vie privée. C'est le raisonnement qui démasque le coupable.</div>
+    <h3>Les règles du jeu</h3>
+    <ul>
+      <li>Tout le groupe joue : 11 ou 12 acteurs, <b>12 à 15 minutes</b>, et chacun parle <b>au moins trois fois</b>.</li>
+      <li>Choisissez ensemble le coupable et gardez le secret jusqu'à l'acte 4.</li>
+      <li>Une <b>toute petite fiche</b> en main, avec des mots-clés en puces seulement (voir l'onglet <i>My cue card</i>).</li>
+      <li>Réutilisez le vocabulaire, les documents et la grammaire de la séquence : present perfect / prétérit, <i>if clauses</i>, modaux de déduction.</li>
+      <li>La victime est un personnage inventé. Pas de détails sanglants, ni sur scène ni sur les décors : c'est un <i>whodunnit</i>, pas un film d'horreur. Aucune personne réelle sur les images. Ne visez jamais un camarade réel.</li>
+      <li>Deux notes : une note de groupe et une note personnelle. Et surtout : passez un bon moment !</li>
+    </ul>
+    <p>Dans cette page : le vocabulaire, des phrases toutes faites à prononcer, la grammaire, la phonologie, et un modèle de fiche.</p>
+    <div class="helpbtns">
+      <button class="navy" data-help="open">📵 Je n'arrive pas à ouvrir la page, pourquoi ?</button>
+      <button class="navy" data-help="sound">🔇 Je n'entends rien, pourquoi ?</button>
+    </div>
+  </div>
+</section>
+
+<section id="vocab" class="hidden">
+  <div class="card">
+    <h2>Vocabulary</h2>
+    <p class="status"><span id="ttsStatus"></span> · <a href="#" data-help="sound">Je n'entends rien ?</a></p>
+    <div class="steps" id="vsteps">
+      <button data-step="discover" class="on">1. Découvrir</button>
+      <button data-step="memo">2. Mémoriser</button>
+      <button data-step="choice">3. Choisir</button>
+      <button data-step="qcm">4. QCM (facultatif)</button>
+      <button data-step="blank">5. Test blanc</button>
+    </div>
+  </div>
+  <div id="st-discover" class="card"><h2>1. Discover</h2><p>Lis les mots bloc par bloc. Clique sur 🔊 pour écouter. Rien à écrire.</p><div id="bank"></div><div class="row"><button class="primary" data-goto="memo">Étape suivante : mémoriser →</button></div></div>
+  <div id="st-memo" class="card hidden">
+    <h2>2. Memorise</h2>
+    <div class="row" id="autoRow"><button id="autoBtn"></button></div>
+    <p>Choisis un paquet : <select id="deckSel" style="font:inherit;padding:6px;border-radius:8px"></select> <button id="deckGo">Commencer</button></p>
+    <div id="memoArea" class="hidden">
+      <div class="status" id="memoCount"></div><div class="progress"><div class="bar" id="memoBar"></div></div>
+      <div class="flash" id="flash"></div>
+      <div class="row" id="memoBtns"><button class="primary" id="knew">✓ Je savais</button><button id="again">↻ À revoir</button></div>
+    </div>
+    <div id="memoDone" class="hidden"><p class="ok">Bravo, paquet terminé !</p><button class="primary" data-goto="choice">Étape suivante →</button></div>
+  </div>
+  <div id="st-choice" class="card hidden"><h2>3. Your choice</h2><p>Tu as fini les cartes. Que préfères-tu ?</p><div class="row"><button class="primary" data-goto="blank">Je me sens au point → test blanc</button><button data-goto="qcm">Je préfère une étape intermédiaire → QCM d'abord</button></div></div>
+  <div id="st-qcm" class="card hidden">
+    <h2>4. Multiple choice (optional)</h2>
+    <div class="status" id="vqCount"></div><div class="progress"><div class="bar" id="vqBar"></div></div>
+    <div id="vq"></div><div class="row"><button class="primary hidden" id="vqNext">Next →</button></div>
+    <div id="vqEnd" class="hidden"><div class="score" id="vqScore"></div><p id="vqMsg"></p><div class="row"><button class="primary" data-goto="blank">Passer au test blanc →</button><button id="vqRestart">Refaire un QCM</button></div></div>
+  </div>
+  <div id="st-blank" class="card hidden">
+    <h2>5. Mock test</h2><p>Write the English translation. 20 mots tirés au hasard.</p>
+    <div id="bt"></div>
+    <div class="row"><button class="primary" id="btCheck">Corriger</button><button id="btNew">Nouveau tirage</button></div>
+    <div id="btRes" class="hidden"><div class="score" id="btScore"></div><p id="btMsg"></p></div>
+  </div>
+</section>
+
+<section id="phrases" class="hidden">
+  <div class="card"><h2>Useful phrases</h2><p>Des phrases prêtes à l'emploi, classées par situation. Clique sur 🔊 pour les écouter, puis répète-les à voix haute.</p><div id="phr"></div></div>
+</section>
+
+<section id="grammar" class="hidden">
+  <div class="card">
+    <h2>1. Questioning: present perfect or preterite?</h2>
+    <p>Les enquêteurs posent deux sortes de questions. Le moment précis de la soirée → <b>prétérit</b>. Une durée jusqu'à maintenant, un bilan → <b>present perfect</b>.</p>
+    <div class="tablewrap"><table>
+      <tr><th>Question</th><th>Pourquoi</th></tr>
+      <tr><td>Where <b>were</b> you at midnight?<span class="tr">Où étais-tu à minuit ?</span></td><td>moment daté, terminé → prétérit (ES : <i>¿Dónde estabas…?</i>)</td></tr>
+      <tr><td>What <b>did</b> you <b>do</b> after the cake?<span class="tr">Qu'as-tu fait après le gâteau ?</span></td><td>étape du récit → prétérit</td></tr>
+      <tr><td>How long <b>have</b> you <b>known</b> the victim?<span class="tr">Depuis combien de temps connais-tu la victime ?</span></td><td>« depuis » + présent en français → present perfect (ES : <i>¿Desde cuándo…?</i>)</td></tr>
+      <tr><td><b>Have</b> you ever <b>seen</b> this phone before?<span class="tr">As-tu déjà vu ce téléphone ?</span></td><td>bilan jusqu'à maintenant → present perfect (ES : <i>¿Has visto…?</i>)</td></tr>
+    </table></div>
+    <h2 style="margin-top:18px">2. Accusing: if clauses</h2>
+    <p>Pour accuser, on refait la soirée « autrement » : <b>type 3</b>, le passé qui n'a pas eu lieu. Pour une hypothèse sur maintenant : <b>type 2</b>. Et toujours : <b>jamais will / would juste après if</b>.</p>
+    <p><span class="ok">✓</span> <i>If you <b>had stayed</b> in the garden, the camera <b>would have filmed</b> you.</i><span class="tr">Si tu étais resté dans le jardin, la caméra t'aurait filmé.</span></p>
+    <p><span class="ok">✓</span> <i>If you <b>had</b> nothing to hide, you <b>wouldn't be</b> so nervous.</i><span class="tr">Si tu n'avais rien à cacher, tu ne serais pas si nerveux.</span></p>
+    <h2 style="margin-top:18px">3. Deducing: modals of deduction</h2>
+    <p>Le détective ne dit pas « je pense que… » : il <b>déduit</b>. Tu connais les modaux ; au passé, on ajoute <b>have + participe passé</b>.</p>
+    <div class="tablewrap"><table>
+      <tr><th>Certitude</th><th>Présent</th><th>Passé</th></tr>
+      <tr><td>presque sûr (oui)</td><td>She <b>must</b> be lying.</td><td>She <b>must have taken</b> the keys.<span class="tr">Elle a dû prendre les clés.</span></td></tr>
+      <tr><td>possible</td><td>He <b>might</b> know something.</td><td>He <b>might have seen</b> the culprit.<span class="tr">Il a peut-être vu le coupable.</span></td></tr>
+      <tr><td>impossible (non)</td><td>It <b>can't</b> be him.</td><td>He <b>can't have done</b> it: he was dancing!<span class="tr">Ça ne peut pas être lui : il dansait !</span></td></tr>
+    </table></div>
+    <p class="why">🇪🇸 <i>Debió de coger las llaves</i> = She must have taken the keys · <i>No pudo hacerlo</i> = He can't have done it.</p>
+  </div>
+  <div class="card"><h2>This rather than that</h2><div id="pairs"></div>
+    <div class="box-distinguish"><b class="t">⚠ À distinguer : mustn't et can't</b><br><b>mustn't</b> = interdiction (<i>You mustn't leave the house</i>). Pour dire « ça ne peut pas être lui », c'est <b>can't</b> : <i>It can't be him · He can't have done it.</i></div>
+    <div class="box-distinguish"><b class="t">⚠ À distinguer : had (type 2) et had + participe (type 3)</b><br><i>If you <b>had</b> an alibi…</i> = si tu avais un alibi (type 2). <i>If you <b>had told</b> the truth…</i> = si tu avais dit la vérité (type 3).</div>
+    <div class="box-info"><b>Bon à savoir :</b> <i>the police</i> est un pluriel : <i>The police <b>have</b> arrived.</i> Et <i>evidence</i> est indénombrable : <i>a piece of evidence</i>, jamais <i>an evidence</i>.</div>
+  </div>
+  <div class="card"><h2>Multiple choice</h2><div class="status" id="gqCount"></div><div id="gq"></div><div class="row"><button class="primary hidden" id="gqNext">Next →</button></div><div id="gqEnd" class="hidden"><div class="score" id="gqScore"></div><p id="gqMsg"></p><button class="primary" id="gqRestart">Recommencer</button></div></div>
+  <div class="card"><h2>Transformations</h2><p>Rewrite each sentence as a detective, a suspect or Holmes 2.0 would say it.</p><div id="tf"></div></div>
+</section>
+
+<section id="phono" class="hidden">
+  <div class="card">
+    <h2>1. Alibis in the past: -ed endings</h2>
+    <p>Les alibis se racontent au prétérit. La terminaison <b>-ed</b> a trois prononciations : <b>/t/</b> après un son sourd (<i>walked, kissed</i>), <b>/d/</b> après un son sonore (<i>stayed, screamed</i>), <b>/ɪd/</b> seulement après t ou d (<i>waited, decided</i>). Et dans <b>must have</b>, <i>have</i> se réduit : <b>/ˈmʌstəv/</b>.</p>
+    <div id="ph1"></div>
+    <div class="box-distinguish"><b class="t">⚠ À distinguer</b><br><span class="ok">✓</span> /wɔːkt/ <i>I walked.</i> · <span class="ko">✗</span> /ˈwɔːkɪd/ (« walk-id ») : on n'ajoute une syllabe qu'après t ou d.</div>
+  </div>
+  <div class="card">
+    <h2>2. Contrastive stress</h2>
+    <p>Pour nier ou accuser, on <b>appuie</b> sur les mots qui s'opposent (en majuscules).</p>
+    <div id="ph2"></div>
+    <p class="status">La voix de synthèse marque peu l'accent : exagère-le toi-même en répétant.</p>
+  </div>
+  <div class="card">
+    <h2>3. Intonation</h2>
+    <p><b>Question fermée</b> (réponse oui / non) : la voix <b>monte</b> à la fin ↗. <b>Question ouverte</b> (<i>where, when, why</i>…) : elle <b>descend</b> ↘. <b>Surprise, accusation</b> : grande montée, puis chute ↗↘.</p>
+    <div id="ph3"></div>
+  </div>
+  <div class="card"><h2>Check yourself</h2><div class="status" id="pqCount"></div><div id="pq"></div><div class="row"><button class="primary hidden" id="pqNext">Next →</button></div><div id="pqEnd" class="hidden"><div class="score" id="pqScore"></div><button class="primary" id="pqRestart">Recommencer</button></div></div>
+</section>
+
+<section id="cue" class="hidden">
+  <div class="card">
+    <h2>My cue card</h2>
+    <p>Une <b>toute petite fiche</b> : elle t'aide à ne pas perdre le fil, elle ne se lit pas. À 12, il faut surtout connaître <b>le signal</b> : la réplique qui annonce la tienne.</p>
+    <div class="tablewrap"><table><tr><th>✓ On y met</th><th>✗ On n'y met pas</th></tr>
+      <tr><td>des mots-clés en puces · l'ordre de tes répliques · ton signal · 2 ou 3 expressions à placer · ton mobile, ton alibi, ton secret</td><td>des phrases entières · tout le script · la traduction en français · l'identité du coupable si tu ne la connais pas</td></tr></table></div>
+    <h3>Example 1 (a suspect)</h3>
+    <div class="card" style="background:#FFF8DC;max-width:440px">
+      <b>ME</b> : the victim's ex · <b>motive</b> : jealous · <b>secret</b> : deleted a photo
+      <ul style="margin:6px 0"><li>ACT 1 · signal "Happy birthday!" → dance, argue w/ victim</li><li>ACT 2 · "Where were you at midnight?" → garden, smoking</li><li>"How long have you known…?" → since 2nd</li><li>deny → "I've never seen this phone!"</li><li>accuse → "If she hadn't lied…"</li><li>ACT 3 · photo deleted?! → "Do you have a warrant?"</li></ul>
+    </div>
+    <h3>Example 2 (Holmes 2.0)</h3>
+    <div class="card" style="background:#FFF8DC;max-width:440px">
+      <ul style="margin:6px 0"><li>ACT 2 · "Nobody leaves the house."</li><li>Q: where / midnight? · how long / known?</li><li>"You were seen near the pantry!"</li><li>ACT 3 · Watson: data → "data ≠ truth (Molina)"</li><li>ACT 4 · clue 1: doorbell 11.52 · clue 2: smartwatch</li><li>"must have… / can't have…" → "Elementary."</li></ul>
+    </div>
+    <h3>Example 3 (the victim)</h3>
+    <div class="card" style="background:#FFF8DC;max-width:440px">
+      <ul style="margin:6px 0"><li>ACT 1 · centre of the party · tease the host · threat → "I know your secret."</li><li>signal "Where's the cake?" → go to the pantry</li><li>ACT 2 · flashback 1 (corridor) w/ suspect A: money</li><li>flashback 2 (bus stop) w/ suspect B: the photo</li><li>ACT 3 · voice note 11.48 → "meet me in the pantry"</li><li>ACT 4 · final flashback · freeze</li></ul>
+    </div>
+    <div class="box-info"><b>Bon à savoir :</b> répétez au moins deux fois en entier, avec un chronomètre : 12 à 15 minutes, c'est vite dépassé à 12. Si tu bloques, regarde ta fiche, puis relève la tête avant de parler.</div>
+  </div>
+</section>
+</div>
+
+<!-- MODALS -->
+<div class="modal-bg hidden" id="m-open"><div class="modal">
+  <h2>📵 Je n'arrive pas à ouvrir la page</h2><p style="background:#e8f1f8;border-left:4px solid #2E6F9E;padding:8px 10px;border-radius:6px"><b>✅ Le plus simple : ouvre le lien en ligne</b> dans le navigateur de ton téléphone ou de ton ordinateur :<br><a href="https://myteacherismagic.github.io/awa/tg/u10-crime-final-task.html" target="_blank" rel="noopener" style="word-break:break-all">https://myteacherismagic.github.io/awa/tg/u10-crime-final-task.html</a></p><p><b>Tu as reçu le fichier lui-même ?</b> Alors :</p>
+  <p>Le plus souvent, la page s'est ouverte dans un <b>aperçu</b> (appli Pronote, ENT ou Fichiers) : elle s'affiche, mais les boutons ne marchent pas.</p>
+  <ul>
+    <li><b>iPhone</b> : ouvre l'ENT ou Pronote dans <b>Safari</b> (pas dans l'appli), puis touche le fichier.</li>
+    <li><b>Android</b> : télécharge le fichier, puis dans l'appli <b>Fichiers</b>, appui long → <b>Ouvrir avec</b> → <b>Chrome</b> (ou Firefox).</li>
+    <li><b>En dernier recours, la solution la plus sûre</b> : un ordinateur (PC ou Mac), double-clic sur le fichier.</li>
+  </ul>
+  <button class="primary" data-close>Fermer</button>
+</div></div>
+<div class="modal-bg hidden" id="m-sound"><div class="modal">
+  <h2>🔇 Je n'entends rien</h2>
+  <ul>
+    <li>Vérifie le <b>volume</b> et, sur iPhone, désactive le <b>mode silencieux</b> (bouton sur le côté).</li>
+    <li>Le son vient de la <b>voix de synthèse de ton appareil</b>, pas d'internet : il faut une voix anglaise installée.</li>
+    <li><b>iPhone</b> : Réglages → Accessibilité → Contenu énoncé → Voix → Anglais.</li>
+    <li><b>Android</b> : Paramètres → Gestion globale ou Système → Langue et saisie → Synthèse vocale → installer l'anglais.</li>
+    <li><b>Windows</b> : Paramètres → Heure et langue → Voix → ajouter une voix anglaise.</li>
+    <li><b>Mac</b> : Réglages Système → Accessibilité → Contenu énoncé → Voix du système.</li>
+    <li>Les chemins peuvent varier selon les appareils. Sur ordinateur, <b>Chrome</b> et <b>Edge</b> proposent souvent déjà des voix anglaises.</li>
+    <li>Si rien ne marche : pas de panique, <b>tout le reste de la page fonctionne</b>.</li>
+  </ul>
+  <button class="primary" data-close>Fermer</button>
+</div></div>
+
+<footer>© 2026 Ivan Puig-Otero. Tous droits réservés.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* ---------- tabs & modals ---------- */
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  ['howto','vocab','phrases','grammar','phono','cue'].forEach(t=>$(t).classList.toggle('hidden',t!==b.dataset.tab));
+  window.scrollTo({top:0});
+});
+document.addEventListener('click',e=>{
+  const h=e.target.closest('[data-help]'); if(h){e.preventDefault();$(h.dataset.help==='open'?'m-open':'m-sound').classList.remove('hidden');}
+  if(e.target.closest('[data-close]')||e.target.classList.contains('modal-bg')) document.querySelectorAll('.modal-bg').forEach(m=>m.classList.add('hidden'));
+});
+
+/* ---------- speech ---------- */
+let voice=null, ttsOK=('speechSynthesis' in window);
+function pickVoice(){ if(!ttsOK) return; const v=speechSynthesis.getVoices(); voice=v.find(x=>/en[-_]GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null; updStatus(v.length);}
+function updStatus(n){ $('ttsStatus').textContent = !ttsOK ? "🔇 Cet appareil ne sait pas lire à voix haute." : voice ? "🔊 Voix anglaise : "+voice.name : (n? "🔇 Aucune voix anglaise trouvée sur cet appareil." : "🔊 Lecture à voix haute disponible.");
+  $('autoRow').classList.toggle('hidden',!ttsOK);}
+if(ttsOK){pickVoice(); speechSynthesis.onvoiceschanged=pickVoice;} else updStatus(0);
+function say(t){
+  if(!ttsOK){$('m-sound').classList.remove('hidden');return;}
+  const vs=speechSynthesis.getVoices();
+  if(!voice && vs.length){$('m-sound').classList.remove('hidden');return;}
+  speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t.replace(/\bsb\b/g,'somebody').replace(/\bsth\b/g,'something')); u.lang='en-GB'; if(voice)u.voice=voice; u.rate=0.9; speechSynthesis.speak(u);
+}
+document.addEventListener('click',e=>{const s=e.target.closest('.say'); if(s){e.preventDefault();e.stopPropagation();say(s.dataset.t);}});
+let autoRead=true; try{autoRead=localStorage.getItem('u10ft_autoread')!=='off';}catch(e){}
+function drawAuto(){$('autoBtn').textContent= autoRead?"🔊 Lecture auto : activée":"🔇 Lecture auto : coupée";}
+$('autoBtn').onclick=()=>{autoRead=!autoRead; if(!autoRead&&ttsOK)speechSynthesis.cancel(); try{localStorage.setItem('u10ft_autoread',autoRead?'on':'off');}catch(e){} drawAuto();}; drawAuto();
+const sayBtn=t=>`<button class="say" data-t="${esc(t)}" aria-label="Écouter">🔊</button>`;
+
+/* ================= VOCABULARY ================= */
+const BLOCKS=["The party and the crime scene","The investigation","Hi-tech evidence"];
+const V=[
+ {b:0,fr:"une soirée d'anniversaire",en:"a birthday party"},
+ {b:0,fr:"l'hôte (celui qui reçoit)",en:"the host",trap:"the hoster",note:"the host = celui qui reçoit ; a guest = un invité."},
+ {b:0,fr:"un invité",en:"a guest",trap:"an invited"},
+ {b:0,fr:"le cellier, le garde-manger",en:"the pantry",trap:"the cellar",note:"a cellar = une cave."},
+ {b:0,fr:"un corps, un cadavre",en:"a body",alt:["a corpse","a dead body"],trap:"a corps",note:"a corps /kɔː/ = un corps d'armée !"},
+ {b:0,fr:"être retrouvé mort",en:"be found dead",trap:"be found death",note:"dead = adjectif (mort) ; death = nom (la mort)."},
+ {b:0,fr:"une scène de crime",en:"a crime scene",trap:"a crime stage"},
+ {b:0,fr:"la victime",en:"the victim"},
+ {b:0,fr:"un meurtre",en:"a murder"},
+ {b:0,fr:"un meurtrier",en:"a murderer",alt:["a killer"]},
+ {b:0,fr:"l'arme du crime",en:"the murder weapon",trap:"the crime weapon"},
+ {b:0,fr:"hurler, crier",en:"scream",alt:["shout"]},
+ {b:0,fr:"se disputer avec qqn",en:"argue with sb",alt:["have a row with sb","quarrel with sb"],trap:"discuss with sb",note:"Faux ami : discuss = parler de, débattre."},
+ {b:0,fr:"s'éclipser, filer en douce",en:"sneak out",alt:["slip away","slip out"]},
+ {b:0,fr:"être jaloux de qqn",en:"be jealous of sb",trap:"be jealous on sb"},
+ {b:1,fr:"un enquêteur, un inspecteur",en:"a detective",alt:["an investigator","an inspector"]},
+ {b:1,fr:"une enquête (policière)",en:"an investigation",alt:["an inquiry","an enquiry"],trap:"a survey",note:"Faux ami : a survey = une enquête d'opinion, un sondage."},
+ {b:1,fr:"interroger qqn",en:"question sb",alt:["interrogate sb","interview sb"],trap:"investigate sb"},
+ {b:1,fr:"un témoin",en:"a witness",trap:"a testimony"},
+ {b:1,fr:"une déposition, un témoignage",en:"a statement",alt:["a testimony"]},
+ {b:1,fr:"un suspect",en:"a suspect",trap:"a suspicious",note:"suspicious = louche, soupçonneux (adjectif)."},
+ {b:1,fr:"un mobile (de crime)",en:"a motive",trap:"a mobile",note:"Faux ami : a mobile = un téléphone portable, ou un mobile suspendu."},
+ {b:1,fr:"un alibi",en:"an alibi"},
+ {b:1,fr:"un indice",en:"a clue",trap:"an indice",note:"an indice n'existe pas."},
+ {b:1,fr:"une fausse piste",en:"a red herring",trap:"a false track",note:"Mot à mot : un hareng rouge !"},
+ {b:1,fr:"accuser qqn de faire qqch",en:"accuse sb of doing sth",trap:"accuse sb to do sth",note:"accuse sb OF + V-ing."},
+ {b:1,fr:"nier",en:"deny",trap:"negate"},
+ {b:1,fr:"mentir",en:"lie",note:"lie – lied – lied (mentir) ; lie – lay – lain (être allongé)."},
+ {b:1,fr:"avouer",en:"confess",alt:["admit"],trap:"avow"},
+ {b:1,fr:"le coupable",en:"the culprit",alt:["the murderer","the killer"],trap:"the guilty",note:"guilty = coupable (adjectif) : He is guilty."},
+ {b:1,fr:"coupable (adjectif)",en:"guilty",trap:"culpable"},
+ {b:1,fr:"résoudre une affaire",en:"solve a case",alt:["crack a case","solve the case","crack the case"],trap:"resolve a case"},
+ {b:1,fr:"déduire",en:"deduce",trap:"deduct",note:"Faux ami : to deduct = déduire… une somme (soustraire) !"},
+ {b:2,fr:"une preuve, des preuves",en:"evidence",unc:1,trap:"an evidence",note:"Indénombrable : a piece of evidence."},
+ {b:2,fr:"des données de localisation",en:"location data",unc:1,trap:"location datas"},
+ {b:2,fr:"la vidéosurveillance",en:"CCTV",alt:["closed-circuit television","video surveillance"],unc:1},
+ {b:2,fr:"la reconnaissance faciale",en:"facial recognition",unc:1,alt:["face recognition"]},
+ {b:2,fr:"une sonnette connectée (avec caméra)",en:"a smart doorbell",alt:["a video doorbell","a Ring doorbell"]},
+ {b:2,fr:"une montre connectée",en:"a smartwatch",alt:["a smart watch"],trap:"a connected watch"},
+ {b:2,fr:"des empreintes digitales",en:"fingerprints",trap:"digital prints"},
+ {b:2,fr:"l'ADN",en:"DNA",unc:1,trap:"ADN"},
+ {b:2,fr:"déverrouiller un téléphone",en:"unlock a phone",alt:["unlock a smartphone"]},
+ {b:2,fr:"supprimer un message",en:"delete a message",trap:"suppress a message"},
+ {b:2,fr:"pirater (un téléphone)",en:"hack",alt:["hack into"]},
+ {b:2,fr:"pister qqn",en:"track sb",trap:"trace sb"},
+ {b:2,fr:"un mandat (de perquisition)",en:"a warrant",alt:["a search warrant"],trap:"a mandate",note:"Faux ami : a mandate = un mandat politique."},
+ {b:2,fr:"une atteinte à la vie privée",en:"an invasion of privacy",alt:["invasion of privacy"],trap:"an evasion of privacy"},
+ {b:2,fr:"des quantités massives de données",en:"massive amounts of data",alt:["huge amounts of data"]}
+];
+const isArt=w=>/^(a|an|the)$/.test(w);
+function canonV(s){s=s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’‘`]/g,"'").replace(/[.,!?;:"()]/g,' ').replace(/-/g,' ');
+  s=s.replace(/\b(somebody|someone|sb)\b/g,' ').replace(/\b(something|sth)\b/g,' ').replace(/\b(one's|ones|his|her|your|their|my)\b/g,' ');
+  s=s.replace(/\s+/g,' ').trim().replace(/^to /,''); return s;}
+function checkV(item,input){ // returns {ok, msg}
+  const raw=input.trim(); if(!raw)return{ok:false,empty:true};
+  const hyAcc=[item.en].concat(item.alt||[]).filter(a=>a.includes('-')&&a!=='a rendez-vous');
+  if(hyAcc.length && !raw.includes('-')){ const alt=item.alt||[]; const noHyOK=alt.some(a=>!a.includes('-')&&canonV(a)===canonV(raw));
+    if(!noHyOK && hyAcc.some(a=>canonV(a)===canonV(raw)||canonV(a).replace(/^(a|an|the) /,'')===canonV(raw).replace(/^(a|an|the) /,''))) return {ok:false,msg:"Presque ! Le trait d'union est obligatoire : c'est un adjectif composé."}; }
+  let A=canonV(raw); const accs=[item.en].concat(item.alt||[]);
+  for(const acc of accs){ let E=canonV(acc);
+    if(A===E) return {ok:true,hy:(acc.includes('-')&&!raw.includes('-'))};
+    const ew=E.split(' '),aw=A.split(' ');
+    if(isArt(ew[0]) && ew.slice(1).join(' ')===A) return {ok:true,hy:(acc.includes('-')&&!raw.includes('-'))};
+    if(isArt(aw[0]) && aw.slice(1).join(' ')===(isArt(ew[0])?ew.slice(1).join(' '):E)){
+      if(!isArt(ew[0]) && item.unc) return {ok:false,msg:"Pas d'article devant un nom indénombrable."};
+      return {ok:true,hy:(acc.includes('-')&&!raw.includes('-'))};}
+  }
+  return {ok:false};
+}
+// bank
+$('bank').innerHTML=BLOCKS.map((bn,bi)=>`<h3>${bi+1}. ${bn}</h3><div class="tablewrap"><table><tr><th>Français</th><th>English</th></tr>${V.filter(v=>v.b===bi).map(v=>`<tr><td>${esc(v.fr)}</td><td><b>${esc(v.en)}</b>${(v.alt||[]).length?` <span class="why">(= ${esc(v.alt.join(' / '))})</span>`:''} ${sayBtn(v.en)}${v.note?`<span class="tr" style="font-style:normal">${esc(v.note)}</span>`:''}</td></tr>`).join('')}</table></div>`).join('');
+// steps
+function goStep(s){document.querySelectorAll('#vsteps button').forEach(b=>b.classList.toggle('on',b.dataset.step===s));['discover','memo','choice','qcm','blank'].forEach(x=>$('st-'+x).classList.toggle('hidden',x!==s));
+  if(s==='qcm')vqStart(); if(s==='blank'&&!$('bt').innerHTML)btNew(); window.scrollTo({top:0});}
+document.querySelectorAll('#vsteps button').forEach(b=>b.onclick=()=>goStep(b.dataset.step));
+document.addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if(g)goStep(g.dataset.goto);});
+// flashcards
+$('deckSel').innerHTML=`<option value="all">Tous les mots (${V.length})</option>`+BLOCKS.map((b,i)=>`<option value="${i}">${b} (${V.filter(v=>v.b===i).length})</option>`).join('');
+let deck=[],total=0,known=0,flipped=false;
+$('deckGo').onclick=()=>{const v=$('deckSel').value;deck=shuffle(V.filter(x=>v==='all'||x.b===+v));total=deck.length;known=0;$('memoArea').classList.remove('hidden');$('memoDone').classList.add('hidden');showCard();};
+function showCard(){flipped=false;$('memoCount').textContent=`${known} / ${total} mots sus · ${deck.length} restants`;$('memoBar').style.width=(known/total*100)+'%';
+  if(!deck.length){$('memoArea').classList.add('hidden');$('memoDone').classList.remove('hidden');return;}
+  $('flash').innerHTML=`${esc(deck[0].fr)}<small>Touche la carte pour la retourner</small>`;$('memoBtns').classList.add('hidden');}
+$('flash').onclick=()=>{if(!deck.length||flipped)return;flipped=true;const c=deck[0];$('flash').innerHTML=`${esc(c.en)} ${sayBtn(c.en)}<small>${esc(c.fr)}</small>`;$('memoBtns').classList.remove('hidden');if(autoRead&&ttsOK&&voice)say(c.en);};
+$('knew').onclick=()=>{known++;deck.shift();showCard();};
+$('again').onclick=()=>{deck.push(deck.shift());showCard();};
+// vocab QCM
+let vq=[],vi=0,vs=0,vAns=false;
+function vqStart(){vq=shuffle(V).slice(0,15);vi=0;vs=0;$('vqEnd').classList.add('hidden');$('vq').classList.remove('hidden');vRender();}
+function vRender(){const it=vq[vi];vAns=false;$('vqCount').textContent=`Mot ${vi+1} / 15 · score : ${vs}`;$('vqBar').style.width=(vi/15*100)+'%';
+  let opts=[it.en]; if(it.trap)opts.push(it.trap);
+  const pool=shuffle(V.filter(x=>x!==it).map(x=>x.en)); while(opts.length<3)opts.push(pool.pop()); opts=shuffle(opts);
+  $('vq').innerHTML=`<p><b>${esc(it.fr)}</b></p>`+opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')+`<div id="vfb"></div>`;
+  $('vq').querySelectorAll('.opt').forEach(b=>b.onclick=()=>vPick(b));$('vqNext').classList.add('hidden');}
+function vPick(b){if(vAns)return;vAns=true;const it=vq[vi],o=b.dataset.o,good=o===it.en;
+  $('vq').querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.o===it.en)x.classList.add('right');});
+  if(good)vs++;else b.classList.add('wrong');
+  const trap=!good&&it.trap&&o===it.trap;
+  $('vfb').innerHTML=`<div class="fb ${good?'good':'bad'}">${good?'<span class="ok">✓ Correct.</span>':`<span class="ko">✗ ${trap?"C'est le piège !":'Non.'}</span> Réponse : <b>${esc(it.en)}</b>.`} ${it.note?esc(it.note):''} ${sayBtn(it.en)}</div>`;
+  $('vqNext').textContent=vi<14?'Next →':'Voir mon score';$('vqNext').classList.remove('hidden');$('vqCount').textContent=`Mot ${vi+1} / 15 · score : ${vs}`;}
+$('vqNext').onclick=()=>{vi++;if(vi<15)vRender();else{$('vq').classList.add('hidden');$('vqNext').classList.add('hidden');$('vqEnd').classList.remove('hidden');$('vqBar').style.width='100%';$('vqScore').textContent=vs+' / 15';$('vqMsg').textContent=vs>=13?'Très bien ! Tu es prêt(e) pour le test blanc.':vs>=9?'Pas mal. Repasse les cartes « À revoir », ou tente le test blanc.':'Retourne aux cartes avant le test blanc.';}};
+$('vqRestart').onclick=vqStart;
+// mock test
+let bt=[];
+function btNew(){bt=shuffle(V).slice(0,20);$('btRes').classList.add('hidden');$('btCheck').disabled=false;
+  $('bt').innerHTML=bt.map((it,i)=>`<div style="margin:10px 0"><label for="bt${i}"><b>${i+1}.</b> ${esc(it.fr)}</label><input class="t" id="bt${i}" autocomplete="off" autocapitalize="off" spellcheck="false"><div id="btf${i}"></div></div>`).join('');}
+$('btNew').onclick=()=>{btNew();window.scrollTo({top:$('st-blank').offsetTop-60});};
+$('btCheck').onclick=()=>{let s=0;bt.forEach((it,i)=>{const r=checkV(it,$('bt'+i).value);if(r.ok)s++;
+  $('btf'+i).innerHTML=r.ok?`<div class="fb good"><span class="ok">✓</span> ${esc(it.en)}</div>`:`<div class="fb bad"><span class="ko">✗</span> Réponse : <b>${esc(it.en)}</b>${(it.alt||[]).length?' (ou '+esc(it.alt.join(' / '))+')':''}. ${r.msg?esc(r.msg):''} ${it.note?esc(it.note):''}</div>`;});
+  $('btRes').classList.remove('hidden');$('btScore').textContent=s+' / 20';$('btMsg').textContent=s>=17?'Excellent !':s>=12?'Bien. Revois les mots marqués ✗ avec les cartes, puis refais un tirage.':'Reprends les cartes, puis refais un tirage.';$('btCheck').disabled=true;};
+
+/* ================= PHRASES ================= */
+const PH=[
+ ["Detectives: questioning",[["Nobody leaves the house!","Personne ne quitte la maison !"],["Where were you at midnight?","Où étais-tu à minuit ?"],["What did you do after the cake?","Qu'as-tu fait après le gâteau ?"],["How long have you known the victim?","Depuis combien de temps connais-tu la victime ?"],["Who can confirm that?","Qui peut le confirmer ?"]]],
+ ["Suspects: alibis and denials",[["I was in the garden the whole time.","J'étais dans le jardin tout le temps."],["I've never seen this phone before!","Je n'ai jamais vu ce téléphone !"],["I didn't do it, I swear!","Ce n'est pas moi, je le jure !"],["Ask her, she was with me.","Demandez-lui, elle était avec moi."],["I had nothing to do with it.","Je n'ai rien à voir avec ça."]]],
+ ["Accusing someone",[["It must have been him!","Ça a dû être lui !"],["She had a motive: she was jealous.","Elle avait un mobile : elle était jalouse."],["You were seen near the pantry!","On t'a vu près du cellier !"],["Why did you lie to us?","Pourquoi nous as-tu menti ?"],["If you hadn't sneaked out, you wouldn't be a suspect.","Si tu ne t'étais pas éclipsé, tu ne serais pas suspect."]]],
+ ["Flashbacks",[["Two weeks earlier…","Deux semaines plus tôt…"],["Let's go back to 11.30.","Revenons à 23 h 30."],["That's not what happened!","Ce n'est pas ce qui s'est passé !"],["Tell us what really happened.","Dis-nous ce qui s'est vraiment passé."]]],
+ ["The victim",[["I know your secret.","Je connais ton secret."],["If you tell anyone, I'll post the photo.","Si tu le dis à quelqu'un, je publie la photo."],["You owe me money.","Tu me dois de l'argent."],["Voice note, 11.48 pm: meet me in the pantry.","Message vocal, 23 h 48 : rejoins-moi dans le cellier."]]],
+ ["The tech expert",[["According to the location data…","D'après les données de localisation…"],["The doorbell camera filmed someone at 11.52.","La caméra de la sonnette a filmé quelqu'un à 23 h 52."],["Facial recognition has identified a guest.","La reconnaissance faciale a identifié un invité."],["This photo was deleted at 12.04.","Cette photo a été supprimée à 0 h 04."],["The victim's smartwatch stopped at midnight.","La montre connectée de la victime s'est arrêtée à minuit."]]],
+ ["The privacy lawyer objects",[["Objection! That's an invasion of privacy.","Objection ! C'est une atteinte à la vie privée."],["Do you have a warrant?","Avez-vous un mandat ?"],["This is an unreasonable search.","C'est une fouille abusive."],["Data can be wrong: remember Jorge Molina!","Les données peuvent se tromper : souvenez-vous de Jorge Molina !"],["My client has nothing to hide, but he has rights.","Mon client n'a rien à cacher, mais il a des droits."]]],
+ ["The final deduction",[["Elementary, my dear Watson.","Élémentaire, mon cher Watson."],["The data told us where. Logic tells us who.","Les données nous ont dit où. La logique nous dit qui."],["Everything points to one person.","Tout désigne une seule personne."],["He can't have done it: he was singing.","Ça ne peut pas être lui : il chantait."],["The culprit is… you!","Le coupable, c'est… toi !"]]],
+ ["The jury",[["We think the culprit is… because…","Nous pensons que le coupable est… parce que…"],["It can't have been her, since…","Ça ne peut pas être elle, puisque…"],["The clue that gave it away was…","L'indice qui l'a trahi, c'était…"]]],
+];
+$('phr').innerHTML=PH.map(g=>`<h3>${esc(g[0])}</h3><div class="tablewrap"><table>${g[1].map(p=>`<tr><td><b>${esc(p[0])}</b> ${sayBtn(p[0])}<span class="tr">${esc(p[1])}</span></td></tr>`).join('')}</table></div>`).join('');
+
+/* ================= GRAMMAR ================= */
+const PAIRS=[
+ ["Where were you at midnight?","Where have you been at midnight?","« à minuit » : moment daté et terminé → prétérit. Le present perfect ne va jamais avec un moment précis.","Où étais-tu à minuit ?"],
+ ["How long have you known the victim?","How long do you know the victim?","« depuis combien de temps » + présent en français → present perfect en anglais.","Depuis combien de temps connais-tu la victime ?"],
+ ["If you had stayed in the garden, the camera would have filmed you.","If you would have stayed in the garden, the camera would have filmed you.","Jamais would juste après if : type 3 = if + had + participe passé.","Si tu étais resté dans le jardin, la caméra t'aurait filmé."],
+ ["She must have taken the keys.","She must took the keys.","Déduction sur le passé : must have + participe passé.","Elle a dû prendre les clés."],
+ ["He can't have done it: he was dancing!","He mustn't have done it: he was dancing!","Déduction négative : can't have. mustn't exprime une interdiction.","Ça ne peut pas être lui : il dansait !"],
+ ["The police have found a clue.","The police has found a clue.","the police est un pluriel en anglais.","La police a trouvé un indice."]
+];
+const GQ=[
+ {q:"Where ____ at 11.30 last night?",o:[["were you",1,"Moment daté et terminé : prétérit."],["have you been",0,"Le present perfect ne va pas avec un moment précis du passé."],["are you",0,"Présent : ne colle pas avec last night."]]},
+ {q:"How long ____ the host?",o:[["have you known",1,"Durée jusqu'à maintenant : present perfect."],["do you know",0,"Calque du français « depuis combien de temps connais-tu »."],["did you know",0,"Le prétérit couperait la relation du présent : or tu le connais toujours."]]},
+ {q:"If you ____ the truth, we wouldn't suspect you now.",o:[["told",1,"Hypothèse sur maintenant : type 2, if + prétérit."],["would tell",0,"Jamais would juste après if."],["will tell",0,"Jamais will après if, et la principale est au conditionnel."]]},
+ {q:"If the doorbell hadn't filmed him, we ____ him.",o:[["would never have found",1,"Type 3 : would have + participe passé."],["would never find",0,"La subordonnée est au past perfect : la principale doit suivre (would have)."],["will never have found",0,"will ne va pas avec un passé imaginaire."]]},
+ {q:"Her phone was in the pantry. She ____ there.",o:[["must have been",1,"Déduction (presque sûr) sur le passé : must have + V-en."],["must be",0,"Présent : or on parle de ce qui s'est passé pendant la soirée."],["must been",0,"Il manque have."]]},
+ {q:"He was singing on stage at midnight. He ____ the victim!",o:[["can't have killed",1,"Impossible : can't have + participe passé."],["mustn't have killed",0,"mustn't = interdiction, pas une déduction."],["can't kill",0,"Il faut le passé : can't have killed."]]},
+ {q:"The police ____ three suspects so far.",o:[["have questioned",1,"so far = bilan jusqu'à maintenant ; the police = pluriel → have."],["has questioned",0,"the police est un pluriel : have."],["questioned",0,"so far appelle le present perfect."]]},
+ {q:"The tech expert found ____ on the victim's phone.",o:[["a piece of evidence",1,"evidence est indénombrable : a piece of evidence."],["an evidence",0,"evidence est indénombrable : pas de a / an."],["evidences",0,"Pas de pluriel en -s pour evidence."]]}
+];
+let gi=0,gs=0,gAns=false,gOrder=[];
+function gStart(){gi=0;gs=0;gOrder=shuffle(GQ.map((x,j)=>j));$('gqEnd').classList.add('hidden');$('gq').classList.remove('hidden');gRender();}
+function gRender(){const it=GQ[gOrder[gi]];gAns=false;$('gqCount').textContent=`Question ${gi+1} / ${GQ.length} · score : ${gs}`;
+  const opts=shuffle(it.o.map((x,j)=>j));
+  $('gq').innerHTML=`<p><b>${esc(it.q)}</b></p>`+opts.map(j=>`<button class="opt" data-j="${j}">${esc(it.o[j][0])}</button>`).join('')+`<div id="gfb"></div>`;
+  $('gq').querySelectorAll('.opt').forEach(b=>b.onclick=()=>gPick(+b.dataset.j));$('gqNext').classList.add('hidden');}
+function gPick(j){if(gAns)return;gAns=true;const it=GQ[gOrder[gi]],good=it.o[j][1]===1,c=it.o.findIndex(x=>x[1]===1);
+  $('gq').querySelectorAll('.opt').forEach(b=>{b.disabled=true;const k=+b.dataset.j;if(k===c)b.classList.add('right');if(k===j&&!good)b.classList.add('wrong');});
+  if(good)gs++;
+  $('gfb').innerHTML=`<div class="fb ${good?'good':'bad'}">${good?'<span class="ok">✓ Correct.</span> ':'<span class="ko">✗ Non.</span> '}${it.o[j][2]}${good?'':`<br><b>Bonne réponse : ${esc(it.o[c][0])}</b> – ${it.o[c][2]}`}</div>`;
+  $('gqNext').textContent=gi<GQ.length-1?'Next →':'Voir mon score';$('gqNext').classList.remove('hidden');$('gqCount').textContent=`Question ${gi+1} / ${GQ.length} · score : ${gs}`;}
+$('gqNext').onclick=()=>{gi++;if(gi<GQ.length)gRender();else{$('gq').classList.add('hidden');$('gqNext').classList.add('hidden');$('gqEnd').classList.remove('hidden');$('gqScore').textContent=gs+' / '+GQ.length;$('gqMsg').textContent=gs>=GQ.length-1?'Excellent !':gs>=GQ.length/2?'Bien. Relis les paires ✓ / ✗ et recommence.':'Relis les trois règles, puis recommence.';}};
+$('gqRestart').onclick=gStart; gStart();
+const norm=s=>{s=s.toLowerCase().replace(/[’‘`]/g,"'");
+  s=s.replace(/\bwon't\b/g,'will not').replace(/\bcan't\b/g,'cannot').replace(/n't\b/g,' not').replace(/'ll\b/g,' will').replace(/'re\b/g,' are').replace(/'m\b/g,' am').replace(/'s not\b/g,' is not');
+  return ' '+s.replace(/[.,!?;:"()]/g,' ').replace(/\s+/g,' ').trim()+' ';};
+const BE=/ (am|is|are|was|were|be|been)( not)? used to /;
+const keyOK=(k,a)=>k[1].test(a)&&!(k[2]&&BE.test(a));
+const TF=[
+ {src:"(Detective) Ask the suspect: what place / him / at 11 pm last night?",model:"Where were you at 11 pm last night?",keys:[["prétérit : were",/ where were you /]],why:"Moment daté et terminé : prétérit."},
+ {src:"(Detective) Ask her: since when / she / know the host?",model:"How long have you known the host?",keys:[["how long + present perfect",/ how long have you known /]],why:"« Depuis combien de temps » : present perfect, avec how long."},
+ {src:"(Accusing) You didn't lock the pantry door, so the culprit got in.",model:"If you had locked the pantry door, the culprit wouldn't have got in.",keys:[["if + had + participe passé",/ if you had locked /],["would not have + participe passé",/ would not have (got|gotten|come|been able) /]],why:"Le passé refait autrement : type 3."},
+ {src:"(Holmes 2.0) I'm almost sure she took the keys.",model:"She must have taken the keys.",keys:[["must have + participe passé",/ must have taken /]],why:"Déduction (presque sûr) sur le passé : must have + V-en."},
+ {src:"(Holmes 2.0) It's impossible that he did it: he was singing.",model:"He can't have done it: he was singing.",keys:[["can't have + participe passé",/ (cannot|can not) have done /]],why:"Impossibilité sur le passé : can't have + V-en (et non mustn't)."}
+];
+$('tf').innerHTML=TF.map((t,i)=>`<div class="card" style="margin:10px 0"><p><b>${i+1}.</b> ${esc(t.src)}</p><input class="t" id="tf${i}" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="row"><button class="primary" data-tfc="${i}">Vérifier</button><button data-tfm="${i}">Voir le modèle</button></div><div id="tff${i}"></div></div>`).join('');
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-tfc]'),m=e.target.closest('[data-tfm]');
+  if(c){const i=+c.dataset.tfc,a=norm($('tf'+i).value);if(a.trim()==='')return;const r=TF[i].keys.map(k=>[k[0],keyOK(k,a)]);
+    $('tff'+i).innerHTML=`<div class="fb ${r.every(x=>x[1])?'good':'bad'}"><ul class="keys">${r.map(x=>`<li>${x[1]?'<span class="ok">✓</span>':'<span class="ko">✗</span>'} ${x[0]}</li>`).join('')}</ul>${TF[i].why}</div>`;}
+  if(m){const i=+m.dataset.tfm;$('tff'+i).innerHTML=`<div class="fb note"><b>Modèle :</b> ${esc(TF[i].model)} ${sayBtn(TF[i].model)}<br>${TF[i].why}</div>`;}
+});
+
+/* ================= PHONOLOGY ================= */
+const ex=list=>`<div class="tablewrap"><table>${list.map(p=>`<tr><td>${p[0]} ${sayBtn(p[2]||p[0].replace(/<[^>]+>/g,''))}${p[1]?`<span class="tr">${p[1]}</span>`:''}</td></tr>`).join('')}</table></div>`;
+$('ph1').innerHTML=ex([["I <b>walked</b> in the garden. /t/","son sourd (k) → /t/"],["I <b>stayed</b> in the kitchen. /d/","son sonore → /d/"],["I <b>waited</b> for her. /ɪd/","après t ou d → une syllabe en plus"],["She <b>must have</b> left. /ˈmʌstəv/","have se réduit"]]);
+$('ph2').innerHTML=ex([["I didn't <b>KILL</b> him, I <b>ARGUED</b> with him!","","I didn't kill him, I argued with him!"],["It wasn't <b>ME</b>, it was <b>HER</b>!","","It wasn't me, it was her!"],["I was in the <b>GARDEN</b>, not in the <b>PANTRY</b>!","","I was in the garden, not in the pantry!"]]);
+$('ph3').innerHTML=ex([["Where were you at <b>midnight</b>? ↘","question ouverte : la voix descend"],["Were you in the <b>pantry</b>? ↗","question fermée : la voix monte"],["<b>You</b>?! ↗↘","surprise, accusation : grande montée, puis chute"]]);
+const PQ=[
+ {q:"« I walked » : comment se prononce -ed ?",o:[["/t/",1,"Après un son sourd (k), -ed se prononce /t/."],["/ɪd/",0,"/ɪd/ seulement après t ou d (waited, decided)."]]},
+ {q:"« I waited » : comment se prononce -ed ?",o:[["/ɪd/, avec une syllabe en plus",1,"Après t ou d, -ed ajoute une syllabe : /ˈweɪtɪd/."],["/d/",0,"Après t, on ajoute une syllabe : /ɪd/."]]},
+ {q:"« Were you in the pantry? » : la voix…",o:[["monte à la fin ↗",1,"Question fermée (oui / non) : intonation montante."],["descend à la fin ↘",0,"La voix descend pour les questions ouvertes (where, when, why…)."]]},
+ {q:"« It wasn't ME, it was HER! » : pourquoi ces mots sont-ils accentués ?",o:[["Parce qu'ils s'opposent (contraste)",1,"Accent de contraste : on appuie sur ce qui s'oppose."],["Parce que ce sont des pronoms",0,"Les pronoms sont d'habitude inaccentués : ici, c'est le contraste qui compte."]]}
+];
+let pi=0,ps=0,pAns=false;
+function pStart(){pi=0;ps=0;$('pqEnd').classList.add('hidden');$('pq').classList.remove('hidden');pRender();}
+function pRender(){const it=PQ[pi];pAns=false;$('pqCount').textContent=`Question ${pi+1} / ${PQ.length} · score : ${ps}`;
+  $('pq').innerHTML=`<p><b>${esc(it.q)}</b></p>`+it.o.map((o,j)=>`<button class="opt" data-j="${j}">${esc(o[0])}</button>`).join('')+`<div id="pfb"></div>`;
+  $('pq').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(pAns)return;pAns=true;const j=+b.dataset.j,good=it.o[j][1]===1,c=it.o.findIndex(x=>x[1]===1);
+    $('pq').querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.j===c)x.classList.add('right');});if(!good)b.classList.add('wrong');if(good)ps++;
+    $('pfb').innerHTML=`<div class="fb ${good?'good':'bad'}">${good?'<span class="ok">✓ Correct.</span> ':'<span class="ko">✗ Non.</span> '}${it.o[j][2]}${good?'':`<br><b>Bonne réponse : ${esc(it.o[c][0])}</b> – ${it.o[c][2]}`}</div>`;
+    $('pqNext').textContent=pi<PQ.length-1?'Next →':'Voir mon score';$('pqNext').classList.remove('hidden');});
+  $('pqNext').classList.add('hidden');}
+$('pqNext').onclick=()=>{pi++;if(pi<PQ.length)pRender();else{$('pq').classList.add('hidden');$('pqNext').classList.add('hidden');$('pqEnd').classList.remove('hidden');$('pqScore').textContent=ps+' / '+PQ.length;}};
+$('pqRestart').onclick=pStart; pStart();
+</script>
+<!-- awa-share v1 -->
+<style>
+#awa-share-btn{position:fixed;right:12px;bottom:12px;z-index:9999;background:#2E6F9E;color:#fff;border:0;border-radius:999px;padding:9px 14px;font:600 14px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer}
+#awa-share-btn:active{background:#16324F}
+#awa-share-toast{position:fixed;left:50%;bottom:62px;transform:translateX(-50%);z-index:9999;background:#2E7D4F;color:#fff;padding:8px 14px;border-radius:8px;font:14px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;display:none;max-width:90%;text-align:center;word-break:break-all}
+body{padding-bottom:64px}
+@media print{#awa-share-btn,#awa-share-toast{display:none!important}}
+</style>
+<button id="awa-share-btn" type="button">🔗 Partager</button>
+<div id="awa-share-toast"></div>
+<script>
+(function(){
+  var URL_ONLINE="https://myteacherismagic.github.io/awa/tg/u10-crime-final-task.html";
+  var btn=document.getElementById('awa-share-btn'),toast=document.getElementById('awa-share-toast');
+  function say(m){toast.textContent=m;toast.style.display='block';clearTimeout(say.t);say.t=setTimeout(function(){toast.style.display='none'},3000)}
+  function fallback(){
+    var t=document.createElement('textarea');t.value=URL_ONLINE;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';
+    document.body.appendChild(t);t.select();
+    var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+    document.body.removeChild(t);
+    say(ok?'✓ Lien copié : colle-le où tu veux':URL_ONLINE);
+  }
+  function copy(){
+    if(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext){
+      navigator.clipboard.writeText(URL_ONLINE).then(function(){say('✓ Lien copié : colle-le où tu veux')},fallback);
+    } else fallback();
+  }
+  btn.addEventListener('click',function(){
+    if(navigator.share){navigator.share({title:document.title,url:URL_ONLINE}).catch(function(e){if(e&&e.name!=='AbortError')copy();});}
+    else copy();
+  });
+})();
+</script>
+</body>
+</html>

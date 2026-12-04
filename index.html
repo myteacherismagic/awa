@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWA – Entraînements d'anglais – M. Puig-Otero</title>
+<style>
+  :root{--navy:#16324F;--teal:#2E6F9E;--red:#A83232;--green:#2E7D4F;--light:#F4F6F7}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--light);color:#1c2733;line-height:1.45}
+  header{background:var(--navy);color:#fff;padding:22px 16px 18px}
+  header h1{margin:0 0 4px;font-size:1.45rem}
+  header p{margin:0;opacity:.85;font-size:.95rem}
+  main{max-width:760px;margin:0 auto;padding:16px}
+  .tip{background:#e8f1f8;border-left:4px solid var(--teal);padding:10px 12px;border-radius:6px;font-size:.92rem;margin-bottom:18px}
+  nav.levels{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  nav.levels a{background:#fff;border:1px solid #d5dde3;color:var(--navy);text-decoration:none;padding:6px 12px;border-radius:999px;font-weight:600;font-size:.9rem}
+  section{margin-bottom:22px}
+  section h2{color:var(--navy);font-size:1.15rem;margin:0 0 8px;padding-bottom:4px;border-bottom:2px solid var(--teal)}
+  section h3{color:var(--teal);font-size:.98rem;margin:12px 0 6px}
+  .card{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #dde4e9;border-radius:10px;padding:10px 12px;margin-bottom:8px}
+  .card a.title{flex:1;color:var(--navy);text-decoration:none;font-weight:600}
+  .card a.title small{display:block;font-weight:400;color:#5b6b78;font-size:.82rem;margin-top:2px}
+  .card button{flex:none;border:1px solid var(--teal);background:#fff;color:var(--teal);border-radius:8px;padding:6px 10px;font-size:.85rem;cursor:pointer}
+  .card button:active{background:var(--teal);color:#fff}
+  #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--green);color:#fff;padding:8px 14px;border-radius:8px;font-size:.9rem;display:none;max-width:90%}
+  footer{text-align:center;font-size:.8rem;color:#5b6b78;padding:20px 16px 28px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎯 English practice</h1>
+  <p>Entraînements en ligne – M. Puig-Otero, lycée Dhuoda</p>
+</header>
+<main>
+  <div class="tip">Touche le titre pour ouvrir l'entraînement. Le bouton <b>🔗 Partager</b> envoie le lien (Snap, WhatsApp, SMS…) ou le copie.</div>
+
+  <nav class="levels">
+    <a href="#tg">Terminale</a><a href="#tamc">Terminale AMC</a><a href="#bts">BTS</a><a href="#methodo">Méthodologie</a>
+  </nav>
+
+  <section id="tg">
+    <h2>Terminale</h2>
+    <div class="card"><a class="title" href="tg/u10-crime-practice.html">Unit 10 – Crime in the Digital Age<small>Vocabulary &amp; grammar practice</small></a><button data-share>🔗 Partager</button></div>
+    <div class="card"><a class="title" href="tg/u10-crime-final-task.html">Unit 10 – Final task: Who dunnit?<small>Death at the birthday party</small></a><button data-share>🔗 Partager</button></div>
+    <div class="card"><a class="title" href="tg/u11-love-swipe-practice.html">Unit 11 – Love at First Swipe<small>Vocabulary &amp; grammar practice</small></a><button data-share>🔗 Partager</button></div>
+    <div class="card"><a class="title" href="tg/u11-love-swipe-final-task.html">Unit 11 – Final task: Rules of Attraction<small>1994 vs 2026</small></a><button data-share>🔗 Partager</button></div>
+    <div class="card"><a class="title" href="tg/dc1-get-ready.html">Devoir commun DC1 – Get ready<small>Social media</small></a><button data-share>🔗 Partager</button></div>
+  </section>
+
+  <section id="tamc">
+    <h2>Terminale AMC</h2>
+    <div class="card"><a class="title" href="tamc/the-crown-practice.html">The Crown<small>Practice for the test</small></a><button data-share>🔗 Partager</button></div>
+  </section>
+
+  <section id="bts">
+    <h2>BTS</h2>
+    <h3>BTS CIEL</h3>
+    <div class="card"><a class="title" href="bts/ciel/u1-3-test.html">Units 1-3<small>Test practice</small></a><button data-share>🔗 Partager</button></div>
+    <div class="card"><a class="title" href="bts/ciel/u6-test-practice.html">Unit 6 – Technology and Working Practices<small>Test practice</small></a><button data-share>🔗 Partager</button></div>
+    <h3>BTS MGTMN</h3>
+    <div class="card"><a class="title" href="bts/mgtmn/u1-3-test.html">Units 1-3<small>Test practice</small></a><button data-share>🔗 Partager</button></div>
+  </section>
+
+  <section id="methodo">
+    <h2>Méthodologie</h2>
+    <div class="card"><a class="title" href="methodo/co-cycle-terminal.html">Compréhension orale<small>Cycle terminal</small></a><button data-share>🔗 Partager</button></div>
+    <div class="card"><a class="title" href="methodo/co-cycle-terminal-bts.html">Compréhension orale<small>Cycle terminal et BTS</small></a><button data-share>🔗 Partager</button></div>
+  </section>
+</main>
+<div id="toast"></div>
+<footer>© 2026 Ivan Puig-Otero. Tous droits réservés.</footer>
+<script>
+(function(){
+  var toast=document.getElementById('toast');
+  function say(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(say.t);say.t=setTimeout(function(){toast.style.display='none'},2600)}
+  function copy(url){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){say('✓ Lien copié : colle-le où tu veux')},function(){fallback(url)});
+    } else fallback(url);
+  }
+  function fallback(url){
+    var t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();
+    try{document.execCommand('copy');say('✓ Lien copié : colle-le où tu veux')}catch(e){say(url)}
+    document.body.removeChild(t);
+  }
+  document.querySelectorAll('[data-share]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var a=b.parentNode.querySelector('a.title');
+      var url=a.href, title=a.childNodes[0].textContent.trim();
+      if(navigator.share){navigator.share({title:title,url:url}).catch(function(){});}
+      else copy(url);
+    });
+  });
+})();
+</script>
+</body>
+</html>

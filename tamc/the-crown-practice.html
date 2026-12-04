@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Crown · Practice for the test</title>
+<style>
+:root{--navy:#16324F;--teal:#2E6F9E;--red:#A83232;--alt:#F4F6F7;--line:#D0D4D8;--ink:#1A1A1A;--grey:#666;--ok:#2E7D4F;--okbg:#E8F4EC;--kobg:#FBEBEB;--bg:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Aptos,"Segoe UI",Inter,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+header{background:var(--navy);color:#fff;padding:22px 16px 18px}
+header .wrap{max-width:900px;margin:0 auto}
+header h1{margin:0 0 4px;font-size:1.6rem}
+header p{margin:0;color:#D6E2EE}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:2px solid var(--teal)}
+nav .wrap{max-width:900px;margin:0 auto;display:flex;flex-wrap:wrap;gap:0 4px;padding:0 12px}
+nav button{border:0;background:none;padding:12px 12px;font:inherit;font-weight:600;color:var(--navy);cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent}
+nav button.on{border-bottom-color:var(--red);color:var(--red)}
+main{max-width:900px;margin:0 auto;padding:18px 16px 60px}
+h2{color:var(--navy);border-bottom:2px solid var(--teal);padding-bottom:4px;margin-top:8px}
+h3{color:var(--teal);margin:22px 0 8px}
+.box{background:var(--alt);border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:10px 0}
+.box p{margin:6px 0}
+.ex{font-style:italic}
+b.k{color:var(--red)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.vs div{border-radius:6px;padding:8px 10px;font-size:.95rem}
+.vs .y{background:var(--okbg);border-left:4px solid var(--ok)}
+.vs .n{background:var(--kobg);border-left:4px solid var(--red)}
+.why{grid-column:1/-1;font-size:.9rem;color:#333;margin:-2px 0 6px}
+.item{border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:12px 0}
+.item .q{font-weight:600;margin-bottom:8px}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opts button{text-align:left;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer}
+.opts button:hover{border-color:var(--teal)}
+.opts button.good{background:var(--okbg);border-color:var(--ok)}
+.opts button.bad{background:var(--kobg);border-color:var(--red)}
+.fb{margin-top:8px;font-size:.95rem;display:none}
+.fb.show{display:block}
+.fb .verdict{font-weight:700}
+.fb .verdict.y{color:var(--ok)} .fb .verdict.n{color:var(--red)}
+.model{background:var(--alt);border-left:4px solid var(--teal);padding:6px 10px;margin-top:6px}
+input[type=text]{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px}
+.row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:600;padding:7px 14px;border-radius:6px;border:0;background:var(--teal);color:#fff;cursor:pointer}
+.btn.alt{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+.btn.red{background:var(--red)}
+.score{font-weight:700;color:var(--navy)}
+table{width:100%;border-collapse:collapse}
+td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--navy);color:#fff}
+.vocab td:first-child{width:46%}
+.small{font-size:.85rem;color:var(--grey)}
+.x{color:var(--red);font-weight:700}
+.v{color:var(--ok);font-weight:700}
+.imp{margin-top:4px;font-size:.88rem;background:#FFF6D6;border-left:4px solid #E0A800;padding:4px 8px;border-radius:4px}
+.fr{font-size:.82rem;font-style:italic;color:#4a5a4f;margin-top:3px}
+.warn{background:var(--kobg);border-left:4px solid var(--red);padding:6px 10px;border-radius:4px}
+.hidden{display:none}
+@media (max-width:640px){.vs{grid-template-columns:1fr}header h1{font-size:1.3rem}}
+.choice{background:var(--alt);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:14px 0}
+.pts{list-style:none;padding-left:4px;margin:4px 0}
+.pts li{margin:3px 0}
+.obs{background:#EEF5FB;border-left:4px solid var(--teal);border-radius:6px;padding:10px 14px;margin:8px 0}
+.obs-s{font-size:1.15rem;font-style:italic;margin:4px 0}
+.wex{border:1px dashed var(--teal);border-radius:6px;padding:8px 12px;margin:8px 0;background:#fff}
+.wex p{margin:4px 0}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.steps button{font:inherit;font-weight:600;padding:8px 12px;border:1px solid var(--navy);border-radius:20px;background:#fff;color:var(--navy);cursor:pointer}
+.steps button.on{background:var(--navy);color:#fff}
+.status{font-size:.88rem;color:var(--grey);margin:6px 0 10px}
+.say{border:0;background:none;cursor:pointer;font-size:1.05rem;padding:0 4px}
+.en{font-weight:600}
+.ipa{font-family:"Doulos SIL","Charis SIL","Lucida Sans Unicode","Segoe UI",Arial,sans-serif;color:var(--teal);font-size:.92rem;margin-top:2px}
+.card{border:2px solid var(--navy);border-radius:12px;min-height:180px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:18px;margin:10px 0;cursor:pointer;background:#fff;user-select:none}
+.card.back{background:var(--alt);border-color:var(--teal)}
+.card .big{font-size:1.45rem;font-weight:700;color:var(--navy)}
+.card .hint{font-size:.85rem;color:var(--grey);margin-top:8px}
+.card .imp{text-align:left}
+.prog{height:8px;background:var(--alt);border-radius:4px;overflow:hidden;margin:4px 0}
+.prog div{height:100%;background:var(--teal)}
+.btn.ok{background:var(--ok)}
+.btn.off{border-color:var(--red);color:var(--red)}
+select{font:inherit;padding:4px}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+#modal.show{display:flex}
+#modal .mbox{background:#fff;border-radius:10px;max-width:640px;width:100%;max-height:85vh;overflow:auto;padding:16px 18px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>The Crown · Practice for the test</h1>
+<p>Terminale AMC · Part I, Royal Glamour · Grammaire, vocabulaire et thème</p>
+</div></header>
+<nav><div class="wrap" id="tabs"></div></nav>
+<main id="main"></main>
+<div id="modal" onclick="if(event.target===this)closeHelp()"><div class="mbox"><div class="mbody"></div><div class="row"><button class="btn" onclick="closeHelp()">Fermer</button></div></div></div>
+<footer style="text-align:center;color:#666;font-size:.85rem;padding:16px">Terminale AMC · The Crown · Part I, Royal Glamour · © 2026 Ivan Puig-Otero. Tous droits réservés.</footer>
+
+<script>
+/* ---------- helpers ---------- */
+const norm = s => s.toLowerCase()
+  .replace(/[’‘]/g,"'").replace(/[“”]/g,'"')
+  .replace(/\bsomebody\b|\bsomeone\b/g,'sb').replace(/\bsomething\b/g,'sth')
+  .replace(/\bone's\b|\bhis\b|\bher\b|\btheir\b|\byour\b|\bmy\b|\bour\b/g,"one's")
+  .replace(/\boneself\b|\bhimself\b|\bherself\b|\bthemselves\b/g,'oneself')
+  .replace(/[.,!?;:()"]/g,' ').replace(/^\s*to\s+/,'').replace(/\s+/g,' ').trim();
+const el = (h) => { const t=document.createElement('template'); t.innerHTML=h.trim(); return t.content.firstChild; };
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+
+/* ---------- grammar data ---------- */
+const G = [
+{ id:'p1', t:'1. Participle clauses',
+  rule:`<p><b>Une proposition participiale, c'est une phrase « compressée »</b> : on enlève le sujet et le verbe conjugué, on garde le verbe en <b>-ing</b> ou en <b>-ed</b>.</p>
+  <p><b class="k">-ing</b> = le sujet <b>fait</b> l'action (sens actif, ou deux actions simultanées). <span class="ex">Feeling humiliated, Philip refuses to kneel.</span></p>
+  <p><b class="k">participe passé</b> = le sujet <b>subit</b> l'action (sens passif). <span class="ex">Dressed in lace, Kate looks like a princess.</span></p>
+  <p><b class="k">with + nom + -ing</b> = une circonstance (« alors que, avec »). <span class="ex">With the crowd cheering, the royals appeared.</span></p>
+  <p><b class="k">having + participe passé</b> = une action antérieure (pour aller plus loin). <span class="ex">Having lost his mother, William hated the cameras.</span></p>
+  <p>⚠ Le sujet sous-entendu de la participiale doit être le sujet de la principale, juste après la virgule.</p>`,
+  vs:[['Feeling humiliated, Philip refuses to kneel.','Felt humiliated, Philip refuses to kneel.','Philip ressent lui-même : sens actif, donc -ing. Le participe passé voudrait dire que quelqu\'un « ressent » Philip.'],
+      ['Dressed in lace, Kate looks like a princess.','Dressing in lace, Kate looks like a princess.','Kate n\'est pas en train de s\'habiller : elle est habillée (résultat, sens passif), donc participe passé.'],
+      ['Watching the ceremony, viewers could not see the anointing.','Watching the ceremony, the anointing could not be seen.','Le sujet après la virgule doit être celui qui regarde. L\'onction ne regarde rien !'],
+      ['With the crowd cheering, the royals appeared.','With the crowd cheered, the royals appeared.','La foule acclame (elle fait l\'action) : with + nom + -ing.']],
+  mcq:[{q:'___ by millions of viewers, the coronation became a TV event.',o:['Watching','Watched','Having watched'],a:1,e:['Le couronnement ne regarde pas : il est regardé (sens passif).','Juste : le couronnement est regardé, sens passif, donc participe passé.','Having watched voudrait dire que le couronnement a regardé quelque chose avant.']},
+       {q:'___ the ceremony on TV, many families felt closer to the Queen.',o:['Watched','Watching','To watch'],a:1,e:['Les familles regardent elles-mêmes : sens actif, pas de participe passé.','Juste : les familles font l\'action de regarder, en même temps qu\'elles se sentent plus proches.','L\'infinitif exprime un but (« pour regarder »), ce n\'est pas le sens ici.']},
+       {q:'___ his mother six months earlier, William hated the cameras.',o:['Losing','Lost','Having lost'],a:2,e:['Losing exprime une action simultanée ; or la perte est antérieure.','Lost est passif : William n\'a pas été perdu.','Juste : having + participe passé marque l\'antériorité (il avait perdu sa mère avant).']},
+       {q:'Which sentence is correct?',o:['Standing on the balcony, the crowd cheered the royals.','Standing on the balcony, the royals waved to the crowd.'],a:1,e:['Faux : la foule n\'est pas sur le balcon. Le sujet après la virgule doit être celui qui est debout.','Juste : ce sont bien les royals qui sont sur le balcon.']}],
+  tr:[{q:'The Queen wore the Imperial State Crown. She looked majestic.',m:['Wearing the Imperial State Crown, the Queen looked majestic.'],e:'La reine porte elle-même la couronne : sens actif, donc -ing.'},
+      {q:'The ceremony was broadcast live. It reached millions of homes.',m:['Broadcast live, the ceremony reached millions of homes.'],e:'La cérémonie est retransmise (sens passif). Attention : broadcast est irrégulier (broadcast, broadcast, broadcast).'},
+      {q:'Photographers were shouting. William walked to the car.',m:['With photographers shouting, William walked to the car.','With the photographers shouting, William walked to the car.'],e:'Le sujet change (les photographes, puis William) : on utilise with + nom + -ing.'}]},
+{ id:'p2', t:'2. Deduction about the past',
+  rule:`<p>Pour faire une déduction sur le passé : <b>modal + have + participe passé</b>. Le modal dit le degré de certitude ; have + participe passé situe dans le passé.</p>
+  <p><b class="k">must have</b> + pp = quasi-certitude (« il a dû »). <span class="ex">The photographer must have chosen the angle.</span></p>
+  <p><b class="k">can't / couldn't have</b> + pp = impossibilité (« il ne peut pas avoir… »). <span class="ex">They can't have placed it by chance.</span></p>
+  <p><b class="k">may / might / could have</b> + pp = simple possibilité (« il se peut que »).</p>
+  <p><b class="k">should have</b> + pp = un <b>reproche</b>, pas une déduction (« il aurait dû »).</p>
+  <p>Au passif : <b>must have been</b> + pp. <span class="ex">The picture must have been staged.</span></p>`,
+  vs:[['Churchill can\'t have been against TV.','Churchill mustn\'t have been against TV.','Pour l\'impossibilité, on emploie can\'t have. Mustn\'t exprime une interdiction, jamais une déduction.'],
+      ['The cameras must have been concealed.','The cameras must have concealed.','Les caméras sont dissimulées par quelqu\'un : il faut le passif must have been + pp.'],
+      ['He should have knelt. (reproche)','He must have knelt. (reproche)','Must have = « il a dû, c\'est sûr ». Pour reprocher, should have = « il aurait dû ».'],
+      ['She might have cried.','She might cried.','Après un modal, toujours la base verbale : might have + participe passé.']],
+  mcq:[{q:'The cameras were invisible: they ___ very carefully.',o:['must be concealed','must have been concealed','should have been concealed'],a:1,e:['Must be est au présent ; ici on parle de 1953.','Juste : déduction certaine sur le passé, au passif (elles ont été cachées).','Should have = reproche (« elles auraient dû »). Ce n\'est pas le sens.']},
+       {q:'The archives show Churchill supported TV. So he ___ against it.',o:['must have been','can\'t have been','mustn\'t have been'],a:1,e:['Must have been dirait l\'inverse : qu\'il était sûrement contre.','Juste : les archives prouvent le contraire, c\'est donc impossible.','Mustn\'t n\'exprime jamais une déduction d\'impossibilité.']},
+       {q:'Philip lost his temper. He ___ more patient with his wife.',o:['must have been','should have been','might be'],a:1,e:['Must have been = « il a dû être patient » : contradictoire.','Juste : c\'est un reproche, « il aurait dû être plus patient ».','Might be parle du présent, et d\'une simple possibilité.']},
+       {q:'Nobody knows why the BBC chose that angle. They ___ to avoid close-ups.',o:['might have wanted','must have wanted','should have wanted'],a:0,e:['Juste : « personne ne sait », donc simple possibilité.','Must have = quasi-certitude ; or on ne sait pas.','Should have = reproche ; ce n\'est pas le sens.']}],
+  tr:[{q:'I\'m sure the committee discussed the cameras for hours.',m:['The committee must have discussed the cameras for hours.'],e:'« I\'m sure » = quasi-certitude : must have + participe passé.'},
+      {q:'It\'s impossible that Edward felt nothing during the ceremony.',m:['Edward can\'t have felt nothing during the ceremony.','Edward couldn\'t have felt nothing during the ceremony.','Edward must have felt something during the ceremony.'],e:'Impossibilité : can\'t have + participe passé. On peut aussi retourner la phrase avec must have felt something.'},
+      {q:'Maybe some viewers cried.',m:['Some viewers might have cried.','Some viewers may have cried.','Some viewers could have cried.'],e:'« Maybe » = possibilité : might / may / could have + participe passé.'}]},
+{ id:'p3', t:'3. Inversion',
+  rule:`<p>Quand la phrase commence par une <b>expression négative ou restrictive</b>, l'auxiliaire passe devant le sujet, comme dans une question. Effet soutenu, idéal en synthèse.</p>
+  <p>Déclencheurs : <b>Never (before)</b> (jamais auparavant), <b>Rarely / Seldom</b> (rarement), <b>Little</b> (on était loin de…), <b>Not only… but also</b> (non seulement… mais aussi), <b>Only after / Only when</b> (ce n'est qu'après / que lorsque), <b>Hardly… when</b> et <b>No sooner… than</b> (à peine… que).</p>
+  <p>Pas d'auxiliaire ? On ajoute <b>do / does / did</b>. <span class="ex">TV brought → Not only did TV bring…</span></p>
+  <p class="warn">⚠ <b>À distinguer : avec be, pas de did.</b> C'est be lui-même qui passe devant le sujet. <span class="v">✓</span> <span class="ex">Not only was the coronation watched…</span> <span class="x">✗</span> <span class="ex">Not only did the coronation be watched…</span></p>
+  <p>Avec <b>Only after / Only when</b>, l'inversion se fait dans la <b>principale</b>, pas dans la subordonnée.</p>`,
+  vs:[['Never before had a coronation been televised.','Never before a coronation had been televised.','Après Never before, l\'auxiliaire (had) passe devant le sujet.'],
+      ['Not only did TV bring the ceremony home, but…','Not only TV brought the ceremony home, but…','Pas d\'auxiliaire au prétérit simple : on ajoute did, puis la base verbale.'],
+      ['Not only was the Queen crowned, but…','Not only did the Queen be crowned, but…','Avec be, pas de did : c\'est be qui s\'inverse.'],
+      ['Only when the Queen agreed did the committee accept.','Only when did the Queen agree the committee accepted.','L\'inversion porte sur la principale (the committee accept), pas sur la subordonnée.'],
+      ['Hardly had she left when the crowd cheered.','Hardly had she left than the crowd cheered.','Hardly va avec when ; c\'est No sooner qui va avec than.']],
+  mcq:[{q:'Not only ___ the Queen crowned, but she was also anointed.',o:['did','was','had'],a:1,e:['Pas de did avec be.','Juste : le verbe est be (was crowned), c\'est lui qui s\'inverse.','Had ne correspond pas au temps de la phrase (prétérit passif).']},
+       {q:'Only after the ceremony ___ the cameras.',o:['the BBC switched off','did the BBC switch off','did the BBC switched off'],a:1,e:['Il manque l\'inversion après Only after.','Juste : did + sujet + base verbale.','Après did, la base verbale : switch, pas switched.']},
+       {q:'No sooner had the Queen left the Abbey ___ the crowd began to cheer.',o:['when','than','that'],a:1,e:['When va avec Hardly, pas avec No sooner.','Juste : No sooner… than.','That ne s\'emploie pas dans cette structure.']},
+       {q:'Choose the correct sentence.',o:['Rarely we see such pageantry today.','Rarely do we see such pageantry today.','Rarely see we such pageantry today.'],a:1,e:['Il manque l\'inversion après Rarely.','Juste : présent simple, donc do + sujet + base verbale.','On n\'inverse jamais le verbe lexical en anglais moderne.']}],
+  tr:[{q:'People little knew that the anointing was hidden. (Little)',m:['Little did people know that the anointing was hidden.'],e:'Prétérit simple sans auxiliaire : Little did + sujet + base verbale (know).'},
+      {q:'The Queen accepted the cameras only after Philip insisted. (Only after)',m:['Only after Philip insisted did the Queen accept the cameras.','Only after Philip had insisted did the Queen accept the cameras.'],e:'L\'inversion se fait dans la principale : did the Queen accept.'},
+      {q:'A British coronation had never attracted so many viewers. (Never)',m:['Never had a British coronation attracted so many viewers.'],e:'Had est déjà là : il passe simplement devant le sujet.'},
+      {q:'The Queen had hardly left the Abbey when the crowd began to cheer. (Hardly)',m:['Hardly had the Queen left the Abbey when the crowd began to cheer.'],e:'Hardly… when : had passe devant le sujet. Attention, hardly va avec when, et no sooner avec than.'},
+      {q:'The coronation was watched in Britain, and it was also filmed for the cinema. (Not only)',m:['Not only was the coronation watched in Britain, but it was also filmed for the cinema.'],e:'⚠ Avec be, pas de did : c\'est was qui passe devant le sujet.'}]},
+{ id:'p4', t:'4. Reporting verbs',
+  rule:`<p>Au lieu de répéter <i>said</i>, on choisit un verbe qui dit l'intention. <b>Chaque verbe a sa construction : c'est elle qu'il faut apprendre.</b></p>
+  <p><b class="k">verbe + that</b> : argue (soutenir, affirmer), claim (prétendre), admit (admettre, avouer), insist (insister), point out (faire remarquer), warn sb that (avertir qqn que)…</p>
+  <p><b class="k">verbe + to + base verbale</b> : refuse (refuser de), agree (accepter de), offer (proposer de), threaten (menacer de), promise (promettre de)…</p>
+  <p><b class="k">verbe + qqn + to + base verbale</b> : urge (exhorter, presser qqn de), persuade (convaincre qqn de), encourage (encourager qqn à), advise (conseiller à qqn de), beg (supplier qqn de)…</p>
+  <p><b class="k">verbe (+ préposition) + V-ing</b> : object to (s'opposer à), insist on (tenir à, exiger de), accuse sb of (accuser qqn de), blame sb for (reprocher qqch à qqn), apologise for (s'excuser de)…</p>
+  <p><b class="k">ask whether / if</b> (demander si) : question fermée rapportée, <b>sans inversion</b>, avec concordance des temps.</p>`,
+  vs:[['The committee objected to televising the anointing.','The committee objected to televise the anointing.','Dans object to, to est une préposition : il est suivi de V-ing.'],
+      ['Philip refused to kneel.','Philip refused kneeling.','Refuse se construit avec to + base verbale.'],
+      ['Philip accused her of enjoying power.','Philip accused her to enjoy power.','Accuse sb of + V-ing.'],
+      ['He asked whether she would agree.','He asked whether would she agree.','Dans une question rapportée, pas d\'inversion : sujet + verbe.'],
+      ['Churchill warned the Queen that…','Churchill said the Queen that…','Say ne prend pas de complément de personne direct. Warn sb that, tell sb that.']],
+  mcq:[{q:'Philip accused his wife ___ her new authority.',o:['to enjoy','of enjoying','for enjoying'],a:1,e:['Accuse ne se construit pas avec to.','Juste : accuse sb of + V-ing.','For va avec blame sb for, pas avec accuse.']},
+       {q:'Elizabeth asked Philip whether ___ kneel.',o:['would he','he would','did he'],a:1,e:['Pas d\'inversion dans une question rapportée.','Juste : sujet + verbe, comme dans une affirmative.','Pas d\'auxiliaire did dans une question rapportée.']},
+       {q:'Churchill ___ the Queen that the Crown should remain above politics.',o:['warned','said','told to'],a:0,e:['Juste : warn sb that…','Say ne prend pas de complément de personne direct (said to the Queen that…).','Tell sb to + base verbale, pas tell to + that.']},
+       {q:'Charles urged William ___ the photographers.',o:['smiling at','that smile at','to smile at'],a:2,e:['Urge ne se construit pas avec V-ing.','Urge that est possible mais demande un sujet : urged that William (should) smile at…','Juste : urge sb to + base verbale.']}],
+  tr:[{q:'Philip: "I\'m sorry I lost my temper." (apologise for)',m:['Philip apologised for losing his temper.','Philip apologized for losing his temper.','Philip apologised for having lost his temper.'],e:'Apologise for + V-ing (for est une préposition).'},
+      {q:'Charles to William: "Please, come to the photocall." (beg)',m:['Charles begged William to come to the photocall.'],e:'Beg sb to + base verbale.'},
+      {q:'William: "I won\'t pose for the photographers." (refuse)',m:['William refused to pose for the photographers.'],e:'Refuse to + base verbale : le futur disparaît, l\'infinitif suffit.'}]},
+{ id:'p5', t:'5. Comparing figures',
+  rule:`<p><b class="k">Fractions</b> : half (of) the population, a third of, two thirds of, a quarter of. Pour nuancer : <b>just over</b> (un peu plus de), <b>just under</b>, <b>nearly</b>, <b>roughly</b> (environ), <b>more than</b>. Jamais d'article devant : <i>✗ the half of</i>.</p>
+  <p><b class="k">Multiples</b> : <b>twice / three times as many</b> + pluriel + <b>as</b> ; <b>twice as much</b> + indénombrable + <b>as</b>. Verbes : to double, to triple, to quadruple.</p>
+  <p><b class="k">Renforcer un comparatif</b> : <b>far / much</b> bigger ; <b>by far</b> the largest.</p>
+  <p class="warn">⚠ <b>À distinguer : very ne renforce jamais un comparatif.</b> Very va devant un adjectif simple (<i>very large</i>), far / much devant un comparatif (<i>far larger</i>). <span class="x">✗</span> <i>a very larger audience</i></p>
+  <p><b class="k">fewer</b> + pluriel / <b>less</b> + indénombrable. En français, « moins de » dans les deux cas.</p>`,
+  vs:[['Twice as many people watched…','Two times more people watched…','La structure idiomatique est twice / three times as many… as.'],
+      ['There were fewer viewers in 2023.','There were less viewers in 2023.','Viewers est dénombrable (pluriel) : fewer.'],
+      ['A far bigger audience.','A very bigger audience.','Very ne renforce pas un comparatif : far ou much.'],
+      ['Half the population watched.','The half of the population watched.','Pas d\'article devant half.'],
+      ['Three times as big as…','Three times as big than…','As… as, jamais as… than.']],
+  mcq:[{q:'(1997: 31 million viewers; UK population: 58.5 million) ___ the population watched Diana\'s funeral.',o:['The half of','Just over half','Nearly a third of'],a:1,e:['Pas d\'article devant half.','Juste : 31 / 58,5 ≈ 53 %, un peu plus de la moitié.','Un tiers serait environ 19,5 millions.']},
+       {q:'There were ___ TV sets in 1954 than in 1951.',o:['very more','far more','more much'],a:1,e:['Very ne renforce pas un comparatif.','Juste : far + comparatif.','L\'intensifieur se place avant : much more.']},
+       {q:'In 2023, there were ___ viewers than in 1981, and ___ interest in the ceremony.',o:['less / fewer','fewer / less','fewer / fewer'],a:1,e:['Inversé : viewers est dénombrable, interest ne l\'est pas.','Juste : fewer + dénombrable (viewers), less + indénombrable (interest).','Interest est indénombrable : less.']},
+       {q:'The 1997 world audience was ___ the 1981 one.',o:['three times as big as','three times as big than','three times so big as'],a:0,e:['Juste : as… as.','As… than n\'existe pas.','So… as est vieilli et ne s\'emploie pas avec un multiple.']}],
+  tr:[{q:'TV licences: 763,000 in 1951, 3.2 million in 1954. Write a sentence with a verb.',m:['The number of TV licences more than quadrupled between 1951 and 1954.','The number of TV licences quadrupled between 1951 and 1954.'],e:'3,2 millions / 763 000 ≈ 4,2 : le nombre a plus que quadruplé.'},
+      {q:'(1953: 27 million; 1981: 39 million; 1997: 31 million; 2023: 20.4 million) Write a sentence with by far.',m:['The 1981 wedding attracted by far the largest audience.','The 1981 wedding drew by far the largest audience.'],e:'By far se place devant le superlatif : by far the largest.'}]}
+];
+
+const OBS = {"p1": {"s": "<b>Feeling</b> humiliated, Philip refuses to kneel.", "fr": "Se sentant humilié, Philip refuse de s'agenouiller.", "q": "Où est le sujet de « Feeling » ? Que manque-t-il par rapport à une phrase complète ?", "a": "Le sujet (Philip) n'apparaît qu'après la virgule, et le verbe conjugué a disparu : c'est une phrase « compressée ». Comme Philip ressent lui-même, on a -ing.", "wq": "The Queen was surrounded by her family. She waved to the crowd.", "wa": "<b>Surrounded</b> by her family, the Queen waved to the crowd.", "wn": "Sens passif (elle est entourée) : participe passé, et le sujet (the Queen) juste après la virgule."}, "p2": {"s": "The organisers <b>can't have placed</b> the cameras there by chance.", "fr": "Les organisateurs ne peuvent pas avoir placé les caméras là par hasard.", "q": "« Can't » parle-t-il ici du présent ou du passé ? Qu'est-ce qui situe la phrase dans le passé ?", "a": "C'est have + participe passé (have placed) qui situe dans le passé ; can't exprime l'impossibilité (une déduction).", "wq": "I'm sure the Queen rehearsed the ceremony.", "wa": "The Queen <b>must have rehearsed</b> the ceremony.", "wn": "« I'm sure » = quasi-certitude : must + have + participe passé."}, "p3": {"s": "Never before <b>had a coronation been</b> televised.", "fr": "Jamais auparavant un couronnement n'avait été télévisé.", "q": "Que remarques-tu sur l'ordre des mots après « Never before » ?", "a": "L'auxiliaire (had) passe devant le sujet (a coronation), comme dans une question.", "wq": "She had never seen such pageantry. (Never)", "wa": "Never <b>had she seen</b> such pageantry.", "wn": "Had est déjà là : il passe devant le sujet."}, "p4": {"s": "Philip <b>refused to kneel</b> before his wife.", "fr": "Philip refusa de s'agenouiller devant sa femme.", "q": "Pourquoi « refused » plutôt que « said » ? Quelle construction suit le verbe ?", "a": "Refused dit l'intention (le refus), ce que said ne dit pas ; il est suivi de to + base verbale.", "wq": "Charles: “I will protect William from the press.” (promise)", "wa": "Charles <b>promised to protect</b> William from the press.", "wn": "Promise to + base verbale : le futur (will) disparaît."}, "p5": {"s": "<b>Just over half</b> the population watched the coronation in 1953.", "fr": "Un peu plus de la moitié de la population a regardé le couronnement en 1953.", "q": "Y a-t-il un article devant « half » ? Comment l'anglais nuance-t-il la fraction ?", "a": "Pas d'article devant half (✗ the half of) ; just over = un peu plus de.", "wq": "(Example: 10 viewers in 2020, 30 viewers in 2025.) Write a sentence with as many… as.", "wa": "<b>Three times as many</b> viewers watched in 2025 <b>as</b> in 2020.", "wn": "Multiple + as many + pluriel + as."}};
+/* ---------- vocabulary data ---------- */
+const V = [
+['être laissé pour compte','to be left behind',[]],
+['le ressentiment, la rancœur','resentment',[]],
+['reprocher qqch à qqn','to blame sb for sth',['blame sb for sth']],
+['tendre la main à qqn','to reach out to sb',[]],
+['combler les fractures sociales','to bridge social divides',[]],
+['le faste, l\'apparat','pageantry',[]],
+['se plier à la volonté du peuple','to bend to the will of the people',[]],
+['porter atteinte à la dignité de qqch','to impair the dignity of sth',[]],
+['les insignes royaux','the regalia',['regalia']],
+['dissimulé (des caméras dissimulées)','concealed',['concealed cameras']],
+['éblouissant','dazzling',[]],
+['attirer les foules','to draw crowds',['draw the crowds']],
+['faire passer l\'idée que','to convey the idea that',[]],
+['représenter, symboliser qqch','to stand for sth',[]],
+['faire bonne figure','to put one\'s best foot forward',[]],
+['dérouler le tapis rouge','to roll out the red carpet',[]],
+['tourné vers l\'avenir','forward-looking',['forward looking']],
+['en décalage avec le peuple','out of step with the people',[]],
+['la partie émergée de l\'iceberg','the tip of the iceberg',[]],
+['devoir rendre des comptes','to be accountable',[]],
+['dépasser les bornes','to overstep the mark',[]],
+['s\'agenouiller (base, prétérit, participe passé)','kneel, knelt, knelt',['kneel knelt knelt']],
+['l\'onction','the anointing',['anointing']],
+['un dais','a canopy',['canopy']],
+['lever le voile','to pull away the veil',['lift the veil']],
+['un mystère impénétrable','an arcane mystery',[]],
+['de la poudre aux yeux','smoke and mirrors',[]],
+['regarder, suivre en direct (une retransmission)','to tune in (to sth)',['tune in','tune in to sth','tune in to']],
+['monter en flèche / quadrupler','to soar / to quadruple',['soar quadruple','to soar to quadruple','soar / quadruple']],
+['une idole (des filles)','a heartthrob',['heartthrob']],
+['être assailli par la foule','to be mobbed',['be mobbed by the crowd','to be mobbed by the crowd']],
+['être traqué par les paparazzis','to be hounded by the paparazzi',[]],
+['être sous les feux des projecteurs','to be in the limelight',[]],
+['fuir, se dérober à qqch','to shy away from sth',[],'⚠️ Verbe régulier, mais attention à l\'orthographe au passé : <b>shied</b> (pas « shyed »).'],
+['se faire aimer de qqn, gagner sa sympathie','to endear oneself to sb',[]]
+];
+const accepted = (row) => [row[1], ...row[2]].map(norm);
+const strip = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/-/g,' ').replace(/\s+/g,' ').trim();
+const noArt = s => s.replace(/^(a|an|the) /,'');
+function vocOk(input,row){ const x = strip(norm(input)); return accepted(row).some(a=>{ const y=strip(a); return x===y || (noArt(y)!==y && x===noArt(y)); }); }
+
+
+/* ---------- theme ---------- */
+const TH_RULE = `<p>Le thème, c'est traduire <b>du français vers l'anglais</b>. Le piège : calquer la structure française. Voici les réflexes à avoir.</p>
+<p><b class="k">« en + participe présent »</b> : si c'est un <b>moyen</b> (« en faisant cela, on obtient… ») → <b>by + V-ing</b>. Si c'est <b>simultané</b> (« en regardant… ») → <b>V-ing</b> seul ou <b>while + V-ing</b>.</p>
+<p><b class="k">« plus… plus… »</b> → <b>the more… the more…</b> ; avec un adjectif : <b>the</b> + comparatif + sujet + verbe. <span class="ex">The more sumptuous the ceremony was, the more…</span></p>
+<p><b class="k">un infinitif sujet</b> (« Lever le voile aurait… ») → <b>V-ing sujet</b> : <span class="ex">Pulling away the veil would have…</span></p>
+<p><b class="k">« craindre que… ne + subjonctif »</b> → <b>fear (that) + would</b> : ni « ne », ni subjonctif en anglais.</p>
+<p><b class="k">« reprocher qqch à qqn »</b> → <b>blame sb for sth</b> : l'ordre des compléments s'inverse.</p>
+<p><b class="k">« accuser qqn d'avoir fait »</b> → <b>accuse sb of doing</b> (ou <b>of having done</b>).</p>
+<p><b class="k">« Jamais auparavant… »</b> en tête de phrase → <b>Never before + inversion</b>.</p>
+<p><b class="k">le discours rapporté au passé</b> → concordance des temps : <span class="ex">Philip argued that the monarchy was / had to…</span></p>
+<p><b class="k">« ne… que »</b> → <b>only</b> ou <b>nothing but</b> : <span class="ex">It was nothing but smoke and mirrors.</span></p>
+<p><b class="k">one's</b> dans une expression devient le bon possessif : <span class="ex">put his best foot forward</span>.</p>`;
+const TH_VS = [
+ ['By accepting the cameras, the Queen…','In accepting the cameras, the Queen…','« En acceptant » exprime le moyen : by + V-ing.'],
+ ['The more famous he became, the more…','More he became famous, more…','Plus… plus : the more… the more, avec the devant chaque comparatif.'],
+ ['Showing the anointing would have destroyed…','To show the anointing would have destroyed…','En sujet, l\'anglais préfère le gérondif (V-ing) à l\'infinitif.'],
+ ['The committee feared the cameras would…','The committee feared that the cameras do not…','Pas de « ne » explétif ni de subjonctif : fear (that) + would.'],
+ ['Charles blamed William for his attitude.','Charles blamed his attitude to William.','Blame sb for sth : la personne d\'abord, puis for + la chose.']
+];
+const TH_EX = [
+ {q:"En regardant la cérémonie à la télévision, des millions de familles se sont senties plus proches de la reine.", m:["Watching the ceremony on TV, millions of families felt closer to the Queen.","While watching the ceremony on TV, millions of families felt closer to the Queen."], k:[["^(while )?watching","Simultanéité : V-ing seul (ou while + V-ing), pas by."],["felt closer to","Prétérit (action datée) et closer to."]], e:"« En regardant » exprime ici la simultanéité, pas le moyen : V-ing, pas by."},
+ {q:"En acceptant les caméras, la reine a rapproché la monarchie de son peuple.", m:["By accepting the cameras, the Queen brought the monarchy closer to her people."], k:[["^by accepting","Moyen (grâce à cela) : by + V-ing."],["brought the monarchy closer to","bring (brought) sth closer to sb."]], e:"« En acceptant » = grâce à cela : by + V-ing. Bring est irrégulier : brought."},
+ {q:"Plus la cérémonie était somptueuse, plus elle fascinait les téléspectateurs.", m:["The more sumptuous the ceremony was, the more it fascinated viewers.","The more sumptuous the ceremony was, the more it fascinated the viewers."], k:[["^the more sumptuous the ceremony","The + comparatif + sujet en tête de phrase."],["the more it fascinated","The more + sujet + verbe dans la seconde partie."]], e:"The + comparatif (more sumptuous) + sujet + verbe, puis the more + sujet + verbe."},
+ {q:"Le comité craignait que la télévision ne transforme la cérémonie en spectacle.", m:["The committee feared (that) television would turn the ceremony into a show."], k:[["feared( that)? (the )?television would","fear (that) + would : ni « ne », ni subjonctif."],["turn the ceremony into","turn sth into sth."]], e:"Le « ne » explétif et le subjonctif disparaissent : fear (that) + would."},
+ {q:"Montrer l'onction aurait détruit le mystère.", m:["Showing the anointing would have destroyed the mystery."], k:[["^showing the anointing","Gérondif sujet (Showing), pas d'infinitif."],["would have destroyed","Conditionnel passé : would have + participe passé."]], e:"En sujet, l'anglais préfère le gérondif. Puis would have + participe passé."},
+ {q:"Le comité reprocha à Philip son impatience.", m:["The committee blamed Philip for his impatience."], k:[["blamed philip for his impatience","blame sb for sth : la personne d'abord, puis for."]], e:"Blame sb for sth : l'ordre des compléments s'inverse par rapport au français."},
+ {q:"Elizabeth accusa Philip de vouloir tout moderniser.", m:["Elizabeth accused Philip of wanting to modernise everything."], k:[["accused philip of wanting","accuse sb of + V-ing."],["to moderni[sz]e everything","want + to + base verbale."]], e:"Accuse sb of + V-ing (wanting), puis to + base verbale (to modernise)."},
+ {q:"Jamais auparavant la famille royale n'avait autant fasciné le monde.", m:["Never before had the royal family fascinated the world so much."], k:[["^never before had the royal family","Never before + inversion (had + sujet)."],["fascinated the world so much","« Autant » → so much, en fin de phrase."]], e:"Never before en tête impose l'inversion : had + sujet + participe passé."},
+ {q:"Les caméras ont dû être cachées derrière des colonnes.", m:["The cameras must have been hidden behind pillars.","The cameras must have been concealed behind pillars.","The cameras must have been hidden behind columns."], k:[["must have been (hidden|concealed)","Déduction au passé, au passif : must have been + participe passé."],["behind (pillars|columns)","behind + nom, sans article (des colonnes = pillars)."]], e:"« Ont dû être » (déduction) : must have been + participe passé."},
+ {q:"Traquée par les photographes, Diana ne pouvait jamais échapper aux projecteurs.", m:["Hounded by photographers, Diana could never escape the limelight.","Hounded by the photographers, Diana could never escape the limelight."], k:[["^hounded by","Participiale passive : Hounded by…"],["could never escape the limelight","escape sth (sans préposition) ; the limelight."]], e:"Participiale passive dont le sujet est bien Diana, juste après la virgule. Escape se construit sans préposition."},
+ {q:"Philip affirmait que la monarchie devait se moderniser.", m:["Philip argued that the monarchy had to modernise.","Philip claimed that the monarchy had to modernise.","Philip maintained that the monarchy had to modernise."], k:[["(argued|claimed|maintained|insisted)( that)?","Un verbe introducteur précis, pas said."],["had to moderni[sz]e","Concordance des temps : must → had to."]], e:"Verbe introducteur au passé : concordance des temps (must → had to)."},
+ {q:"Timide, le jeune prince se dérobait aux caméras.", m:["Shy, the young prince shied away from the cameras."], k:[["^shy,? the young prince","Shy : l'adjectif « timide », en tête."],["shied away from the cameras","⚠️ shy → shied au passé, + from."]], e:"⚠️ shy → shied au passé (le y devient ied). Shy est aussi l'adjectif « timide » : un joli jeu de mots !"},
+ {q:"En déroulant le tapis rouge pour Macron, le roi voulait faire bonne figure.", m:["By rolling out the red carpet for Macron, the King wanted to put his best foot forward."], k:[["^by rolling out the red carpet","Moyen : by + V-ing ; roll out the red carpet."],["put his best foot forward","One's devient his (le roi)."]], e:"Moyen : by + V-ing. One's devient his."},
+ {q:"Dans les anciens villages miniers, beaucoup d'habitants se sentent laissés pour compte.", m:["In former mining villages, many locals feel left behind.","In former mining villages, many residents feel left behind."], k:[["former mining villages","former = ancien (qui ne l'est plus), avant le nom."],["feel left behind","feel + left behind (sans to be)."]], e:"Former = ancien au sens de « qui ne l'est plus ». Se sentir laissé pour compte = feel left behind."},
+ {q:"Le ressentiment grandit lorsque l'on se sent abandonné par l'État.", m:["Resentment grows when people feel abandoned by the state.","Resentment grows when you feel abandoned by the state."], k:[["^resentment grows","Resentment, indénombrable, sans article."],["when (people|you|one) feel(s)? abandoned","« On » → people / you, avec le présent."]], e:"Resentment est indénombrable : pas d'article. « On » se traduit par people ou you."},
+ {q:"Au lieu de rejeter les réfugiés, TJ décide de leur tendre la main.", m:["Instead of rejecting the refugees, TJ decides to reach out to them."], k:[["^instead of rejecting","instead of + V-ing."],["reach out to them","reach out to sb."]], e:"Après une préposition (instead of), toujours V-ing."},
+ {q:"Partager un repas peut aider à combler les fractures sociales.", m:["Sharing a meal can help (to) bridge social divides."], k:[["^sharing a meal","Gérondif sujet : Sharing."],["help (to )?bridge social divides","help (to) + base verbale ; bridge social divides."]], e:"Gérondif sujet, puis help (to) + base verbale."},
+ {q:"Les insignes royaux sont conservés à la Tour de Londres.", m:["The regalia are kept at the Tower of London.","The regalia are kept in the Tower of London."], k:[["^the regalia are","Regalia est pluriel : are."],["kept (at|in) the tower of london","Passif : are kept."]], e:"Regalia est un pluriel (comme data) : the regalia ARE."},
+ {q:"Éblouissante dans sa robe de dentelle, Kate attirait les foules.", m:["Dazzling in her lace dress, Kate drew crowds.","Dazzling in her lace dress, Kate drew the crowds."], k:[["^dazzling in her lace dress","Dazzling ; lace dress (nom composé)."],["drew (the )?crowds","draw, drew, drawn : prétérit irrégulier."]], e:"Draw est irrégulier : drew. Lace dress : le nom qui sert d'adjectif vient d'abord."},
+ {q:"Le diadème symbolise la tradition, tandis que le baiser fait passer l'idée que la monarchie est moderne.", m:["The tiara stands for tradition, whereas the kiss conveys the idea that the monarchy is modern.","The tiara stands for tradition, while the kiss conveys the idea that the monarchy is modern."], k:[["stands for tradition","stand for sth ; tradition sans article."],["(whereas|while)","« tandis que » d'opposition : whereas ou while."],["conveys the idea that","convey the idea that."]], e:"Stand for = symboliser. Whereas oppose deux idées."},
+ {q:"Philip voulait une monarchie tournée vers l'avenir.", m:["Philip wanted a forward-looking monarchy."], k:[["a forward-looking monarchy|a forward looking monarchy","L'adjectif composé se place AVANT le nom."]], e:"Forward-looking est un adjectif : il précède le nom."},
+ {q:"Selon le comité, la télévision n'était que la partie émergée de l'iceberg.", m:["According to the committee, television was only the tip of the iceberg.","According to the committee, television was just the tip of the iceberg."], k:[["^according to the committee","according to + nom (jamais « according to me »)."],["(only|just|merely|nothing but) the tip of the iceberg","« ne… que » → only ; the tip of the iceberg."]], e:"« Ne… que » se traduit par only (ou just). L'expression figée est the TIP of the iceberg."},
+ {q:"Selon Churchill, la Couronne n'est pas une entreprise : elle n'a pas à rendre des comptes.", m:["According to Churchill, the Crown is not a business: it does not have to be accountable.","According to Churchill, the Crown is not a business: it doesn't have to be accountable."], k:[["not a business","business = une entreprise."],["(does not|doesn't|need not|needn't) (have to )?be accountable","« n'a pas à » = doesn't have to (absence d'obligation)."]], e:"Doesn't have to = pas d'obligation. Mustn't serait une interdiction : contresens."},
+ {q:"Les opposants pensaient que les gros plans porteraient atteinte à la dignité de la reine.", m:["Opponents thought (that) close-ups would impair the Queen's dignity.","The opponents thought (that) close-ups would impair the Queen's dignity."], k:[["thought( that)? close-ups would","Concordance : would."],["impair the queen's dignity|impair the dignity of the queen","impair + génitif (the Queen's dignity)."]], e:"Futur dans le passé : would. Le génitif est le plus naturel : the Queen's dignity."},
+ {q:"Si la reine ne s'était pas pliée à la volonté du peuple, le couronnement n'aurait pas été télévisé.", m:["If the Queen had not bent to the will of the people, the coronation would not have been televised."], k:[["^if the queen (had not|hadn't) bent to the will of the people","If + plus-que-parfait ; bend, bent, bent."],["(would not|wouldn't) have been televised","would have been + participe passé (passif)."]], e:"Irréel du passé : if + had + participe passé, puis would have. Bend est irrégulier : bent."},
+ {q:"Philip a fini par s'agenouiller devant la reine.", m:["Philip ended up kneeling before the Queen.","Philip eventually knelt before the Queen.","Philip finally knelt before the Queen."], k:[["ended up kneeling|(eventually|finally) knelt","end up + V-ing, ou eventually + prétérit (knelt)."]], e:"« Finir par » = end up + V-ing, ou eventually. Kneel, knelt, knelt."},
+ {q:"La reine estimait que son mari avait dépassé les bornes.", m:["The Queen felt (that) her husband had overstepped the mark.","The Queen thought (that) her husband had overstepped the mark."], k:[["(felt|thought|believed|considered)( that)?","« estimer que » = feel / think that."],["had overstepped the mark","Plus-que-parfait : had overstepped."]], e:"Antériorité dans le passé : had + participe passé."},
+ {q:"Caméras dissimulées, dais doré, mystère impénétrable : tout cela n'était que de la poudre aux yeux.", m:["Concealed cameras, a golden canopy, an arcane mystery: it was all smoke and mirrors.","Concealed cameras, a golden canopy, an arcane mystery: it was nothing but smoke and mirrors."], k:[["concealed cameras","L'adjectif avant le nom."],["canopy","dais = canopy (a dais = une estrade !)."],["arcane mystery","arcane."],["smoke and mirrors","de la poudre aux yeux."]], e:"Quatre expressions de la liste. « Ne… que » : nothing but, ou it was all."},
+ {q:"En 1953, 27 millions de Britanniques ont regardé le couronnement en direct, et le nombre de postes de télévision a monté en flèche.", m:["In 1953, 27 million Britons tuned in to watch the coronation, and the number of TV sets soared.","In 1953, 27 million Britons tuned in to the coronation, and the number of TV sets soared."], k:[["27 million britons","27 million, sans s, après un nombre."],["tuned in","tune in : suivre en direct."],["the number of tv sets soared","the number of + pluriel + verbe au singulier ; soar."]], e:"Après un nombre, million ne prend pas de s. The number of… + verbe au singulier."},
+ {q:"En refusant de sourire aux photographes, William ne cherchait pas à se faire aimer du public.", m:["By refusing to smile at the photographers, William was not trying to endear himself to the public."], k:[["^by refusing to smile at","by + V-ing ; smile AT sb."],["endear himself to the public","endear oneself → himself."]], e:"Smile at sb. Oneself devient himself."},
+ {q:"Le jeune prince, véritable idole des adolescentes, était assailli partout où il allait.", m:["The young prince, a real teenage heartthrob, was mobbed wherever he went."], k:[["a (real )?(teenage |teen )?heartthrob","Apposition : a + nom (l'article est obligatoire)."],["was mobbed wherever he went","Passif ; « partout où » = wherever."]], e:"En apposition, l'anglais garde l'article : a real heartthrob. Partout où = wherever."},
+ {q:"Edward expliqua à ses invités pourquoi personne ne devait lever le voile.", m:["Edward explained to his guests why nobody should pull away the veil.","Edward explained to his guests why no one should pull away the veil."], k:[["explained to his guests","explain TO sb (jamais explain sb)."],["why (nobody|no one) should pull away the veil","Pas d'inversion après why ; pull away the veil."]], e:"Explain sth to sb. Interrogative indirecte : pas d'inversion."},
+ {q:"La monarchie de 1953 était-elle en décalage avec le peuple ? Philip le pensait.", m:["Was the 1953 monarchy out of step with the people? Philip thought so."], k:[["out of step with the people","out of step with."],["thought so","« le pensait » = thought so (pas thought it)."]], e:"« Je le pense » = I think so. Jamais « I think it »."},
+ {q:"Le faste du couronnement fascina le monde entier.", m:["The pageantry of the coronation fascinated the whole world.","The coronation's pageantry fascinated the whole world."], k:[["pageantry","le faste = pageantry."],["the whole world","le monde entier = the whole world."]], e:"Pageantry est indénombrable. Le monde entier = the whole world."}
+];
+const FR = {"Feeling humiliated, Philip refuses to kneel.": "Se sentant humilié, Philip refuse de s'agenouiller.", "Dressed in lace, Kate looks like a princess.": "Vêtue de dentelle, Kate ressemble à une princesse.", "Watching the ceremony, viewers could not see the anointing.": "En regardant la cérémonie, les téléspectateurs ne pouvaient pas voir l'onction.", "With the crowd cheering, the royals appeared.": "Sous les acclamations de la foule, la famille royale apparut.", "Churchill can't have been against TV.": "Churchill ne peut pas avoir été contre la télévision.", "The cameras must have been concealed.": "Les caméras ont dû être dissimulées.", "He should have knelt. (reproche)": "Il aurait dû s'agenouiller.", "She might have cried.": "Il se peut qu'elle ait pleuré.", "Never before had a coronation been televised.": "Jamais auparavant un couronnement n'avait été télévisé.", "Not only did TV bring the ceremony home, but…": "Non seulement la télévision a fait entrer la cérémonie dans les foyers, mais…", "Not only was the Queen crowned, but…": "Non seulement la reine fut couronnée, mais…", "Only when the Queen agreed did the committee accept.": "Ce n'est que lorsque la reine donna son accord que le comité accepta.", "Hardly had she left when the crowd cheered.": "À peine était-elle partie que la foule l'acclama.", "The committee objected to televising the anointing.": "Le comité s'opposa à ce que l'onction soit télévisée.", "Philip refused to kneel.": "Philip refusa de s'agenouiller.", "Philip accused her of enjoying power.": "Philip l'accusa d'aimer le pouvoir.", "He asked whether she would agree.": "Il demanda si elle accepterait.", "Churchill warned the Queen that…": "Churchill avertit la reine que…", "Twice as many people watched…": "Deux fois plus de gens ont regardé…", "There were fewer viewers in 2023.": "Il y avait moins de téléspectateurs en 2023.", "A far bigger audience.": "Un public bien plus nombreux.", "Half the population watched.": "La moitié de la population a regardé.", "Three times as big as…": "Trois fois plus grand que…", "By accepting the cameras, the Queen…": "En acceptant les caméras, la reine…", "The more famous he became, the more…": "Plus il devenait célèbre, plus…", "Showing the anointing would have destroyed…": "Montrer l'onction aurait détruit…", "The committee feared the cameras would…": "Le comité craignait que les caméras ne…", "Charles blamed William for his attitude.": "Charles reprocha à William son attitude."};
+const frl = y => FR[y.replace(/\\'/g,"'")] ? `<div class="fr">${FR[y]}</div>` : '';
+/* ---------- render ---------- */
+const tabs = [['intro','Mode d\'emploi'], ...G.map(g=>[g.id,g.t]), ['voc','Vocabulaire'], ['theme','Thème']];
+const T = document.getElementById('tabs'), M = document.getElementById('main');
+tabs.forEach(([id,label],k)=>{ const b=el(`<button data-id="${id}">${label}</button>`); b.onclick=()=>show(id); T.appendChild(b); });
+
+function show(id){
+  [...T.children].forEach(b=>b.classList.toggle('on', b.dataset.id===id));
+  M.innerHTML='';
+  if(id==='intro') return intro();
+  if(id==='voc') return vocab();
+  if(id==='theme') return themeTab();
+  grammar(G.find(g=>g.id===id));
+  window.scrollTo(0,0);
+}
+
+function intro(){
+  M.appendChild(el(`<section><h2>Comment s'entraîner</h2>
+  <div class="box"><p>Le test porte sur la <b>Part I, Royal Glamour</b>, et donne <b>trois notes sur 20</b> :</p>
+  <p>• <b>Grammaire</b> : les 5 points de l'atelier de langue, 4 questions par point (transformer, compléter, corriger).</p>
+  <p>• <b>Vocabulaire</b> : 20 expressions à traduire du <b>français vers l'anglais</b>, choisies parmi les 35 de la liste.</p>
+  <p>• <b>Thème</b> : 10 phrases à traduire en anglais, qui mêlent le vocabulaire de la liste et les structures de grammaire.</p></div>
+  <h3>Méthode</h3>
+  <p>1. Pour chaque point de grammaire, lis la règle et surtout la rubrique <b>« Ceci plutôt que cela »</b> : elle explique pourquoi une forme fonctionne et pas l'autre.</p>
+  <p>2. Fais les <b>QCM</b> : chaque réponse, juste ou fausse, est expliquée.</p>
+  <p>3. Fais les <b>transformations</b> : écris ta phrase, puis compare avec le modèle et l'explication.</p>
+  <p>4. Dans l'onglet <b>Vocabulaire</b>, avance pas à pas : <b>découvrir</b> la liste (avec la prononciation et la transcription phonétique), <b>mémoriser</b> avec les cartes, t'entraîner si tu veux avec le <b>QCM</b> (attention aux pièges !), puis faire le <b>test blanc</b> : 20 expressions tirées au hasard, comme le jour du test.</p>
+  <p>5. Entraîne-toi au <b>thème</b> : lis d'abord les pièges, puis traduis 10 phrases tirées au hasard (ou toutes) et clique sur <b>Vérifier</b> pour contrôler les points clés.</p>
+  <p class="small">Astuce : en vocabulaire, n'oublie pas <i>to</i> devant les verbes, ni l'article (<i>a canopy, the anointing</i>).</p>
+  <div class="row"><button class="btn alt" onclick="openHelp('open')">📵 Je n'arrive pas à ouvrir la page, pourquoi ?</button><button class="btn alt" onclick="openHelp('sound')">🔇 Je n'entends rien, pourquoi ?</button></div></section>`));
+}
+
+function grammar(g){
+  const o = OBS[g.id];
+  const s = el(`<section><h2>${g.t}</h2><h3>Observe</h3><div class="obs"><p class="obs-s">${o.s}</p><div class="fr">${o.fr}</div><p><b>❓ ${o.q}</b></p><button class="btn alt obsb">Voir la réponse</button><div class="fb">${o.a}</div></div><h3>La règle</h3><div class="box">${g.rule}</div><h3>Ceci plutôt que cela</h3></section>`);
+  s.querySelector('.obsb').onclick = (e)=>{ e.target.nextElementSibling.classList.add('show'); e.target.remove(); };
+  g.vs.forEach(([y,n,w])=> s.appendChild(el(`<div class="vs"><div class="y"><span class="v">✓</span> ${y}${frl(y)}</div><div class="n"><span class="x">✗</span> ${n}</div><div class="why">${w}</div></div>`)));
+  s.appendChild(el(`<h3>QCM</h3>`));
+  g.mcq.forEach((m,k)=>{
+    const it = el(`<div class="item"><div class="q">${k+1}. ${m.q}</div><div class="opts"></div><div class="fb"></div></div>`);
+    const O = it.querySelector('.opts'), F = it.querySelector('.fb');
+    m.o.forEach((o,j)=>{ const b=el(`<button>${o}</button>`); b.onclick=()=>{
+      [...O.children].forEach((x,i)=>{ x.classList.remove('good','bad'); if(i===m.a) x.classList.add('good'); });
+      if(j!==m.a) b.classList.add('bad');
+      F.innerHTML = `<div class="verdict ${j===m.a?'y':'n'}">${j===m.a?'Bien vu !':'Pas tout à fait.'}</div><p>${m.e[j]}</p>${j!==m.a?`<p><b>Bonne réponse :</b> ${m.o[m.a]}. ${m.e[m.a]}</p>`:''}`;
+      F.classList.add('show'); }; O.appendChild(b); });
+    s.appendChild(it); });
+  s.appendChild(el(`<h3>Transformations</h3>`));
+  s.appendChild(el(`<div class="wex"><p class="small"><b>Exemple :</b></p><p>${o.wq}</p><p>→ ${o.wa}</p><p class="small">${o.wn}</p></div>`));
+  g.tr.forEach((t,k)=>{
+    const it = el(`<div class="item"><div class="q">${k+1}. ${t.q}</div><input type="text" placeholder="Write your sentence"><div class="row"><button class="btn">Vérifier</button><button class="btn alt">Voir le modèle</button></div><div class="fb"></div></div>`);
+    const I = it.querySelector('input'), [bv,bm] = it.querySelectorAll('button'), F = it.querySelector('.fb');
+    const model = () => `<div class="model"><b>Modèle :</b> ${t.m.join(' <span class="small">ou</span> ')}</div><p>${t.e}</p>`;
+    bv.onclick = ()=>{ const ok = t.m.map(norm).includes(norm(I.value));
+      F.innerHTML = (ok?`<div class="verdict y">Parfait !</div>`:`<div class="verdict n">À comparer avec le modèle : vérifie la structure, le temps et l'ordre des mots.</div>`) + model(); F.classList.add('show'); };
+    bm.onclick = ()=>{ F.innerHTML = model(); F.classList.add('show'); };
+    s.appendChild(it); });
+  M.appendChild(s);
+}
+
+/* ===================== VOCABULAIRE ===================== */
+const GROUPS = ['Introduction : The Old Oak','Le glamour royal en images','1953 : le débat sur la télévision et les chiffres','1953 : le couronnement, Edward et le couple','Willsmania'];
+const GI = [0,0,0,0,0, 1,2,2,1,2, 1,1,1,1,2, 2,2,2,2,2, 3,3,3,3,3, 3,3,2,2,4, 4,4,4,4,4];
+const IPA = ['/tə bi ˌleft bɪˈhaɪnd/','/rɪˈzentmənt/','/tə ˈbleɪm … fə …/','/tə ˌriːtʃ ˈaʊt tə …/','/tə ˈbrɪdʒ ˌsəʊʃl dɪˈvaɪdz/',
+'/ˈpædʒəntri/','/tə ˈbend tə ðə ˈwɪl əv ðə ˈpiːpl/','/tə ɪmˈpeə ðə ˈdɪɡnəti əv …/','/ðə rɪˈɡeɪliə/','/kənˈsiːld/',
+'/ˈdæzlɪŋ/','/tə ˌdrɔː ˈkraʊdz/','/tə kənˈveɪ ði aɪˈdɪə ðət/','/tə ˈstænd fə …/','/tə ˌpʊt wʌnz ˌbest ˈfʊt ˈfɔːwəd/',
+'/tə ˌrəʊl ˈaʊt ðə ˌred ˈkɑːpɪt/','/ˈfɔːwəd ˌlʊkɪŋ/','/ˌaʊt əv ˈstep wɪð ðə ˈpiːpl/','/ðə ˈtɪp əv ði ˈaɪsbɜːɡ/','/tə bi əˈkaʊntəbl/',
+'/tə ˌəʊvəˈstep ðə ˈmɑːk/','/niːl · nelt · nelt/','/ði əˈnɔɪntɪŋ/','/ə ˈkænəpi/','/tə ˌpʊl əˈweɪ ðə ˈveɪl/',
+'/ən ɑːˈkeɪn ˈmɪstri/','/ˌsməʊk ən ˈmɪrəz/','/tə ˌtjuːn ˈɪn/','/tə ˈsɔː/ · /tə ˈkwɒdrʊpl/','/ə ˈhɑːtθrɒb/',
+'/tə bi ˈmɒbd/','/tə bi ˈhaʊndɪd baɪ ðə ˌpæpəˈrætsi/','/tə bi ɪn ðə ˈlaɪmlaɪt/','/tə ˌʃaɪ əˈweɪ frəm …/','/tə ɪnˈdɪə wʌnˈself tə …/'];
+const VOC = V.map((r,i)=>({i, fr:r[0], en:r[1], acc:r[2], note:r[3]||'', g:GI[i], ipa:IPA[i]}));
+
+const QT = [[["to be left for account", "Calque mot à mot de « laissé pour compte » : l'expression n'existe pas en anglais."], ["to be left out", "Proche, mais left out = tenu à l'écart d'une activité, d'un groupe. Laissé pour compte (économiquement) = left behind."]], [["resentiment", "Calque orthographique du français : le mot anglais est resentment."], ["sentiment", "Faux ami : sentiment = la sentimentalité, ou une opinion. Le ressentiment = resentment."]], [["to reproach sth to sb", "Calque de la construction française : en anglais, la personne vient d'abord. Blame sb for sth."], ["to blame sth to sb", "Mauvaise construction : blame sb for sth, ou blame sth on sb, jamais « to sb »."]], [["to hand sb a hand", "Confusion avec give sb a hand (aider qqn). Tendre la main (au sens figuré) = reach out to sb."], ["to stretch the hand to sb", "Calque de « tendre la main » : l'expression idiomatique est reach out to sb."]], [["to fill social fractures", "Calque : fracture en anglais, c'est un os cassé. On « jette un pont » : bridge social divides."], ["to bridge social fractions", "Faux ami : fraction = une fraction mathématique. La fracture sociale = social divide."]], [["the pageant", "Forme proche : a pageant = un spectacle, un défilé historique (ou un concours de beauté aux États-Unis). Le faste, l'apparat = pageantry."], ["fastness", "Faux ami de forme : fastness = la rapidité, ou une forteresse. Rien à voir avec le faste."]], [["to fold to the will of the people", "Calque : fold = plier (une feuille, du linge). Se plier à = bend to."], ["to bend the will of the people", "Sens inverse : sans « to », c'est faire plier la volonté du peuple. Se plier à = bend TO."]], [["to carry attempt to the dignity of sth", "Calque mot à mot de « porter atteinte » : n'existe pas en anglais."], ["to impeach the dignity of sth", "Forme proche : impeach = mettre en accusation, destituer (un président). Porter atteinte à = impair."]], [["the royal signs", "Calque de « insignes » : signs = des panneaux, des signes. Les insignes royaux = the regalia."], ["the regals", "N'existe pas. Le mot est regalia, déjà pluriel (comme data)."]], [["dissimulated", "Faux ami : dissimulate = feindre, cacher ses sentiments. Des caméras dissimulées = concealed cameras."], ["conceited", "Forme proche : conceited = vaniteux, prétentieux. Dissimulé = concealed."]], [["blinding", "Aveuglant : sens trop fort, souvent négatif (a blinding light). Éblouissant, au sens de magnifique = dazzling."], ["dazzled", "Participe passé : dazzled = ébloui (celui qui regarde). Éblouissant (ce qui éblouit) = dazzling."]], [["to attire crowds", "Faux ami : attire = la tenue vestimentaire (formal attire). Attirer = attract, ou draw."], ["to drag crowds", "Drag = traîner, tirer de force. Attirer les foules = draw crowds."]], [["to make pass the idea that", "Calque de « faire passer » : impossible en anglais. Faire passer une idée = convey."], ["to convoy the idea that", "Forme proche : convoy = escorter (un convoi). Transmettre une idée = convey."]], [["to stand up for sth", "Forme proche : stand up for = défendre, prendre parti pour. Représenter, symboliser = stand for."], ["to represent for sth", "Represent ne prend pas de préposition : represent sth. Ici, l'expression attendue est stand for."]], [["to make a good figure", "Calque de « faire bonne figure » : n'existe pas en anglais."], ["to put one's foot down", "Forme proche : put one's foot down = mettre le holà, taper du poing sur la table. Faire bonne figure = put one's best foot forward."]], [["to unroll the red carpet", "Calque de « dérouler » : l'expression figée est roll out the red carpet."], ["to roll out the red rug", "Rug = un tapis de salon. L'expression figée garde carpet : roll out the red carpet."]], [["turned towards the future", "Calque lourd de « tourné vers l'avenir ». L'anglais dit forward-looking."], ["outlooking", "N'existe pas. Outlook = les perspectives. Tourné vers l'avenir = forward-looking."]], [["in shift with the people", "Calque : shift = un changement, une équipe (de travail). En décalage avec = out of step with."], ["out of pace with the people", "N'est pas l'expression idiomatique. Être en décalage avec = be out of step with."]], [["the emerged part of the iceberg", "Calque de « partie émergée » : l'expression anglaise est the tip of the iceberg."], ["the top of the iceberg", "Forme proche, mais l'expression figée est the TIP of the iceberg."]], [["to be countable", "Forme proche : countable = dénombrable (grammaire). Devoir rendre des comptes = be accountable."], ["to render accounts", "Calque de « rendre des comptes » : on dit be accountable (to sb)."]], [["to overtake the limits", "Overtake = doubler (une voiture), dépasser quelqu'un. Dépasser les bornes = overstep the mark."], ["to pass the borders", "Calque : border = une frontière. L'expression idiomatique est overstep the mark."]], [["knee, kneed, kneed", "Piège : to knee = donner un coup de genou ! S'agenouiller = kneel, knelt, knelt."], ["kneel, knew, known", "Confusion avec know, knew, known. Kneel fait knelt, knelt."]], [["the ointment", "Faux ami : ointment = une pommade, un onguent. L'onction (rite religieux) = the anointing."], ["the oiling", "Oiling = le graissage (d'une machine). L'onction = the anointing."]], [["a dais", "Faux ami, cas d'école : a dais = une estrade ! Le dais (au-dessus de la tête) = a canopy."], ["a canape", "Faux ami : a canapé = un petit-four, un amuse-bouche. Le dais = a canopy."]], [["to lift the sail", "Piège : sail = LA voile (de bateau). Le voile = veil."], ["to raise the vale", "Homophone : vale = un vallon. Le voile = veil /veɪl/."]], [["an arcade mystery", "Forme proche : an arcade = une galerie couverte, une salle de jeux. Impénétrable, ésotérique = arcane."], ["an arcanic mystery", "N'existe pas. L'adjectif est arcane."]], [["powder in the eyes", "Calque de « poudre aux yeux » : n'existe pas en anglais. On dit smoke and mirrors."], ["smoke and glasses", "L'expression figée est smoke and MIRRORS (la fumée et les miroirs des illusionnistes)."]], [["to follow in direct", "Calque de « suivre en direct » : en direct = live. L'expression attendue est tune in."], ["to turn in", "Forme proche : turn in = aller se coucher, ou rendre (un devoir). Allumer, se brancher sur = tune in."]], [["to arrow up / to quadrate", "N'existe pas : monter en flèche = soar. Quadrate est un terme technique (carré). Quadrupler = quadruple."], ["to sore / to quadruplicate", "Homophone : sore = douloureux. Soar /sɔː/ s'écrit avec un a. Quadruplicate = établir en quatre exemplaires."]], [["a heartbreak", "Forme proche : a heartbreak = un chagrin d'amour. Une idole des filles = a heartthrob."], ["an idle", "Homophone d'idol : idle = paresseux, inactif. De toute façon, l'expression attendue est heartthrob."]], [["to be mopped", "Forme proche : mop = la serpillière. Être assailli par la foule = be mobbed."], ["to be assailed by the foul", "Calque et contresens : foul = une faute (sport), ou immonde. La foule = the crowd."]], [["to be haunted by the paparazzi", "Forme proche : haunted = hanté (par un fantôme). Traqué, harcelé = hounded."], ["to be tracked by the paparazzis", "Deux erreurs : paparazzi est déjà un pluriel, et tracked = suivi à la trace, sans l'idée de harcèlement de hounded."]], [["to be under the fires of the projectors", "Calque mot à mot : en anglais, on est in the limelight."], ["to be in the lime", "Lime = le citron vert, ou la chaux. L'expression complète est in the limelight."]], [["to shy away of sth", "Mauvaise préposition : shy away FROM sth. Et au passé : shied."], ["to shade away from sth", "Forme proche : shade = l'ombre, ombrager. Se dérober = shy away from."]], [["to make oneself love by sb", "Calque de « se faire aimer » : impossible en anglais. On dit endear oneself to sb."], ["to endure oneself to sb", "Forme proche : endure = endurer, supporter. Se faire aimer = endear oneself to sb."]]];
+/* ----- son ----- */
+const TTS = ('speechSynthesis' in window) && ('SpeechSynthesisUtterance' in window);
+let VOICE=null, VOICES_N=0;
+function pickVoice(){ if(!TTS) return; const vs = speechSynthesis.getVoices(); VOICES_N = vs.length;
+  VOICE = vs.find(v=>/^en[-_]GB/i.test(v.lang)) || vs.find(v=>/^en/i.test(v.lang)) || null; refreshStatus(); }
+if(TTS){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+let AUTO = true; try{ AUTO = localStorage.getItem('crownAutoSay') !== 'off'; }catch(e){}
+const speakText = en => en.replace(/\bsb\b/g,'somebody').replace(/\bsth\b/g,'something').replace(/[()]/g,'').replace(/\s*\/\s*/g,', ');
+function say(i){
+  if(!TTS){ openHelp('sound'); return; }
+  if(!VOICE) pickVoice();
+  if(!VOICE && VOICES_N>0){ openHelp('sound'); return; }
+  try{ speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(speakText(VOC[i].en));
+    if(VOICE){ u.voice = VOICE; u.lang = VOICE.lang; } else u.lang = 'en-GB';
+    u.rate = 0.9; speechSynthesis.speak(u); }catch(e){ openHelp('sound'); }
+}
+const sayBtn = i => `<button class="say" title="Listen" onclick="event.stopPropagation();say(${i})">🔊</button>`;
+function soundStatus(){
+  if(!TTS) return `🔇 Ce navigateur ne lit pas le son. <a href="#" onclick="openHelp('sound');return false">Pourquoi ?</a>`;
+  if(!VOICE && VOICES_N>0) return `🔇 Aucune voix anglaise sur cet appareil. <a href="#" onclick="openHelp('sound');return false">Comment en installer une ?</a>`;
+  return `🔊 Appuie sur 🔊 à côté d'un mot pour l'entendre. <a href="#" onclick="openHelp('sound');return false">Je n'entends rien ?</a>`;
+}
+function refreshStatus(){ document.querySelectorAll('.status.snd').forEach(x=>x.innerHTML=soundStatus()); }
+function muteBtnHtml(){ return AUTO ? '🔊 Lecture auto : activée' : '🔇 Lecture auto : coupée'; }
+function toggleAuto(){ AUTO = !AUTO; try{ localStorage.setItem('crownAutoSay', AUTO?'on':'off'); }catch(e){} document.querySelectorAll('.mute').forEach(b=>{ b.innerHTML = muteBtnHtml(); b.classList.toggle('off', !AUTO); }); if(!AUTO && TTS) speechSynthesis.cancel(); }
+
+/* ----- étapes ----- */
+let VSTEP = 'disc';
+function vocab(){
+  const s = el(`<section><h2>Vocabulaire : les 35 expressions</h2>
+  <p class="small">Avance à ton rythme. Tu n'écris qu'à la dernière étape.</p>
+  <div class="steps"><button data-s="disc">1 · Découvrir</button><button data-s="cards">2 · Mémoriser</button><button data-s="qcm">3 · QCM (facultatif)</button><button data-s="test">4 · Test blanc</button></div>
+  <div class="status snd">${soundStatus()}</div><div id="vbody"></div></section>`);
+  s.querySelectorAll('.steps button').forEach(b=> b.onclick=()=>vstep(b.dataset.s));
+  M.appendChild(s); vstep(VSTEP);
+}
+function vstep(st){
+  VSTEP = st;
+  document.querySelectorAll('.steps button').forEach(b=>b.classList.toggle('on', b.dataset.s===st));
+  const B = document.getElementById('vbody'); B.innerHTML='';
+  if(TTS) speechSynthesis.cancel();
+  ({disc:vDisc, cards:vCards, qcm:vQcm, test:vTest})[st](B);
+  window.scrollTo(0,0);
+}
+function vDisc(B){
+  B.appendChild(el(`<p>Lis la liste tranquillement, écoute la prononciation, repère les petites notes. <b>Rien à écrire.</b></p>`));
+  GROUPS.forEach((gn,gi)=>{
+    const words = VOC.filter(w=>w.g===gi);
+    B.appendChild(el(`<h3>${gn} <span class="small">(${words.length})</span></h3>`));
+    const tb = el(`<table class="vocab"><thead><tr><th>Français</th><th>English</th></tr></thead><tbody></tbody></table>`);
+    words.forEach(w=> tb.querySelector('tbody').appendChild(el(`<table><tr><td>${w.fr}</td><td><span class="en">${w.en}</span> ${sayBtn(w.i)}<div class="ipa">${w.ipa}</div>${w.note?`<div class="imp">${w.note}</div>`:''}</td></tr></table>`).querySelector('tr')));
+    B.appendChild(tb);
+  });
+  B.appendChild(el(`<div class="row"><button class="btn" onclick="vstep('cards')">Étape suivante : mémoriser avec les cartes →</button></div>`));
+}
+let DECK=null;
+function vCards(B){
+  B.appendChild(el(`<div><p>Une carte = une expression en français. <b>Touche la carte</b> pour voir l'anglais et l'entendre, puis dis honnêtement si tu le savais. Les cartes « À revoir » repassent jusqu'à ce que le paquet soit vide.</p>
+  <div class="row" style="align-items:center"><label class="small">Paquet : <select id="deckSel"><option value="all">Les 35 expressions</option>${GROUPS.map((g,i)=>`<option value="${i}">${g}</option>`).join('')}</select></label>
+  ${TTS?`<button class="btn alt mute${AUTO?'':' off'}" onclick="toggleAuto()">${muteBtnHtml()}</button>`:''}</div></div>`));
+  B.appendChild(el(`<div id="cardArea"></div>`));
+  B.appendChild(el(`<div class="choice"><p><b>Quand tu veux, choisis la suite :</b></p><div class="row"><button class="btn ok" onclick="vstep('test')">Je me sens au point → test blanc</button><button class="btn" onclick="vstep('qcm')">Je préfère une étape intermédiaire → QCM d'abord</button></div></div>`));
+  const start = ()=>{ const v=document.getElementById('deckSel').value; const list = VOC.filter(w=>v==='all'||w.g==+v); DECK={queue:shuffle(list.map(w=>w.i)), total:list.length, known:0, flipped:false}; drawCard(); };
+  document.getElementById('deckSel').onchange = start; start();
+}
+function drawCard(){
+  const A = document.getElementById('cardArea'); if(!A) return;
+  const d = DECK, pct = Math.round(100*d.known/d.total);
+  if(!d.queue.length){
+    A.innerHTML = `<div class="prog"><div style="width:100%"></div></div><div class="card back"><div class="big">🎉 Bravo !</div><div class="hint">Tu as vu tout le paquet (${d.total} expressions).</div></div><div class="row"><button class="btn alt" id="again">Recommencer ce paquet</button></div>`;
+    document.getElementById('again').onclick = ()=>document.getElementById('deckSel').onchange(); return; }
+  const w = VOC[d.queue[0]];
+  A.innerHTML = `<div class="small">Sues : <b>${d.known}</b> / ${d.total} · reste à voir : ${d.queue.length}</div><div class="prog"><div style="width:${pct}%"></div></div>
+  <div class="card${d.flipped?' back':''}" id="card">${d.flipped
+    ? `<div class="small">${w.fr}</div><div class="big">${w.en}</div><div class="ipa">${w.ipa}</div><div>${sayBtn(w.i)}</div>${w.note?`<div class="imp">${w.note}</div>`:''}`
+    : `<div class="big">${w.fr}</div><div class="hint">Touche la carte pour voir l'anglais</div>`}</div>
+  <div class="row">${d.flipped
+    ? `<button class="btn ok" id="kn">✓ Je savais</button><button class="btn red" id="rv">↻ À revoir</button>`
+    : `<button class="btn" id="fl">Retourner la carte</button>`}</div>`;
+  const flip = ()=>{ if(!d.flipped){ d.flipped=true; drawCard(); if(AUTO && TTS && (VOICE || VOICES_N===0)) say(w.i); } };
+  document.getElementById('card').onclick = flip;
+  const fl=document.getElementById('fl'), kn=document.getElementById('kn'), rv=document.getElementById('rv');
+  if(fl) fl.onclick = flip;
+  if(kn) kn.onclick = ()=>{ d.queue.shift(); d.known++; d.flipped=false; drawCard(); };
+  if(rv) rv.onclick = ()=>{ d.queue.push(d.queue.shift()); d.flipped=false; drawCard(); };
+}
+
+let QZ=null;
+function vQcm(B){
+  B.appendChild(el(`<p>15 expressions tirées au hasard : choisis la bonne traduction. <b>Attention, les pièges sont nombreux</b> : calques du français, faux amis, mots qui se ressemblent. <b>Toujours rien à écrire.</b></p>`));
+  B.appendChild(el(`<div id="qArea"></div>`));
+  QZ = {items: shuffle(VOC).slice(0,15).map(w=>({w, opts: shuffle([{t:w.en, ok:true}, ...QT[w.i].map(([t,e])=>({t, e, ok:false}))])})), k:0, score:0, answered:false};
+  drawQ();
+}
+function drawQ(){
+  const A = document.getElementById('qArea'); if(!A) return; const z = QZ;
+  if(z.k>=z.items.length){
+    A.innerHTML = `<div class="box"><p class="score">Score : ${z.score} / ${z.items.length}</p><p>${z.score>=13?'Excellent : tu déjoues les pièges, tu es prêt(e) pour le test blanc.':z.score>=9?'C’est en bonne voie. Repasse un peu les cartes, ou tente le test blanc.':'Repasse par les cartes avant le test blanc : les pièges seront plus faciles à repérer.'}</p></div>
+    <div class="row"><button class="btn ok" onclick="vstep('test')">Passer au test blanc →</button><button class="btn alt" onclick="vstep('qcm')">Refaire un QCM</button><button class="btn alt" onclick="vstep('cards')">Revoir les cartes</button></div>`;
+    return; }
+  const it = z.items[z.k]; z.answered=false;
+  A.innerHTML = `<div class="small">Question ${z.k+1} / ${z.items.length} · score : ${z.score}</div><div class="prog"><div style="width:${Math.round(100*z.k/z.items.length)}%"></div></div>
+  <div class="item"><div class="q">${it.w.fr}</div><div class="opts" id="qo"></div><div class="fb show" id="qf"></div></div>`;
+  const O = document.getElementById('qo');
+  it.opts.forEach((o,j)=>{ const b = el(`<button>${o.t}</button>`); b.onclick=()=>{
+    if(z.answered) return; z.answered=true; if(o.ok) z.score++;
+    [...O.children].forEach((x,i)=>{ if(it.opts[i].ok) x.classList.add('good'); });
+    if(!o.ok) b.classList.add('bad');
+    const traps = it.opts.filter(x=>!x.ok && x!==o).map(x=>`<li><span class="x">✗</span> <i>${x.t}</i> : ${x.e}</li>`).join('');
+    document.getElementById('qf').innerHTML = (o.ok
+      ? `<div class="verdict y">✓ Bien vu !</div><p><b>${it.w.en}</b> ${sayBtn(it.w.i)} <span class="ipa">${it.w.ipa}</span></p>`
+      : `<div class="verdict n">✗ C'est le piège !</div><p>${o.e}</p><p><b>Bonne réponse :</b> ${it.w.en} ${sayBtn(it.w.i)} <span class="ipa">${it.w.ipa}</span></p>`)
+      + `<p class="small"><b>${o.ok?'Les pièges de cette question :':'L\'autre piège :'}</b></p><ul class="small">${traps}</ul>
+      <div class="row"><button class="btn" id="qn">${z.k+1<z.items.length?'Question suivante →':'Voir mon score →'}</button></div>`;
+    document.getElementById('qn').onclick = ()=>{ z.k++; drawQ(); };
+    if(AUTO && TTS && VOICE) say(it.w.i);
+  }; O.appendChild(b); });
+}
+function vTest(B){
+  const pick = shuffle(VOC).slice(0,20);
+  const s = el(`<div><p>Comme le jour du test : <b>du français vers l'anglais</b>. Remplis tout, puis clique sur <b>Corriger</b>.</p><table class="vocab"><thead><tr><th>Français</th><th>English</th></tr></thead><tbody></tbody></table>
+  <div class="row"><button class="btn red" id="corr">Corriger</button><button class="btn alt" id="again2">Nouveau tirage</button></div><p class="score" id="sc"></p></div>`);
+  const tb = s.querySelector('tbody');
+  pick.forEach((w,k)=> tb.appendChild(el(`<table><tr><td>${k+1}. ${w.fr}</td><td><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="fb"></div></td></tr></table>`).querySelector('tr')));
+  s.querySelector('#corr').onclick = ()=>{ let n=0;
+    [...tb.children].forEach((tr,k)=>{ const I=tr.querySelector('input'), F=tr.querySelector('.fb'); const w=pick[k]; const ok=vocOk(I.value, V[w.i]); if(ok) n++;
+      F.innerHTML = `<span class="verdict ${ok?'y':'n'}">${ok?'✓':'✗'}</span> ${w.en} ${sayBtn(w.i)} <span class="ipa">${w.ipa}</span>`; F.classList.add('show'); });
+    s.querySelector('#sc').textContent = `Score : ${n} / 20`; };
+  s.querySelector('#again2').onclick = ()=> vstep('test');
+  B.appendChild(s);
+}
+
+/* ===================== AIDE ===================== */
+const HELP = {
+open:`<h3>Je n'arrive pas à ouvrir la page (ou les boutons ne réagissent pas)</h3><p style="background:#e8f1f8;border-left:4px solid #2E6F9E;padding:8px 10px;border-radius:6px"><b>✅ Le plus simple : ouvre le lien en ligne</b> dans le navigateur de ton téléphone ou de ton ordinateur :<br><a href="https://myteacherismagic.github.io/awa/tamc/the-crown-practice.html" target="_blank" rel="noopener" style="word-break:break-all">https://myteacherismagic.github.io/awa/tamc/the-crown-practice.html</a></p><p><b>Tu as reçu le fichier lui-même ?</b> Alors :</p><ul>
+<li><b>Sur smartphone, évite l'aperçu de l'appli Pronote ou ENT.</b> Il affiche souvent la page mais bloque les boutons et le son. Il faut l'ouvrir dans un vrai navigateur.</li>
+<li><b>iPhone :</b> ouvre l'ENT ou Pronote <b>dans Safari</b> (et non dans l'appli), puis touche le fichier : il s'ouvre dans un onglet Safari. L'aperçu de l'appli <i>Fichiers</i> affiche la page mais ne fait pas fonctionner les boutons.</li>
+<li><b>Android :</b> télécharge le fichier, puis dans l'appli <i>Fichiers</i>, fais un appui long sur le fichier → <i>Ouvrir avec</i> → <b>Chrome</b> (ou Firefox).</li>
+<li><b>En dernier recours, et c'est la solution la plus sûre : ton ordinateur</b> (PC ou Mac). Télécharge le fichier et double-clique dessus : il s'ouvre dans Chrome, Edge, Firefox ou Safari.</li></ul>`,
+sound:`<h3>Je n'entends rien</h3>
+<p>Le son ne vient pas d'internet : c'est <b>la voix de synthèse de ton appareil</b> qui lit le mot.</p><ul>
+<li><b>Vérifie le volume</b>, et sur iPhone, <b>désactive le mode silencieux</b> (le petit bouton sur le côté).</li>
+<li><b>iPhone :</b> Réglages → Accessibilité → Contenu énoncé → Voix → Anglais : télécharge une voix (Royaume-Uni de préférence).</li>
+<li><b>Android :</b> Paramètres → Gestion générale ou Accessibilité → Synthèse vocale → installe les données vocales anglaises.</li>
+<li><b>Windows :</b> Paramètres → Heure et langue → Voix → Ajouter des voix → Anglais (Royaume-Uni). <b>Mac :</b> Réglages Système → Accessibilité → Contenu énoncé → Voix du système.</li>
+<li>Les chemins peuvent varier selon les appareils. Sur ordinateur, <b>Chrome et Edge</b> proposent souvent déjà une voix anglaise.</li>
+<li>Si rien ne marche, pas de panique : <b>tout le reste de la page fonctionne</b>, et la transcription phonétique est là pour t'aider.</li></ul>`
+};
+function openHelp(k){ const m=document.getElementById('modal'); m.querySelector('.mbody').innerHTML = HELP[k]; m.classList.add('show'); }
+function closeHelp(){ document.getElementById('modal').classList.remove('show'); }
+
+let THMODE='10', THSET=null;
+const tnorm = s => s.toLowerCase().replace(/[’‘]/g,"'").normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,' ').trim();
+function themeTab(){
+  const s = el(`<section><h2>Thème : traduire en anglais</h2><h3>Les pièges du thème</h3><div class="box">${TH_RULE}</div><h3>Ceci plutôt que cela</h3></section>`);
+  TH_VS.forEach(([y,n,w])=> s.appendChild(el(`<div class="vs"><div class="y"><span class="v">✓</span> ${y}${frl(y)}</div><div class="n"><span class="x">✗</span> ${n}</div><div class="why">${w}</div></div>`)));
+  s.appendChild(el(`<h3>Entraînement</h3>`));
+  s.appendChild(el(`<div class="row" style="align-items:center"><label><input type="radio" name="thm" value="10" ${THMODE==='10'?'checked':''}> 10 phrases au hasard</label><label><input type="radio" name="thm" value="all" ${THMODE==='all'?'checked':''}> Toutes les phrases (${TH_EX.length})</label><button class="btn alt" id="thdraw">🔀 Nouveau tirage</button></div>`));
+  s.appendChild(el(`<p class="small">Traduis, puis clique sur <b>Vérifier</b> : les points clés de la phrase sont contrôlés un par un. D'autres traductions peuvent être justes : compare aussi avec le modèle.</p>`));
+  const box = el(`<div id="thbox"></div>`); s.appendChild(box);
+  M.appendChild(s);
+  const draw = ()=>{ const all = shuffle(TH_EX); THSET = THMODE==='10' ? all.slice(0,10) : all; renderTh(); };
+  s.querySelectorAll('input[name=thm]').forEach(r=> r.onchange = ()=>{ THMODE = r.value; draw(); });
+  s.querySelector('#thdraw').onclick = draw;
+  draw();
+}
+function renderTh(){
+  const box = document.getElementById('thbox'); box.innerHTML='';
+  THSET.forEach((t,k)=>{
+    const it = el(`<div class="item"><div class="q">${k+1}. ${t.q}</div><input type="text" placeholder="Translate into English" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="row"><button class="btn">Vérifier</button><button class="btn alt">Voir le modèle</button></div><div class="fb"></div></div>`);
+    const I = it.querySelector('input'), [bv,bm] = it.querySelectorAll('button'), F = it.querySelector('.fb');
+    const model = ()=> `<div class="model"><b>Modèle :</b> ${t.m.join(' <span class="small">ou</span> ')}</div><p><b>Pourquoi ?</b> ${t.e}</p>`;
+    bv.onclick = ()=>{ const x = tnorm(I.value);
+      const pts = t.k.map(([re,lab])=>{ const ok = new RegExp(re).test(x); return `<li>${ok?'<span class="v">✓</span>':'<span class="x">✗</span>'} ${lab}</li>`; }).join('');
+      F.innerHTML = `<p><b>Les points clés :</b></p><ul class="pts">${pts}</ul>` + model(); F.classList.add('show'); };
+    bm.onclick = ()=>{ F.innerHTML = model(); F.classList.add('show'); };
+    I.addEventListener('keydown', e=>{ if(e.key==='Enter') bv.onclick(); });
+    box.appendChild(it); });
+}
+
+show('intro');
+</script>
+<!-- awa-share v1 -->
+<style>
+#awa-share-btn{position:fixed;right:12px;bottom:12px;z-index:9999;background:#2E6F9E;color:#fff;border:0;border-radius:999px;padding:9px 14px;font:600 14px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer}
+#awa-share-btn:active{background:#16324F}
+#awa-share-toast{position:fixed;left:50%;bottom:62px;transform:translateX(-50%);z-index:9999;background:#2E7D4F;color:#fff;padding:8px 14px;border-radius:8px;font:14px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;display:none;max-width:90%;text-align:center;word-break:break-all}
+body{padding-bottom:64px}
+@media print{#awa-share-btn,#awa-share-toast{display:none!important}}
+</style>
+<button id="awa-share-btn" type="button">🔗 Partager</button>
+<div id="awa-share-toast"></div>
+<script>
+(function(){
+  var URL_ONLINE="https://myteacherismagic.github.io/awa/tamc/the-crown-practice.html";
+  var btn=document.getElementById('awa-share-btn'),toast=document.getElementById('awa-share-toast');
+  function say(m){toast.textContent=m;toast.style.display='block';clearTimeout(say.t);say.t=setTimeout(function(){toast.style.display='none'},3000)}
+  function fallback(){
+    var t=document.createElement('textarea');t.value=URL_ONLINE;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';
+    document.body.appendChild(t);t.select();
+    var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+    document.body.removeChild(t);
+    say(ok?'✓ Lien copié : colle-le où tu veux':URL_ONLINE);
+  }
+  function copy(){
+    if(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext){
+      navigator.clipboard.writeText(URL_ONLINE).then(function(){say('✓ Lien copié : colle-le où tu veux')},fallback);
+    } else fallback();
+  }
+  btn.addEventListener('click',function(){
+    if(navigator.share){navigator.share({title:document.title,url:URL_ONLINE}).catch(function(e){if(e&&e.name!=='AbortError')copy();});}
+    else copy();
+  });
+})();
+</script>
+</body>
+</html>

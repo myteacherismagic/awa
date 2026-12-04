@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Méthodologie – Compréhension orale (cycle terminal) – © Ivan Puig-Otero</title>
+<meta name="author" content="Ivan Puig-Otero">
+<style>
+  :root{--ink:#2a1f2d;--paper:#fbf6f1;--card:#fffdfb;--line:#eadfd8;--muted:#6b5c66;--pink:#c2325f;--pink-soft:#f6e4eb;--green:#2e7d4f;--green-soft:#e3f1e8;--blue:#2a5fa8;--blue-soft:#e3ecf7;--red:#b3261e;--red-soft:#fbe6e4;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.55}
+  .wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+  .kicker{font-size:13px;font-weight:700;letter-spacing:3px;color:var(--pink)}
+  h1{font-family:Georgia,serif;font-size:32px;line-height:1.15;margin:6px 0 8px}
+  h2{font-family:Georgia,serif;font-size:26px;line-height:1.2;margin:4px 0 8px}
+  h3{margin:0 0 6px;font-size:19px}
+  .intro{color:var(--muted);margin:0 0 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:16px 0}
+  .menu{display:grid;gap:10px}
+  .menu button{text-align:left;padding:14px 18px;border-radius:14px;border:2px solid var(--line);background:var(--card)}
+  .menu button b{display:block;font-size:18px}
+  .menu button span{color:var(--muted);font-size:15px}
+  .menu button:hover{border-color:var(--pink)}
+  .done{float:right;font-weight:700;color:var(--pink)}
+  .back{background:none;border:none;color:var(--blue);padding:0;text-decoration:underline;font-size:15px;cursor:pointer}
+  button{font:inherit;cursor:pointer;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:10px 16px}
+  button:disabled{cursor:default;opacity:.95}
+  .primary{background:var(--pink);border-color:var(--pink);color:#fff;font-weight:600}
+  .opts{display:grid;gap:10px}
+  .opt{border-color:var(--line);text-align:left}
+  .opt.right{background:var(--green-soft);border-color:var(--green)}
+  .opt.wrong{background:var(--red-soft);border-color:var(--red)}
+  .fb{border-radius:12px;padding:12px 16px;margin-top:12px}
+  .fb.ok{background:var(--green-soft);border-left:6px solid var(--green)}
+  .fb.ko{background:var(--red-soft);border-left:6px solid var(--red)}
+  .fb b.v{display:block;margin-bottom:4px}
+  .fb.ok b.v{color:var(--green)} .fb.ko b.v{color:var(--red)}
+  .hidden{display:none !important}
+  .actions{display:flex;justify-content:flex-end;margin-top:16px;gap:10px;flex-wrap:wrap}
+  .progress{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:14px 0 6px}
+  .bar{height:100%;width:0;background:var(--pink);transition:width .3s}
+  .count{font-size:14px;color:var(--muted)}
+  .q{font-size:19px;font-weight:600;margin:4px 0 14px}
+  .ctx{font-size:15px;color:var(--muted);margin-bottom:8px}
+  .score{font-family:Georgia,serif;font-size:56px;font-weight:700;color:var(--pink);margin:4px 0}
+  .steps details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0;padding:0}
+  .steps summary{cursor:pointer;padding:14px 18px;font-weight:700;font-size:18px;list-style:none}
+  .steps summary::-webkit-details-marker{display:none}
+  .steps summary .n{display:inline-block;width:30px;height:30px;border-radius:50%;background:var(--pink);color:#fff;text-align:center;line-height:30px;margin-right:10px;font-size:15px}
+  .steps .body{padding:0 18px 16px 58px}
+  .trap{background:var(--red-soft);border-radius:10px;padding:8px 12px;margin-top:8px;font-size:15px}
+  .tip{background:var(--pink-soft);border-radius:12px;padding:12px 16px;margin-top:12px}
+  .info{background:var(--blue-soft);border-radius:12px;padding:12px 16px;margin-top:12px}
+  .big{font-family:Georgia,serif;font-size:24px;text-align:center;color:var(--pink);font-weight:700;margin:10px 0}
+  .script{background:#fff;border:1px dashed var(--line);border-radius:12px;padding:14px 16px;font-size:16px}
+  .script p{margin:6px 0}
+  .chk label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;cursor:pointer}
+  .chk label:hover{background:var(--paper)}
+  .chk input{width:20px;height:20px;margin-top:3px;flex:none}
+  .chk label.right{background:var(--green-soft)} .chk label.wrong{background:var(--red-soft)}
+  ul{padding-left:22px} li{margin:4px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- MENU -->
+<div id="home">
+  <div class="kicker">ANGLAIS · CYCLE TERMINAL (1re ET Tle) · MÉTHODOLOGIE</div>
+  <h1>Méthodologie de la compréhension orale</h1>
+  <p class="intro">Entraîne-toi à la méthode de la synthèse en français. Lis d'abord les parties 1 et 2, puis entraîne-toi : chaque exercice est noté et peut être recommencé.</p>
+<!-- awa-help-open v1 -->
+<style>
+#awa-help-btn{margin:4px 0 14px;font-size:15px;border-color:var(--line);background:var(--card)}
+#awa-help-bg{position:fixed;inset:0;background:rgba(42,31,45,.55);display:none;align-items:flex-start;justify-content:center;z-index:10000;padding:16px;overflow-y:auto}
+#awa-help-bg.open{display:flex}
+#awa-help{background:var(--card);border-radius:16px;max-width:560px;width:100%;padding:18px 18px 14px;position:relative;margin-top:24px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+#awa-help h2{font-size:22px;margin:0 36px 10px 0}
+#awa-help ul{padding-left:20px;margin:6px 0}
+#awa-help li{margin-bottom:6px}
+#awa-help .online{background:var(--green-soft);border-left:4px solid var(--green);padding:8px 10px;border-radius:8px;margin:0 0 10px}
+#awa-help .online a{word-break:break-all;color:var(--blue)}
+#awa-help-x{position:absolute;top:10px;right:10px;padding:2px 10px;border-color:var(--line)}
+</style>
+<button id="awa-help-btn" type="button">📵 Je n'arrive pas à ouvrir la page, pourquoi ?</button>
+<div id="awa-help-bg" role="dialog" aria-modal="true" aria-labelledby="awa-help-t"><div id="awa-help">
+  <button id="awa-help-x" type="button" aria-label="Fermer">✕</button>
+  <h2 id="awa-help-t">📵 Je n'arrive pas à ouvrir la page</h2>
+  <p class="online"><b>✅ Le plus simple : ouvre le lien en ligne</b> dans le navigateur de ton téléphone ou de ton ordinateur :<br><a href="https://myteacherismagic.github.io/awa/methodo/co-cycle-terminal.html" target="_blank" rel="noopener">https://myteacherismagic.github.io/awa/methodo/co-cycle-terminal.html</a></p>
+  <p><b>Tu as reçu le fichier lui-même ?</b> Alors :</p>
+  <ul>
+    <li>Évite l'<b>aperçu</b> de l'appli Pronote, ENT ou Fichiers : il affiche la page mais bloque les boutons.</li>
+    <li><b>iPhone</b> : ouvre l'ENT ou Pronote dans <b>Safari</b> (pas dans l'appli), puis touche le fichier.</li>
+    <li><b>Android</b> : télécharge le fichier, puis dans <b>Fichiers</b>, appui long → <b>Ouvrir avec</b> → <b>Chrome</b> (ou Firefox).</li>
+    <li>En dernier recours, la solution la plus sûre : <b>ton ordinateur</b> (PC ou Mac). Double-clique sur le fichier.</li>
+  </ul>
+</div></div>
+<script>
+(function(){
+  var bg=document.getElementById('awa-help-bg');
+  function close(){bg.classList.remove('open')}
+  document.getElementById('awa-help-btn').addEventListener('click',function(){bg.classList.add('open')});
+  document.getElementById('awa-help-x').addEventListener('click',close);
+  bg.addEventListener('click',function(e){if(e.target===bg)close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+})();
+</script>
+
+  <div class="menu">
+    <button data-go="format"><b>1 · L'épreuve en bref</b><span>Durée, écoutes, ce qu'on attend de toi</span></button>
+    <button data-go="method"><b>2 · La méthode en 4 étapes</b><span>Écoute 1 → écoute 2 → écoute 3 → rédaction</span></button>
+    <button data-go="qcm"><span class="done" id="done-qcm"></span><b>3 · Quiz : the method</b><span>QCM, 10 questions (in English)</span></button>
+    <button data-go="vf"><span class="done" id="done-vf"></span><b>4 · Vrai ou faux ?</b><span>10 affirmations sur la synthèse</span></button>
+    <button data-go="ess"><span class="done" id="done-ess"></span><b>5 · Essentiel ou secondaire ?</b><span>Trier les informations d'un document d'entraînement</span></button>
+    <button data-go="phr"><span class="done" id="done-phr"></span><b>6 · Bonne phrase de synthèse ?</b><span>Repérer les erreurs classiques</span></button>
+    <button data-go="con"><span class="done" id="done-con"></span><b>7 · Les connecteurs logiques</b><span>Choisir le bon connecteur</span></button>
+    <button data-go="intro"><span class="done" id="done-intro"></span><b>8 · Construire l'introduction</b><span>Ce qu'elle doit contenir… et ce qu'elle ne doit pas contenir</span></button>
+    <button data-go="final"><b>9 · Ma checklist finale</b><span>À relire avant de rendre ta copie</span></button>
+  </div>
+</div>
+
+<!-- 1. FORMAT -->
+<div id="format" class="hidden">
+  <button class="back" data-home>← Menu</button>
+  <div class="kicker" style="margin-top:10px">1 · L'ÉPREUVE EN BREF</div>
+  <h2>Comprendre n'est pas parler</h2>
+  <div class="card">
+    <p>La compréhension orale est une <b>compétence à part entière</b>. On peut très bien comprendre l'anglais sans être à l'aise pour le parler ou l'écrire. C'est pour cela que <b>la synthèse se rédige en français</b> : on évalue ce que tu as compris, pas ton anglais.</p>
+    <p>Tu n'as <b>pas besoin de comprendre chaque mot</b>. Ce qui compte, c'est le <b>sens global</b> et les <b>idées principales</b>.</p>
+  </div>
+  <div class="card">
+    <h3>Le déroulement</h3>
+    <ul>
+      <li>Un document audio ou vidéo de <b>2 à 3 minutes</b> en général.</li>
+      <li><b>3 écoutes</b>, avec <b>1 à 2 minutes</b> de pause entre chacune pour prendre des notes.</li>
+      <li>Puis la rédaction. <b>Au total, 45 à 50 minutes maximum</b>, écoutes comprises.</li>
+    </ul>
+    <div class="tip"><b>Conséquence :</b> tu n'as pas le temps de tout écrire, et ce n'est pas ce qu'on te demande. <b>Être synthétique, c'est choisir.</b> Une synthèse exhaustive n'est plus une synthèse.</div>
+  </div>
+  <div class="card">
+    <h3>Et en classe ?</h3>
+    <p>En classe, tu rédigeras ta synthèse <b>sans aide et sans notes préparées</b>, en temps limité. Elle sera ramassée et évaluée selon les modalités indiquées par ton professeur.</p>
+    <div class="info">Ce qui s'entraîne ici, c'est la <b>méthode</b>, pas un texte. Une synthèse ne s'apprend pas par cœur : elle se construit, sur place, à partir de ce que tu as compris.</div>
+  </div>
+</div>
+
+<!-- 2. METHOD -->
+<div id="method" class="hidden">
+  <button class="back" data-home>← Menu</button>
+  <div class="kicker" style="margin-top:10px">2 · LA MÉTHODE</div>
+  <h2>4 étapes. Clique sur chacune.</h2>
+  <div class="steps">
+    <details><summary><span class="n">1</span>1re écoute : compréhension globale</summary><div class="body">
+      <p><b>Identifier :</b> la nature du document (interview, reportage, podcast…) ; la source et la date, si elles sont données ; le sujet ; le nombre de locuteurs (voix off comprise) ; leur rôle (journaliste, expert, témoin…).</p>
+      <p><b>Comprendre :</b> le message principal et l'objectif du document : informer, expliquer, alerter, dénoncer… Repère aussi le <b>ton</b> : neutre, critique, optimiste, alarmiste ?</p>
+      <p><b>Deux façons de faire, selon ton aisance :</b></p>
+      <ul>
+        <li><b>Tu es moins à l'aise ?</b> Ne note presque rien : imprègne-toi d'abord du document, laisse-toi porter par le sens global.</li>
+        <li><b>Tu es plus à l'aise ?</b> Dès la 1re écoute, tu peux noter tout ce qui est <b>quantitatif et daté</b> : chiffres, nombres, pourcentages, dates, ainsi que la <b>source</b> et la <b>date</b> du document. Ces éléments passent vite et sont faciles à rater ensuite.</li>
+      </ul>
+      <div class="trap">⚠️ Piège : chercher à tout noter, ou écrire des phrases, dès la 1re écoute. Les chiffres, oui ; le reste attend la 2e écoute.</div>
+    </div></details>
+    <details><summary><span class="n">2</span>2e écoute : prise de notes</summary><div class="body">
+      <p>Prends des notes en <b>mots-clés</b> et abréviations, jamais en phrases complètes.</p>
+      <p><b>Repère :</b> les idées principales, puis les éléments d'explication (exemples, causes, conséquences, solutions). Sois attentif aux <b>chiffres, dates, lieux, noms</b>.</p>
+      <p><b>Méthode :</b> commence par les idées principales, n'ajoute que les détails pertinents. Distingue clairement l'<b>essentiel</b> du <b>secondaire</b>.</p>
+      <div class="trap">⚠️ Piège : noter un détail amusant et rater l'idée principale.</div>
+    </div></details>
+    <details><summary><span class="n">3</span>3e écoute : vérification</summary><div class="body">
+      <p>Complète tes notes, vérifie les informations importantes (chiffres !), clarifie les points incertains et la structure du document.</p>
+      <p>Puis, <b>avant de rédiger</b>, fais un <b>plan rapide</b> : dans quel ordre logique vas-tu présenter les idées ?</p>
+      <div class="trap">⚠️ Piège : commencer à rédiger directement, sans plan.</div>
+    </div></details>
+    <details><summary><span class="n">4</span>Rédaction de la synthèse</summary><div class="body">
+      <p><b>Ta synthèse comporte :</b></p>
+      <ul>
+        <li>le <b>titre original en anglais</b>, recopié tel quel ;</li>
+        <li>une <b>introduction</b> : nature du document, sujet, locuteurs ;</li>
+        <li>un <b>développement structuré</b> : les idées principales, organisées logiquement (pas forcément dans l'ordre du document) ;</li>
+        <li>une restitution fidèle de la nature du document : s'il est <b>informatif</b>, reste neutre ; s'il exprime un <b>point de vue</b>, mets-le en évidence.</li>
+      </ul>
+      <p><b>Consignes :</b> en français · texte continu (pas de liste) · reformulation (pas de traduction mot à mot) · pas d'opinion personnelle · phrases claires et connecteurs logiques (<i>tout d'abord, ensuite, de plus, en effet, cependant, ainsi, par conséquent, en conclusion</i>).</p>
+      <div class="trap">⚠️ Piège : traduire le document phrase par phrase. Ce n'est pas une synthèse !</div>
+    </div></details>
+  </div>
+  <div class="big">Comprendre → sélectionner → organiser → rédiger</div>
+</div>
+
+<!-- QUIZ ENGINE (shared by parts 3 to 7) -->
+<div id="quiz" class="hidden">
+  <button class="back" data-home>← Menu</button>
+  <div class="kicker" style="margin-top:10px" id="qKicker"></div>
+  <h2 id="qTitle"></h2>
+  <p class="intro" id="qIntro"></p>
+  <details class="card hidden" id="docBox" open><summary style="cursor:pointer;font-weight:700">📄 Document d'entraînement (fictif) : « Screens keep teens awake »</summary>
+    <p class="ctx" style="margin-top:8px">Reportage télévisé, 2 min 30 · une journaliste (voix off), Liam (16 ans, lycéen), le Dr Patel (spécialiste du sommeil).</p>
+    <div class="script">
+      <p><b>Journalist (voice-over):</b> It's 1 a.m. and 16-year-old Liam is still scrolling through videos on his phone. He's far from alone: according to a recent survey, 7 out of 10 teenagers use their phone in bed.</p>
+      <p><b>Liam:</b> I know I should sleep, but I just can't stop. There's always one more video.</p>
+      <p><b>Dr Patel, sleep specialist:</b> The blue light from screens delays the moment we fall asleep. Teenagers need about nine hours of sleep, and many get less than seven. The consequences are clear: poor concentration at school, and more stress.</p>
+      <p><b>Journalist:</b> So what can be done?</p>
+      <p><b>Dr Patel:</b> Switch off your phone an hour before bed. And better still, leave it outside the bedroom.</p>
+    </div>
+  </details>
+  <div class="progress"><div class="bar" id="qBar"></div></div>
+  <div class="count" id="qCount"></div>
+  <section class="card" id="qCard">
+    <div class="ctx" id="qCtx"></div>
+    <div class="q" id="qQ"></div>
+    <div class="opts" id="qOpts"></div>
+    <div class="fb hidden" id="qFb"></div>
+    <div class="actions"><button class="primary hidden" id="qNext">Next →</button></div>
+  </section>
+  <section class="card hidden" id="qEnd">
+    <div class="kicker">TON RÉSULTAT</div>
+    <div class="score" id="qScore"></div>
+    <p id="qMsg"></p>
+    <div class="actions" style="justify-content:flex-start"><button class="primary" id="qRestart">Recommencer</button><button data-home>Menu</button></div>
+  </section>
+</div>
+
+<!-- 8. INTRO BUILDER -->
+<div id="intro" class="hidden">
+  <button class="back" data-home>← Menu</button>
+  <div class="kicker" style="margin-top:10px">8 · L'INTRODUCTION</div>
+  <h2>Que doit contenir l'introduction ?</h2>
+  <p class="intro">Coche tout ce qui doit figurer dans l'introduction de la synthèse, puis vérifie. Document d'entraînement : « Screens keep teens awake » (voir parties 5 à 7).</p>
+  <div class="card chk" id="introList"></div>
+  <div class="actions" style="justify-content:flex-start"><button class="primary" id="introCheck">Vérifier</button><button id="introReset">Recommencer</button></div>
+  <div class="fb hidden" id="introFb"></div>
+  <div class="card hidden" id="introModel">
+    <div class="kicker">EXEMPLE D'INTRODUCTION</div>
+    <p style="font-style:italic">« Screens keep teens awake » est un reportage télévisé dans lequel une journaliste donne la parole à un lycéen et à un médecin spécialiste du sommeil. Il traite des effets des écrans sur le sommeil des adolescents et des solutions possibles.</p>
+    <p class="ctx">Titre recopié tel quel · nature · locuteurs et leur rôle · sujet. Pas de chiffres, pas d'opinion : ils viennent après, ou jamais !</p>
+  </div>
+</div>
+
+<!-- 9. FINAL CHECKLIST -->
+<div id="final" class="hidden">
+  <button class="back" data-home>← Menu</button>
+  <div class="kicker" style="margin-top:10px">9 · AVANT DE RENDRE MA COPIE</div>
+  <h2>Ma checklist finale</h2>
+  <div class="card chk">
+    <label><input type="checkbox">Le titre original est recopié correctement, en anglais.</label>
+    <label><input type="checkbox">Les locuteurs sont identifiés, avec leur rôle.</label>
+    <label><input type="checkbox">Les idées principales passent avant les détails.</label>
+    <label><input type="checkbox">Les informations sont précises (chiffres, noms, lieux vérifiés).</label>
+    <label><input type="checkbox">La nature du document est respectée (neutre s'il informe, point de vue mis en évidence s'il argumente).</label>
+    <label><input type="checkbox">Le texte est clair, continu et cohérent, avec des connecteurs.</label>
+    <label><input type="checkbox">Je n'ai donné aucune opinion personnelle et je n'ai pas traduit mot à mot.</label>
+  </div>
+  <div class="big">Comprendre → sélectionner → organiser → rédiger</div>
+</div>
+
+<footer style="margin-top:40px;padding-top:14px;border-top:1px solid #eadfd8;font-size:13px;color:#6b5c66;text-align:center">© 2026 Ivan Puig-Otero · Méthodologie de la compréhension orale · Tous droits réservés</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const PAGES=["home","format","method","quiz","intro","final"];
+function show(id){PAGES.forEach(p=>$(p).classList.toggle("hidden",p!==id));window.scrollTo({top:0});}
+document.querySelectorAll("[data-home]").forEach(b=>b.addEventListener("click",()=>show("home")));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{
+  const g=b.dataset.go;
+  if(["format","method","final"].includes(g)) show(g);
+  else if(g==="intro"){introBuild();show("intro");}
+  else {qStart(g);show("quiz");}
+}));
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* ---------- DATA ---------- */
+const SETS={
+ qcm:{kicker:"3 · QUIZ",title:"The method: what do you remember?",intro:"Questions in English, explanations in French.",doc:false,shuffleOpts:true,items:[
+  {q:"1. What is the main objective of the task?",o:["To translate the recording word for word","To capture and structure the key information","To memorize the entire content","To express a personal reaction"],a:1,w:"On ne traduit pas et on ne réagit pas : on repère l'essentiel et on l'organise."},
+  {q:"2. During the first listening, you should mainly…",o:["write full sentences","focus on the overall meaning","identify every unfamiliar word","translate mentally"],a:1,w:"La 1re écoute sert à la compréhension globale : nature, sujet, locuteurs, message principal."},
+  {q:"3. Recognising the type of document helps you to…",o:["save time when writing","understand the speaker's intention","avoid taking notes","improve your spelling"],a:1,w:"Un reportage informe, un éditorial défend un point de vue : la nature du document éclaire l'intention."},
+  {q:"4. During the second listening, you are expected to…",o:["focus only on vocabulary","record ideas using brief notes","ignore the structure","write everything in detail"],a:1,w:"2e écoute = prise de notes en mots-clés et abréviations."},
+  {q:"5. Which elements are factual information?",o:["Opinions and impressions","Connectors and transitions","Numbers, dates, places and names","Repetitions"],a:2,w:"Chiffres, dates, lieux et noms : ce sont les informations précises à repérer et à vérifier."},
+  {q:"6. Why use keywords instead of full sentences?",o:["To make the text longer","To improve your grammar","To work faster and more efficiently","To simplify translation"],a:2,w:"Les pauses entre les écoutes sont courtes : les mots-clés font gagner du temps."},
+  {q:"7. The speaker's perspective refers to…",o:["their pronunciation","their role in the recording","their opinion or stance","their speaking speed"],a:2,w:"Le point de vue = l'opinion, la position du locuteur. À mettre en évidence si le document en exprime un."},
+  {q:"8. A good synthesis should…",o:["follow the exact order of the recording","present the ideas clearly and logically, in a continuous text","be a bullet-point list","include personal comments"],a:1,w:"Texte continu, organisé logiquement. On peut réorganiser les idées : on n'est pas obligé de suivre l'ordre du document."},
+  {q:"9. What should you avoid when writing?",o:["Using connectors","Reformulating ideas","Translating literally","Writing short, clear sentences"],a:2,w:"La traduction mot à mot est interdite : on reformule avec ses propres mots."},
+  {q:"10. A successful synthesis is…",o:["detailed and subjective","long and complex","accurate, structured and clear","based on personal ideas"],a:2,w:"Précise, structurée, claire. Et synthétique : en temps limité, on choisit."}
+ ]},
+ vf:{kicker:"4 · VRAI OU FAUX",title:"Vrai ou faux ?",intro:"10 affirmations sur l'épreuve et la synthèse.",doc:false,shuffleOpts:false,items:[
+  {q:"Il faut comprendre chaque mot pour réussir.",o:["Vrai","Faux"],a:1,w:"Non : on vise le sens global et les idées principales."},
+  {q:"La 1re écoute sert à identifier le sujet, la nature du document et les locuteurs.",o:["Vrai","Faux"],a:0,w:"Oui : c'est la compréhension globale."},
+  {q:"Pendant l'écoute, je note des phrases complètes.",o:["Vrai","Faux"],a:1,w:"Non : mots-clés et abréviations, sinon tu perds le fil."},
+  {q:"Le titre du document doit être traduit en français dans la synthèse.",o:["Vrai","Faux"],a:1,w:"Non : le titre original est recopié tel quel, en anglais."},
+  {q:"Les chiffres, dates, lieux et noms font partie des informations à repérer.",o:["Vrai","Faux"],a:0,w:"Oui : ce sont les informations factuelles, à vérifier pendant la 3e écoute."},
+  {q:"Dans ma synthèse, je peux présenter les idées dans un ordre différent de celui du document.",o:["Vrai","Faux"],a:0,w:"Oui : on organise logiquement (causes, conséquences, solutions…)."},
+  {q:"Je donne mon avis personnel à la fin de la synthèse.",o:["Vrai","Faux"],a:1,w:"Non : aucune opinion personnelle dans une synthèse."},
+  {q:"Si le document exprime un point de vue, je dois le mettre en évidence.",o:["Vrai","Faux"],a:0,w:"Oui. Si le document est seulement informatif, je reste neutre."},
+  {q:"Plus ma synthèse est longue, meilleure sera ma note.",o:["Vrai","Faux"],a:1,w:"Non : l'épreuve est minutée, et être synthétique, c'est choisir. Exhaustif et synthétique sont contradictoires."},
+  {q:"La synthèse se rédige en texte continu, avec des connecteurs logiques.",o:["Vrai","Faux"],a:0,w:"Oui : pas de liste, des phrases reliées par des connecteurs."}
+ ]},
+ ess:{kicker:"5 · ESSENTIEL OU SECONDAIRE ?",title:"Essentiel ou secondaire ?",intro:"Lis le document d'entraînement, puis classe chaque information.",doc:true,shuffleOpts:false,items:[
+  {q:"7 adolescents sur 10 utilisent leur téléphone au lit.",o:["Essentiel","Secondaire"],a:0,w:"Chiffre clé qui montre l'ampleur du phénomène : il a sa place dans la synthèse."},
+  {q:"Il est exactement 1 h du matin quand le reportage commence.",o:["Essentiel","Secondaire"],a:1,w:"Détail de mise en scène : il ne sert qu'à introduire le sujet."},
+  {q:"La lumière bleue des écrans retarde l'endormissement.",o:["Essentiel","Secondaire"],a:0,w:"C'est la cause expliquée par l'expert : essentiel."},
+  {q:"Le médecin s'appelle le Dr Patel.",o:["Essentiel","Secondaire"],a:1,w:"Ce qui compte, c'est son rôle (spécialiste du sommeil), pas son nom. Tu peux le citer, mais ce n'est pas l'essentiel."},
+  {q:"Les adolescents ont besoin d'environ 9 h de sommeil, beaucoup dorment moins de 7 h.",o:["Essentiel","Secondaire"],a:0,w:"Données précises qui fondent le constat : essentiel."},
+  {q:"Liam dit qu'il y a « toujours une vidéo de plus ».",o:["Essentiel","Secondaire"],a:1,w:"Témoignage qui illustre le problème. On peut l'évoquer en une demi-phrase (le témoignage d'un lycéen), sans le citer."},
+  {q:"Le manque de sommeil nuit à la concentration en classe et augmente le stress.",o:["Essentiel","Secondaire"],a:0,w:"Conséquences : essentiel."},
+  {q:"Le médecin conseille d'éteindre son téléphone une heure avant de dormir et de le laisser hors de la chambre.",o:["Essentiel","Secondaire"],a:0,w:"Solutions proposées : essentiel, c'est souvent la fin logique d'une synthèse."}
+ ]},
+ phr:{kicker:"6 · BONNE PHRASE DE SYNTHÈSE ?",title:"Correcte, ou quelle erreur ?",intro:"Toutes ces phrases parlent du document d'entraînement. Repère celles qui sont correctes et nomme l'erreur des autres.",doc:true,shuffleOpts:false,items:[
+  {q:"« Le document est un reportage télévisé qui donne la parole à un lycéen et à un médecin spécialiste du sommeil. »",o:["Correcte","Traduction mot à mot","Opinion personnelle","Détail secondaire","Liste, pas de phrase"],a:0,w:"Nature du document, locuteurs et leur rôle : une bonne phrase d'introduction."},
+  {q:"« Les téléphones gardent les adolescents réveillés tard dans la nuit, ce qui fait qu'ils ne reçoivent pas assez de dormir. »",o:["Correcte","Traduction mot à mot","Opinion personnelle","Détail secondaire","Liste, pas de phrase"],a:1,w:"« Recevoir assez de dormir » est un calque de get enough sleep. Reformule : « ils manquent de sommeil »."},
+  {q:"« Je pense que les adolescents devraient éteindre leur téléphone plus tôt. »",o:["Correcte","Traduction mot à mot","Opinion personnelle","Détail secondaire","Liste, pas de phrase"],a:2,w:"« Je pense que » : opinion personnelle, interdite. C'est le médecin qui le conseille, pas toi."},
+  {q:"« Liam a 16 ans et regarde des vidéos à 1 h du matin. »",o:["Correcte","Traduction mot à mot","Opinion personnelle","Détail secondaire","Liste, pas de phrase"],a:3,w:"Détails de mise en scène. Mieux : « Le témoignage d'un lycéen illustre ce phénomène. »"},
+  {q:"« Écrans – sommeil – concentration – conseils du médecin. »",o:["Correcte","Traduction mot à mot","Opinion personnelle","Détail secondaire","Liste, pas de phrase"],a:4,w:"Ce sont des notes, pas une synthèse : il faut un texte continu."},
+  {q:"« Cependant, le médecin souligne que ce manque de sommeil nuit à la concentration des élèves et augmente leur stress. »",o:["Correcte","Traduction mot à mot","Opinion personnelle","Détail secondaire","Liste, pas de phrase"],a:0,w:"Reformulée, précise, neutre, avec un connecteur : parfait."}
+ ]},
+ con:{kicker:"7 · LES CONNECTEURS",title:"Choisis le bon connecteur",intro:"Lis toute la phrase avant de choisir : quel est le lien logique ?",doc:false,shuffleOpts:true,items:[
+  {q:"Les adolescents dorment de moins en moins. ____, 7 sur 10 utilisent leur téléphone au lit.",o:["En effet","Cependant","Par conséquent","En conclusion"],a:0,w:"La 2e phrase justifie la 1re : en effet (justification, illustration)."},
+  {q:"Les écrans peuvent aider à se détendre. ____, ils retardent l'endormissement.",o:["Cependant","De plus","Ainsi","Tout d'abord"],a:0,w:"Opposition entre deux idées : cependant."},
+  {q:"Le manque de sommeil réduit la concentration ; ____, les résultats scolaires baissent.",o:["par conséquent","cependant","tout d'abord","en effet"],a:0,w:"Lien de cause à conséquence : par conséquent."},
+  {q:"____, la journaliste présente le problème ; ensuite, elle donne la parole à un médecin.",o:["Tout d'abord","En conclusion","Cependant","Par conséquent"],a:0,w:"Début d'une énumération (… ensuite …) : tout d'abord."},
+  {q:"Le médecin conseille d'éteindre son téléphone une heure avant de dormir. ____, il recommande de le laisser hors de la chambre.",o:["De plus","Cependant","En effet","Tout d'abord"],a:0,w:"Ajout d'une idée de même nature : de plus."},
+  {q:"____, le reportage montre que ce problème touche une majorité d'adolescents et propose des solutions simples.",o:["En conclusion","Cependant","De plus","En effet"],a:0,w:"Phrase de bilan, en fin de synthèse : en conclusion."}
+ ]}
+};
+
+/* ---------- QUIZ ENGINE ---------- */
+let S=null,key="",i=0,score=0,answered=false,order=[];
+function qStart(k){
+  key=k;S=SETS[k];i=0;score=0;order=S.items.map((x,j)=>j);
+  $("qKicker").textContent=S.kicker;$("qTitle").textContent=S.title;$("qIntro").textContent=S.intro;
+  $("docBox").classList.toggle("hidden",!S.doc);
+  $("qCard").classList.remove("hidden");$("qEnd").classList.add("hidden");
+  qRender();
+}
+function qCount(){$("qCount").textContent="Question "+(i+1)+" / "+S.items.length+" · score : "+score;}
+function qRender(){
+  const it=S.items[order[i]];answered=false;
+  $("qBar").style.width=(i/S.items.length*100)+"%";qCount();
+  $("qCtx").textContent= key==="ess"?"Cette information est…": key==="phr"?"Cette phrase de synthèse est…":"";
+  $("qQ").textContent=it.q;$("qFb").className="fb hidden";$("qNext").classList.add("hidden");
+  const idx=S.shuffleOpts?shuffle(it.o.map((x,j)=>j)):it.o.map((x,j)=>j);
+  $("qOpts").innerHTML="";
+  $("qOpts").style.gridTemplateColumns = it.o.length===2?"1fr 1fr":"1fr";
+  idx.forEach(j=>{const b=document.createElement("button");b.className="opt";b.textContent=it.o[j];b.onclick=()=>qPick(b,j);b.dataset.j=j;$("qOpts").appendChild(b);});
+}
+function qPick(b,j){
+  if(answered)return;answered=true;
+  const it=S.items[order[i]],good=j===it.a;
+  document.querySelectorAll("#qOpts .opt").forEach(x=>{x.disabled=true;if(+x.dataset.j===it.a)x.classList.add("right");});
+  if(good)score++;else b.classList.add("wrong");
+  $("qFb").className="fb "+(good?"ok":"ko");
+  $("qFb").innerHTML='<b class="v">'+(good?"Correct !":"Non : la bonne réponse est « "+it.o[it.a]+" ».")+'</b>'+it.w;
+  $("qNext").textContent=i<S.items.length-1?"Next →":"Voir mon résultat";$("qNext").classList.remove("hidden");qCount();
+}
+$("qNext").addEventListener("click",()=>{if(!answered)return;i++;if(i<S.items.length)qRender();else qFinish();});
+function qFinish(){
+  $("qBar").style.width="100%";$("qCard").classList.add("hidden");$("qEnd").classList.remove("hidden");
+  const n=Math.round(score/S.items.length*20*2)/2;
+  $("qScore").textContent=n+" / 20";$("done-"+key).textContent=n+"/20";
+  $("qCount").textContent="Terminé · "+score+" / "+S.items.length;
+  $("qMsg").textContent= n>=17?"Excellent, tu maîtrises cette étape de la méthode !": n>=12?"Bien. Relis la partie 2 (la méthode) et recommence pour viser le sans-faute.":"Relis tranquillement les parties 1 et 2, puis recommence.";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+$("qRestart").addEventListener("click",()=>{qStart(key);window.scrollTo({top:0});});
+
+/* ---------- INTRO BUILDER ---------- */
+const INTRO=[
+ ["Le titre original, recopié en anglais",true,"Oui : le titre est recopié tel quel."],
+ ["La nature du document (ici : un reportage télévisé)",true,"Oui : c'est la première chose à présenter."],
+ ["La source et la date, si elles sont données",true,"Oui, quand elles sont fournies."],
+ ["Les locuteurs et leur rôle",true,"Oui : journaliste, lycéen, médecin spécialiste du sommeil."],
+ ["Le sujet du document",true,"Oui : de quoi parle le document."],
+ ["Mon opinion sur le sujet",false,"Non : jamais d'opinion personnelle, ni dans l'introduction ni ailleurs."],
+ ["Tous les chiffres du document",false,"Non : les chiffres appartiennent au développement."],
+ ["Les conseils du médecin",false,"Non : c'est une idée du développement (les solutions), souvent à la fin."],
+ ["La traduction de la première phrase du document",false,"Non : on ne traduit pas, on présente le document."]
+];
+let introOrder=[];
+function introBuild(){
+  introOrder=shuffle(INTRO.map((x,j)=>j));
+  $("introList").innerHTML=introOrder.map(j=>`<label data-j="${j}"><input type="checkbox"><span>${INTRO[j][0]}<br><small class="why hidden" style="color:#6b5c66">${INTRO[j][2]}</small></span></label>`).join("");
+  $("introFb").className="fb hidden";$("introModel").classList.add("hidden");$("introCheck").disabled=false;
+}
+$("introCheck").addEventListener("click",()=>{
+  let ok=0;
+  document.querySelectorAll("#introList label").forEach(l=>{
+    const j=+l.dataset.j,c=l.querySelector("input").checked,good=c===INTRO[j][1];
+    if(good)ok++;l.classList.add(good?"right":"wrong");l.querySelector(".why").classList.remove("hidden");l.querySelector("input").disabled=true;
+  });
+  const n=Math.round(ok/INTRO.length*20*2)/2;$("done-intro").textContent=n+"/20";
+  $("introFb").className="fb "+(ok===INTRO.length?"ok":"ko");
+  $("introFb").innerHTML='<b class="v">'+ok+" / "+INTRO.length+" bonnes réponses ("+n+"/20)</b>Lis l'explication sous chaque ligne, puis l'exemple ci-dessous.";
+  $("introModel").classList.remove("hidden");$("introCheck").disabled=true;
+});
+$("introReset").addEventListener("click",introBuild);
+</script>
+<!-- awa-share v1 -->
+<style>
+#awa-share-btn{position:fixed;right:12px;bottom:12px;z-index:9999;background:#2E6F9E;color:#fff;border:0;border-radius:999px;padding:9px 14px;font:600 14px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer}
+#awa-share-btn:active{background:#16324F}
+#awa-share-toast{position:fixed;left:50%;bottom:62px;transform:translateX(-50%);z-index:9999;background:#2E7D4F;color:#fff;padding:8px 14px;border-radius:8px;font:14px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;display:none;max-width:90%;text-align:center;word-break:break-all}
+body{padding-bottom:64px}
+@media print{#awa-share-btn,#awa-share-toast{display:none!important}}
+</style>
+<button id="awa-share-btn" type="button">🔗 Partager</button>
+<div id="awa-share-toast"></div>
+<script>
+(function(){
+  var URL_ONLINE="https://myteacherismagic.github.io/awa/methodo/co-cycle-terminal.html";
+  var btn=document.getElementById('awa-share-btn'),toast=document.getElementById('awa-share-toast');
+  function say(m){toast.textContent=m;toast.style.display='block';clearTimeout(say.t);say.t=setTimeout(function(){toast.style.display='none'},3000)}
+  function fallback(){
+    var t=document.createElement('textarea');t.value=URL_ONLINE;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';
+    document.body.appendChild(t);t.select();
+    var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+    document.body.removeChild(t);
+    say(ok?'✓ Lien copié : colle-le où tu veux':URL_ONLINE);
+  }
+  function copy(){
+    if(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext){
+      navigator.clipboard.writeText(URL_ONLINE).then(function(){say('✓ Lien copié : colle-le où tu veux')},fallback);
+    } else fallback();
+  }
+  btn.addEventListener('click',function(){
+    if(navigator.share){navigator.share({title:document.title,url:URL_ONLINE}).catch(function(e){if(e&&e.name!=='AbortError')copy();});}
+    else copy();
+  });
+})();
+</script>
+</body>
+</html>

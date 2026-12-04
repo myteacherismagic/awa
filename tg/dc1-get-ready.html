@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TG - DC1 Prep - Get ready</title>
+<style>
+:root{--navy:#16324F;--teal:#2E6F9E;--red:#A83232;--green:#2E7D4F;--light:#F4F6F7;--pink:#E6007E;}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#1d2733;background:#fff;line-height:1.5;font-size:16px}
+header{background:var(--navy);color:#fff;padding:14px 16px}
+header h1{margin:0;font-size:1.25rem}
+header p{margin:4px 0 0;font-size:.9rem;opacity:.85}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px;background:var(--light);border-bottom:1px solid #dde3e8;position:sticky;top:0;z-index:5}
+nav button{border:1px solid #c9d3dc;background:#fff;color:var(--navy);padding:7px 11px;border-radius:18px;font-size:.88rem;cursor:pointer}
+nav button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+nav button.hackbtn{border-color:var(--pink);color:var(--pink);font-weight:bold}
+nav button.hackbtn.on{background:var(--pink);color:#fff}
+main{padding:12px 16px 30px;max-width:900px;margin:0 auto}
+section.tab{display:none}section.tab.on{display:block}
+h2{color:var(--navy);font-size:1.25rem;margin:.6em 0 .4em}
+h3{color:var(--teal);font-size:1.05rem;margin:1.2em 0 .4em}
+.hack h2,.hack h3{color:var(--pink)}
+.box{border-radius:8px;padding:10px 12px;margin:10px 0}
+.obs{background:#eef4fa;border-left:4px solid var(--teal)}
+.obs .ex{font-size:1.05rem}
+.fr{font-size:.85rem;font-style:italic;color:#5b6773;display:block}
+.dist{background:#fbeaea;border:1px solid var(--red)}
+.dist b.t{color:var(--red)}
+.know{background:#e9f2fb;border:1px solid #9cc2e5}
+.subtle{background:#fff8dc;border:1px solid #e8d48a}
+.hackbox{background:#fff0f8;border:2px solid var(--pink)}
+.ok{color:var(--green);font-weight:bold}.ko{color:var(--red);font-weight:bold}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.93rem}
+th,td{border:1px solid #d6dde3;padding:6px 7px;text-align:left;vertical-align:top}
+th{background:var(--light);color:var(--navy)}
+.hack th{background:#fde3f1;color:#8a004b}
+.tw{overflow-x:auto}
+.ipa{display:block;font-size:.8rem;color:#5b6773}
+.btn{border:none;background:var(--teal);color:#fff;padding:8px 13px;border-radius:6px;font-size:.92rem;cursor:pointer;margin:4px 6px 4px 0}
+.btn.sec{background:#fff;color:var(--teal);border:1px solid var(--teal)}
+.btn.navy{background:var(--navy)}
+.btn.pink{background:var(--pink)}
+.btn:disabled{opacity:.45;cursor:default}
+.spk{border:none;background:none;cursor:pointer;font-size:1.05rem;padding:0 4px}
+.help{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.help button{background:#fff;border:1px solid var(--navy);color:var(--navy);border-radius:6px;padding:8px 12px;cursor:pointer;font-size:.9rem}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;padding:16px;overflow-y:auto}
+.modal.on{display:block}
+.modal .in{background:#fff;max-width:620px;margin:30px auto;border-radius:10px;padding:16px}
+.q{border:1px solid #dde3e8;border-radius:8px;padding:10px 12px;margin:10px 0}
+.q .opts button{display:block;width:100%;text-align:left;margin:5px 0;padding:8px 10px;border:1px solid #c9d3dc;border-radius:6px;background:#fff;cursor:pointer;font-size:.95rem}
+.q .opts button.good{border-color:var(--green);background:#e8f4ec}
+.q .opts button.bad{border-color:var(--red);background:#fbeaea}
+.fb{margin-top:6px;font-size:.92rem}
+.fb p{margin:4px 0}
+input[type=text]{width:100%;padding:8px;border:1px solid #b9c4ce;border-radius:6px;font-size:1rem;margin:6px 0}
+.why{background:var(--light);border-radius:6px;padding:7px 9px;margin-top:6px;font-size:.92rem}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.steps button{flex:1 1 120px;border:1px solid var(--teal);background:#fff;color:var(--teal);border-radius:6px;padding:8px;cursor:pointer;font-size:.88rem}
+.steps button.on{background:var(--teal);color:#fff}
+.card{border:2px solid var(--teal);border-radius:12px;min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;margin:10px 0;cursor:pointer;font-size:1.15rem;background:#fbfdff}
+.card.back{background:#eef4fa}
+.bar{height:10px;background:#e3e8ec;border-radius:5px;overflow:hidden;margin:6px 0}
+.bar div{height:100%;background:var(--green);width:0}
+.pts span{display:block;font-size:.92rem}
+.stat{font-size:.85rem;color:#5b6773}
+.chk label{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-bottom:1px solid #eef1f4;cursor:pointer}
+.chk input{margin-top:4px;transform:scale(1.2)}
+.lnk{color:var(--teal);cursor:pointer;text-decoration:underline;font-size:.85rem;white-space:nowrap}
+ul.pairs{list-style:none;padding:0}
+ul.pairs li{margin:8px 0;padding:8px 10px;border:1px solid #e3e8ec;border-radius:6px}
+footer{text-align:center;font-size:.8rem;color:#5b6773;padding:14px 16px;border-top:1px solid #e3e8ec}
+@media (max-width:600px){body{font-size:15px}th,td{padding:5px}nav{position:static}}
+</style>
+</head>
+<body>
+<header><h1>TG - DC1 · Prep — Get ready!</h1><p>Terminale générale · Devoir commun d'anglais (DC1) · Compréhension et expression écrites</p></header>
+<nav id="nav"></nav>
+<main>
+<!-- ============ MODE D'EMPLOI ============ -->
+<section class="tab" id="t-home" data-label="Mode d'emploi">
+<h2>À quoi sert le DC1 ?</h2>
+<p>Ce devoir commun mesure ton niveau <b>à l'instant T</b>, en compréhension écrite et en expression écrite, au premier trimestre de terminale. Il te permet de comprendre <b>comment tu seras évalué</b> et de mesurer <b>le chemin qui reste à parcourir</b> d'ici le bac. <i>Long is the road…</i></p>
+<h3>Faut-il réviser ?</h3>
+<p>Tu n'y es pas obligé : le DC1 évalue ce que tu sais déjà faire. Mais <i>the smart move</i>, c'est de passer un peu de temps sur ces rappels pour enrichir ton vocabulaire, soigner tes phrases et donner du relief à ton expression écrite.</p>
+<h3>Comment utiliser cette page</h3>
+<ol>
+<li><b>Vocabulary</b> : découvre les mots, mémorise-les avec les cartes, puis teste-toi.</li>
+<li><b>Linking Words</b>, <b>Writing Toolkit</b> et <b style="color:var(--pink)">⚡ Life hacks B2</b> : les outils pour bien écrire.</li>
+<li><b>Modals</b>, <b>Tenses</b>, <b>Agreement</b> : trois points de grammaire, avec exercices corrigés et expliqués.</li>
+<li><b>Thème</b> : des phrases à traduire, tirées au hasard.</li>
+<li><b>Checklist</b> : à relire juste avant le devoir, et à garder en tête pendant l'expression écrite.</li>
+</ol>
+<div class="help">
+<button onclick="openModal('m-open')">📵 Je n'arrive pas à ouvrir la page, pourquoi ?</button>
+<button onclick="openModal('m-sound')">🔇 Je n'entends rien, pourquoi ?</button>
+</div>
+</section>
+
+<!-- ============ VOCABULARY ============ -->
+<section class="tab" id="t-vocab" data-label="Vocabulary">
+<h2>Vocabulary</h2>
+<p class="stat"><span id="ttsState">🔊 Son : vérification…</span> · <span class="lnk" onclick="openModal('m-sound')">Je n'entends rien ?</span></p>
+<div class="steps" id="vsteps">
+<button data-s="discover">1. Découvrir</button>
+<button data-s="cards">2. Mémoriser</button>
+<button data-s="mcq">3. QCM (facultatif)</button>
+<button data-s="test">4. Test blanc</button>
+</div>
+<div id="v-discover"></div>
+<div id="v-cards" style="display:none"></div>
+<div id="v-mcq" style="display:none"></div>
+<div id="v-test" style="display:none"></div>
+</section>
+
+<!-- ============ LINKING WORDS ============ -->
+<section class="tab" id="t-link" data-label="Linking Words">
+<h2>Linking Words</h2>
+<div class="box obs">
+<span class="ex">Tom plays video games every night. <b>As a result</b>, he falls asleep in class.</span>
+<span class="fr">Tom joue aux jeux vidéo tous les soirs. En conséquence, il s'endort en cours.</span>
+<p>❓ Que remarques-tu : quel lien logique « As a result » établit-il entre les deux phrases ? Et quelle ponctuation l'accompagne ?</p>
+<button class="btn sec" onclick="reveal(this)">Voir la réponse</button>
+<div class="why" style="display:none">« As a result » annonce une <b>conséquence</b> : s'endormir en cours est le résultat des nuits de jeu. Il commence une nouvelle phrase et il est suivi d'une virgule. Un connecteur n'est pas une décoration : il dit au lecteur quel lien unit deux idées.</div>
+</div>
+<h3>The rule</h3>
+<p>Un connecteur logique (<i>linking word</i>) relie deux idées et indique leur relation. Choisis d'abord la <b>relation</b>, puis le connecteur, puis vérifie sa <b>construction</b> (suivi d'un nom, ou d'un sujet + verbe ?).</p>
+<div class="tw"><table>
+<tr><th>Relation</th><th>Connecteurs</th><th>Construction</th></tr>
+<tr><td><b>Cause</b></td><td><i>because</i> (parce que), <i>since</i> (puisque), <i>as</i> (comme)<br><i>because of</i> (à cause de), <i>due to</i> (en raison de)</td><td>+ sujet + verbe<br>+ nom</td></tr>
+<tr><td><b>Conséquence</b></td><td><i>so</i> (donc), <i>therefore</i> (par conséquent), <i>as a result</i> (en conséquence), <i>consequently</i> (par conséquent), <i>thus</i> (ainsi)</td><td><i>Therefore, As a result</i> : début de phrase ou après un point-virgule, suivis d'une virgule</td></tr>
+<tr><td><b>Opposition</b></td><td><i>but</i> (mais), <i>however</i> (cependant), <i>whereas / while</i> (alors que), <i>on the one hand… on the other hand</i> (d'une part… d'autre part), <i>on the contrary</i> (au contraire)</td><td><i>However</i> : début de phrase, suivi d'une virgule</td></tr>
+<tr><td><b>Concession</b></td><td><i>although / even though</i> (bien que, même si), <i>yet</i> (pourtant), <i>nevertheless</i> (néanmoins)<br><i>despite / in spite of</i> (malgré)</td><td>+ sujet + verbe<br>+ nom ou verbe en -ing</td></tr>
+<tr><td><b>Addition</b></td><td><i>moreover, furthermore, in addition</i> (de plus), <i>besides</i> (en outre)</td><td>début de phrase, suivis d'une virgule</td></tr>
+</table></div>
+<h3>Examples</h3>
+<ul>
+<li>He was grounded <b>because</b> he lied about his homework. <span class="fr">Il a été privé de sortie parce qu'il avait menti au sujet de ses devoirs.</span></li>
+<li>He was grounded <b>because of</b> his lies. <span class="fr">Il a été privé de sortie à cause de ses mensonges.</span></li>
+<li><b>On the one hand</b>, gaming helps teens relax; <b>on the other hand</b>, it can isolate them. <span class="fr">D'une part, le jeu aide les ados à se détendre ; d'autre part, il peut les isoler.</span></li>
+<li><b>Although</b> his parents are strict, he respects them. <span class="fr">Bien que ses parents soient stricts, il les respecte.</span></li>
+<li><b>Despite</b> strict rules, he plays in secret. <span class="fr">Malgré des règles strictes, il joue en cachette.</span></li>
+</ul>
+<h3>This rather than that</h3>
+<ul class="pairs">
+<li><span class="ok">✓</span> <i>Despite the rules, he plays.</i> &nbsp; <span class="ko">✗</span> <i>Despite of the rules…</i><br>« despite » ne prend jamais « of » (contrairement à « in spite of »).<span class="fr">Malgré les règles, il joue.</span></li>
+<li><span class="ok">✓</span> <i>Although he is tired, he plays.</i> &nbsp; <span class="ko">✗</span> <i>Despite he is tired…</i><br>« despite » est suivi d'un nom ; devant un sujet + verbe, il faut « although ».<span class="fr">Bien qu'il soit fatigué, il joue.</span></li>
+<li><span class="ok">✓</span> <i>because of the rules</i> &nbsp; <span class="ko">✗</span> <i>because the rules</i><br>Devant un nom seul, « because » a besoin de « of ».<span class="fr">à cause des règles</span></li>
+<li><span class="ok">✓</span> <i>He failed. Consequently, he was grounded.</i> &nbsp; <span class="ko">✗</span> <i>He failed. Subsequently, he was grounded.</i> (au sens de « par conséquent »)<br>« subsequently » veut dire « ensuite » : il marque la chronologie, pas la conséquence.<span class="fr">Il a échoué. Par conséquent, il a été privé de sortie.</span></li>
+<li><span class="ok">✓</span> <i>Gaming is fun. However, it is time-consuming.</i> &nbsp; <span class="ko">✗</span> <i>Gaming is fun, however it is time-consuming.</i><br>« however » ne relie pas deux propositions avec une simple virgule : point ou point-virgule devant, virgule après.<span class="fr">Le jeu est amusant. Cependant, il prend du temps.</span></li>
+</ul>
+<div class="box dist"><b class="t">⚠ À distinguer</b><br>
+<b>on the contrary</b> (au contraire) contredit ce qui vient d'être dit : <i>He is not lazy; on the contrary, he works hard.</i><br>
+<b>on the other hand</b> (d'autre part, en revanche) présente un autre aspect, souvent après <b>on the one hand</b> : <i>On the one hand, games are fun; on the other hand, they are addictive.</i></div>
+<div class="box dist"><b class="t">⚠ À distinguer</b><br><b>although</b> + sujet + verbe · <b>despite / in spite of</b> + nom ou -ing · <b>because</b> + sujet + verbe · <b>because of / due to</b> + nom.</div>
+<h3>Practice 1 · Choose the right linking word</h3>
+<div id="q-link"></div>
+<h3>Practice 2 · Join the two sentences</h3>
+<div id="tr-link"></div>
+<h3>Practice 3 · Your choice: join the sentences</h3>
+<p class="stat">Ici, tu choisis toi-même le connecteur. La vérification contrôle la relation logique, pas un mot précis.</p>
+<div id="fr-link"></div>
+</section>
+
+<!-- ============ WRITING TOOLKIT ============ -->
+<section class="tab" id="t-tool" data-label="Writing Toolkit">
+<h2>Writing Toolkit</h2>
+<p>Des formules prêtes à l'emploi pour chaque partie de ton expression écrite.</p>
+<h3>Introduction</h3>
+<ul>
+<li><b>It is common knowledge that…</b> <span class="fr">Il est bien connu que…</span></li>
+<li><b>Nowadays, …</b> / <b>In today's society, …</b> <span class="fr">De nos jours, … / Dans la société d'aujourd'hui, …</span></li>
+<li><b>… is a burning issue.</b> / <b>… is a much-debated topic.</b> / <b>… is a major issue.</b> <span class="fr">… est une question brûlante / un sujet très débattu / un enjeu majeur.</span></li>
+<li><b>This raises the question of whether…</b> <span class="fr">Cela pose la question de savoir si…</span></li>
+</ul>
+<h3>Giving your opinion</h3>
+<ul>
+<li><b>In my opinion, …</b> / <b>In my view, …</b> <span class="fr">Selon moi, …</span></li>
+<li><b>As far as I am concerned, …</b> <span class="fr">En ce qui me concerne, …</span></li>
+<li><b>I am convinced that…</b> / <b>I firmly believe that…</b> <span class="fr">Je suis convaincu(e) que…</span></li>
+</ul>
+<h3>Nuancing</h3>
+<ul>
+<li><b>To some extent, …</b> <span class="fr">Dans une certaine mesure, …</span></li>
+<li><b>It is true that…, but…</b> <span class="fr">Il est vrai que…, mais…</span></li>
+<li><b>This does not mean that…</b> <span class="fr">Cela ne veut pas dire que…</span></li>
+</ul>
+<h3>Concluding</h3>
+<ul>
+<li><b>All in all, …</b> / <b>To sum up, …</b> / <b>In conclusion, …</b> <span class="fr">Tout bien considéré / Pour résumer / En conclusion</span></li>
+<li><b>It seems to me that the best solution would be to…</b> <span class="fr">Il me semble que la meilleure solution serait de…</span></li>
+</ul>
+<h3>This rather than that</h3>
+<ul class="pairs">
+<li><span class="ok">✓</span> <i>Nowadays, …</i> &nbsp; <span class="ko">✗</span> <i>Actually, …</i> (au sens d'« actuellement »)<br>Faux ami : « actually » veut dire « en fait, en réalité ».<span class="fr">De nos jours, …</span></li>
+<li><span class="ok">✓</span> <i>In my opinion, …</i> &nbsp; <span class="ko">✗</span> <i>According to me, …</i><br>« according to » rapporte l'avis de quelqu'un d'autre (according to the article), jamais le sien.<span class="fr">Selon moi, …</span></li>
+<li><span class="ok">✓</span> <i>To sum up, …</i> &nbsp; <span class="ko">✗</span> <i>To resume, …</i><br>Faux ami : « to resume » veut dire « reprendre » (après une pause).<span class="fr">Pour résumer, …</span></li>
+</ul>
+<h3>Practice · Choose the right phrase</h3>
+<div id="q-tool"></div>
+</section>
+
+<!-- ============ LIFE HACKS B2 ============ -->
+<section class="tab hack" id="t-hack" data-label="⚡ Life hacks B2" data-cls="hackbtn">
+<h2>⚡ Life hacks B2 · Don't say… Say instead…</h2>
+<p>Le secret d'un anglais « adulte » : remplacer les mots passe-partout par le mot <b>précis</b>. Chaque remplacement te fait gagner en richesse de la langue.</p>
+<h3>1. Les adjectifs passe-partout</h3>
+<div class="tw"><table>
+<tr><th>Don't say</th><th>Say instead</th><th>Example</th></tr>
+<tr><td>good</td><td>excellent (excellent), beneficial (bénéfique), valuable (précieux), positive</td><td>Gaming can have <b>beneficial</b> effects.</td></tr>
+<tr><td>bad</td><td>harmful (nocif), damaging (préjudiciable), detrimental (nuisible), poor (médiocre)</td><td>Too much screen time is <b>detrimental</b> to sleep.</td></tr>
+<tr><td>big</td><td>major (majeur), significant (important), considerable, huge (énorme)</td><td>a <b>major</b> issue</td></tr>
+<tr><td>small</td><td>minor (mineur), slight (léger), limited</td><td>a <b>slight</b> improvement</td></tr>
+<tr><td>important</td><td>crucial, essential, vital, key (clé)</td><td>Trust is <b>essential</b>.</td></tr>
+<tr><td>interesting</td><td>fascinating, thought-provoking (qui fait réfléchir)</td><td>a <b>thought-provoking</b> debate</td></tr>
+<tr><td>difficult</td><td>challenging (exigeant), demanding, tough (dur)</td><td>Parenting a teenager is <b>challenging</b>.</td></tr>
+<tr><td>OK, not bad</td><td>acceptable, reasonable (raisonnable), fair (correct, juste)</td><td>a <b>reasonable</b> compromise</td></tr>
+</table></div>
+<h3>2. « Very + adjectif » → l'adjectif fort</h3>
+<div class="tw"><table>
+<tr><th>Don't say</th><th>Say instead</th></tr>
+<tr><td>very cold / very hot</td><td><b>freezing</b> (glacial) / <b>boiling, scorching</b> (brûlant)</td></tr>
+<tr><td>very tired</td><td><b>exhausted</b> (épuisé)</td></tr>
+<tr><td>very hungry</td><td><b>starving</b> (affamé)</td></tr>
+<tr><td>very angry</td><td><b>furious</b></td></tr>
+<tr><td>very happy</td><td><b>delighted, thrilled</b> (ravi)</td></tr>
+<tr><td>very surprised</td><td><b>astonished, amazed</b> (stupéfait)</td></tr>
+<tr><td>very scared</td><td><b>terrified</b></td></tr>
+<tr><td>very bad</td><td><b>terrible, awful, appalling</b> (épouvantable)</td></tr>
+<tr><td>very good</td><td><b>outstanding, superb</b> (remarquable)</td></tr>
+<tr><td>very funny</td><td><b>hilarious</b> (hilarant)</td></tr>
+<tr><td>very big / very small</td><td><b>enormous, huge</b> / <b>tiny</b> (minuscule)</td></tr>
+<tr><td>very important</td><td><b>crucial, vital</b></td></tr>
+</table></div>
+<div class="box hackbox"><b>⚡ Le vrai piège B2</b> : un adjectif fort ne prend pas « very ».<br><span class="ko">✗</span> <i>very freezing, very exhausted</i> &nbsp;→&nbsp; <span class="ok">✓</span> <i><b>absolutely</b> freezing, <b>completely</b> exhausted</i></div>
+<h3>3. Les verbes passe-partout</h3>
+<div class="tw"><table>
+<tr><th>Don't say</th><th>Say instead</th></tr>
+<tr><td>get (obtenir / devenir)</td><td>obtain, receive / become</td></tr>
+<tr><td>get better / get worse</td><td>improve (s'améliorer) / deteriorate, worsen (se dégrader)</td></tr>
+<tr><td>think</td><td>believe, consider, argue (soutenir)</td></tr>
+<tr><td>say</td><td>state (déclarer), claim (affirmer), point out (souligner)</td></tr>
+<tr><td>show</td><td>reveal, highlight (mettre en évidence), demonstrate</td></tr>
+<tr><td>help sb do</td><td>enable sb to do, allow sb to do (permettre à qqn de)</td></tr>
+<tr><td>have (a problem)</td><td>face (affronter), deal with (gérer)</td></tr>
+<tr><td>make (provoquer)</td><td>cause, lead to, result in (entraîner)</td></tr>
+<tr><td>go up / go down</td><td>rise, increase / fall, decrease</td></tr>
+<tr><td>need</td><td>require (nécessiter)</td></tr>
+<tr><td>try</td><td>attempt (tenter)</td></tr>
+<tr><td>start / stop</td><td>launch, begin / quit, give up, put an end to (mettre fin à)</td></tr>
+<tr><td>talk about</td><td><b>discuss</b> (<span class="ko">✗</span> discuss about)</td></tr>
+<tr><td>look at (a problem)</td><td>examine, address, tackle (s'attaquer à)</td></tr>
+</table></div>
+<h3>4. Les noms flous</h3>
+<div class="tw"><table>
+<tr><th>Don't say</th><th>Say instead</th></tr>
+<tr><td>thing</td><td>aspect, issue (question), factor, matter</td></tr>
+<tr><td>problem</td><td>issue, challenge (défi), concern (préoccupation)</td></tr>
+<tr><td>people</td><td>individuals, citizens, users (utilisateurs), young people</td></tr>
+<tr><td>kids</td><td>children, teenagers, adolescents</td></tr>
+<tr><td>stuff</td><td>things, belongings (affaires), ou à supprimer</td></tr>
+</table></div>
+<h3>5. Les quantités</h3>
+<div class="tw"><table>
+<tr><th>Don't say</th><th>Say instead</th></tr>
+<tr><td>a lot of / lots of</td><td><b>a great deal of</b> + indénombrable · <b>a large number of</b> + dénombrable · <b>numerous</b></td></tr>
+<tr><td>more and more people</td><td><b>an increasing number of</b> people</td></tr>
+<tr><td>many people think that</td><td><b>it is widely believed that</b></td></tr>
+<tr><td>a lot (adverbe)</td><td>considerably, significantly</td></tr>
+</table></div>
+<div class="box dist"><b class="t">⚠ À distinguer</b> : <span class="ko">✗</span> <i>a great deal of teenagers</i> → <span class="ok">✓</span> <i>a large number of teenagers</i> (dénombrable) · <span class="ok">✓</span> <i>a great deal of time</i> (indénombrable).</div>
+<h3>6. Les petits mots de liaison</h3>
+<div class="tw"><table>
+<tr><th>Don't say</th><th>Say instead</th></tr>
+<tr><td>and… and…</td><td>moreover, furthermore, in addition</td></tr>
+<tr><td>but</td><td>however, yet, nevertheless</td></tr>
+<tr><td>so</td><td>therefore, as a result, consequently</td></tr>
+<tr><td>also</td><td>besides, what is more</td></tr>
+<tr><td>for example</td><td>for instance, such as</td></tr>
+<tr><td>maybe</td><td>perhaps, possibly</td></tr>
+<tr><td>really (true)</td><td>genuinely, truly</td></tr>
+<tr><td>I think</td><td>I firmly believe, I am convinced that</td></tr>
+<tr><td>in conclusion</td><td>all in all, to sum up</td></tr>
+</table></div>
+<h3>7. Le registre : écrire comme un adulte</h3>
+<ul class="pairs">
+<li><span class="ko">✗</span> <i>gonna, wanna, gotta</i> → <span class="ok">✓</span> <i>going to, want to, have to</i></li>
+<li><span class="ko">✗</span> <i>don't, can't, it's</i> dans un écrit argumentatif → <span class="ok">✓</span> <i>do not, cannot, it is</i></li>
+<li><span class="ko">✗</span> <i>etc.</i> en fin de liste → <span class="ok">✓</span> une liste complète, ou <i>such as…</i></li>
+<li><span class="ko">✗</span> <i>!!!</i> → <span class="ok">✓</span> un argument, ça suffit.</li>
+</ul>
+<h3>Before / After</h3>
+<div id="ba-hack"></div>
+<h3>Practice 1 · Upgrade it!</h3>
+<div id="q-hack"></div>
+<h3>Practice 2 · Rewrite the sentence in B2 English</h3>
+<div id="fr-hack"></div>
+</section>
+
+<!-- ============ MODALS ============ -->
+<section class="tab" id="t-modals" data-label="Modals">
+<h2>Modals</h2>
+<div class="box obs">
+<span class="ex">Parents <b>should set</b> limits, but they <b>don't have to check</b> everything.</span>
+<span class="fr">Les parents devraient fixer des limites, mais ils ne sont pas obligés de tout vérifier.</span>
+<p>❓ Que remarques-tu sur la forme du verbe après « should » ? Et que veut dire « don't have to » : interdiction ou absence d'obligation ?</p>
+<button class="btn sec" onclick="reveal(this)">Voir la réponse</button>
+<div class="why" style="display:none">Après « should », le verbe est à la <b>base verbale</b> (set) : pas de « to », pas de -s. « don't have to » exprime une <b>absence d'obligation</b> (ils ne sont pas obligés), pas une interdiction.</div>
+</div>
+<h3>The rule</h3>
+<p>Un modal exprime le point de vue de celui qui parle : obligation, conseil, possibilité, permission. Trois règles d'or : <b>pas de -s</b>, <b>pas de « to »</b> après, <b>base verbale</b> derrière. Un modal ne se combine jamais avec un autre modal.</p>
+<div class="tw"><table>
+<tr><th>Sens</th><th>Forme</th><th>Exemple</th></tr>
+<tr><td>Obligation forte (venant de celui qui parle)</td><td><b>must</b> (devoir)</td><td>I must finish my homework.</td></tr>
+<tr><td>Obligation extérieure (une règle)</td><td><b>have to</b> (être obligé de)</td><td>We have to wear a badge.</td></tr>
+<tr><td>Interdiction</td><td><b>mustn't</b> (ne pas avoir le droit de)</td><td>You mustn't cheat.</td></tr>
+<tr><td>Absence d'obligation</td><td><b>don't have to</b> (ne pas être obligé de)</td><td>You don't have to come.</td></tr>
+<tr><td>Conseil</td><td><b>should / ought to</b> (devrait)</td><td>You should sleep more.</td></tr>
+<tr><td>Possibilité</td><td><b>may / might / could</b> (il se peut que)</td><td>He might be right.</td></tr>
+<tr><td>Permission, capacité</td><td><b>can / be allowed to</b> (pouvoir, avoir le droit de)</td><td>Teens are allowed to vote at 16 in Scotland.</td></tr>
+</table></div>
+<div class="box know"><b>Bon à savoir</b> : comme en espagnol, on distingue <i>deber</i> (≈ must) et <i>tener que</i> (≈ have to). Au futur et au passé, « must » et « can » ont besoin d'un remplaçant : <i>will have to, had to, will be able to, was allowed to</i>.</div>
+<h3>This rather than that</h3>
+<ul class="pairs">
+<li><span class="ok">✓</span> <i>He should stop.</i> &nbsp; <span class="ko">✗</span> <i>He should to stop / He shoulds stop.</i><br>Après un modal : base verbale, sans « to » ni -s.<span class="fr">Il devrait arrêter.</span></li>
+<li><span class="ok">✓</span> <i>You mustn't play during lessons.</i> &nbsp; <span class="ko">✗</span> <i>You don't have to play during lessons.</i> (pour une interdiction)<br>« don't have to » voudrait dire « tu n'es pas obligé de jouer ».<span class="fr">Tu ne dois pas jouer pendant les cours.</span></li>
+<li><span class="ok">✓</span> <i>He will have to apologise.</i> &nbsp; <span class="ko">✗</span> <i>He will must apologise.</i><br>Deux modaux ne se suivent jamais : « must » n'a pas de futur.<span class="fr">Il devra s'excuser.</span></li>
+<li><span class="ok">✓</span> <i>They might be right.</i> &nbsp; <span class="ko">✗</span> <i>They might are right.</i><br>Après un modal, « be » reste à la base verbale.<span class="fr">Il se peut qu'ils aient raison.</span></li>
+<li><span class="ok">✓</span> <i>She wasn't allowed to go out.</i> &nbsp; <span class="ko">✗</span> <i>She couldn't to go out.</i><br>Jamais de « to » après « could » ; pour une interdiction passée, « wasn't allowed to » est le plus clair.<span class="fr">Elle n'avait pas le droit de sortir.</span></li>
+</ul>
+<div class="box dist"><b class="t">⚠ À distinguer</b><br><b>mustn't</b> = c'est interdit · <b>don't have to</b> = ce n'est pas obligatoire.<br><b>must</b> = je l'impose / je me l'impose · <b>have to</b> = la règle l'impose.</div>
+<h3>Practice 1 · QCM</h3>
+<div id="q-modals"></div>
+<h3>Practice 2 · Transformations</h3>
+<div id="tr-modals"></div>
+</section>
+
+<!-- ============ TENSES ============ -->
+<section class="tab" id="t-tenses" data-label="Tenses">
+<h2>Tenses · Past simple, present perfect &amp; sequence of tenses</h2>
+<div class="box obs">
+<span class="ex">Tom <b>has played</b> this game <b>since</b> 2024, but he <b>bought</b> it two years <b>ago</b>.</span>
+<span class="fr">Tom joue à ce jeu depuis 2024, mais il l'a acheté il y a deux ans.</span>
+<p>❓ Pourquoi deux temps différents dans la même phrase ?</p>
+<button class="btn sec" onclick="reveal(this)">Voir la réponse</button>
+<div class="why" style="display:none">« has played … since 2024 » : l'action <b>dure encore</b> aujourd'hui → present perfect. « bought … two years ago » : action <b>datée et terminée</b> → prétérit.</div>
+</div>
+<h3>The rule</h3>
+<div class="tw"><table>
+<tr><th>Temps</th><th>Emploi</th><th>Mots déclencheurs</th></tr>
+<tr><td><b>Prétérit</b> (played, bought)</td><td>action datée, terminée, coupée du présent</td><td>ago (il y a), yesterday, last…, in 2020, when?</td></tr>
+<tr><td><b>Present perfect</b> (has played)</td><td>bilan au présent, durée qui va jusqu'à maintenant</td><td>for (depuis + durée), since (depuis + point de départ), yet, already, never, just</td></tr>
+</table></div>
+<div class="box know"><b>Bon à savoir</b> : « il y a deux ans » = <i>two years ago</i> (espagnol : <i>hace dos años</i>). « depuis deux ans » = <i>for two years</i> ; « depuis 2024 » = <i>since 2024</i> (espagnol : <i>desde 2024</i>).</div>
+<h3>Sequence of tenses (concordance des temps)</h3>
+<ul>
+<li>Après <b>when, as soon as, once, until, if</b> + futur : <b>présent</b>, jamais « will ». <i>When I am 18, I will vote.</i></li>
+<li>Situation imaginaire : <b>if + prétérit, would + base verbale</b>. <i>If I had a console, I would play every day.</i></li>
+<li>Discours indirect au passé : <b>will → would</b>, <b>is → was</b>, <b>can → could</b>. <i>She said she would stop.</i></li>
+</ul>
+<h3>This rather than that</h3>
+<ul class="pairs">
+<li><span class="ok">✓</span> <i>I have known him for three years.</i> &nbsp; <span class="ko">✗</span> <i>I know him since three years.</i><br>Calque du français : durée qui continue → present perfect + for.<span class="fr">Je le connais depuis trois ans.</span></li>
+<li><span class="ok">✓</span> <i>He started gaming two years ago.</i> &nbsp; <span class="ko">✗</span> <i>He has started gaming two years ago.</i><br>« ago » date l'action dans le passé → prétérit.<span class="fr">Il a commencé à jouer il y a deux ans.</span></li>
+<li><span class="ok">✓</span> <i>When I am 18, I will vote.</i> &nbsp; <span class="ko">✗</span> <i>When I will be 18…</i><br>Jamais de « will » après « when ».<span class="fr">Quand j'aurai 18 ans, je voterai.</span></li>
+<li><span class="ok">✓</span> <i>If I had a console, I would play every day.</i> &nbsp; <span class="ko">✗</span> <i>If I would have a console…</i><br>Jamais de « would » après « if ».<span class="fr">Si j'avais une console, je jouerais tous les jours.</span></li>
+<li><span class="ok">✓</span> <i>She said she would stop.</i> &nbsp; <span class="ko">✗</span> <i>She said she will stop.</i><br>Après un verbe introducteur au passé, « will » devient « would ».<span class="fr">Elle a dit qu'elle arrêterait.</span></li>
+<li><span class="ok">✓</span> <i>How long have you been playing?</i> &nbsp; <span class="ko">✗</span> <i>Since how long do you play?</i><br>« Depuis combien de temps » = How long + present perfect.<span class="fr">Depuis combien de temps joues-tu ?</span></li>
+</ul>
+<div class="box dist"><b class="t">⚠ À distinguer</b><br><b>for</b> + durée (for three years) · <b>since</b> + point de départ (since 2024, since he got his console) · <b>ago</b> + prétérit (two years ago).</div>
+<h3>Practice 1 · QCM</h3>
+<div id="q-tenses"></div>
+<h3>Practice 2 · Transformations</h3>
+<div id="tr-tenses"></div>
+</section>
+
+<!-- ============ AGREEMENT ============ -->
+<section class="tab" id="t-agree" data-label="Agreement">
+<h2>Agreement · Accords</h2>
+<div class="box obs">
+<span class="ex">Paul's mother checks <b>his</b> screen time, and Léa's father checks <b>her</b> grades.</span>
+<span class="fr">La mère de Paul surveille son temps d'écran, et le père de Léa vérifie ses notes.</span>
+<p>❓ Avec qui « his » et « her » s'accordent-ils : la personne qui possède, ou la chose possédée ?</p>
+<button class="btn sec" onclick="reveal(this)">Voir la réponse</button>
+<div class="why" style="display:none">Ils s'accordent avec le <b>possesseur</b> : le temps d'écran est celui de Paul → his ; les notes sont celles de Léa → her. En français, « son / sa / ses » s'accorde avec l'objet possédé : c'est l'inverse.</div>
+</div>
+<h3>The rule</h3>
+<ul>
+<li><b>-s à la troisième personne</b> du singulier au présent simple : <i>he plays, she thinks, it makes</i>.</li>
+<li><b>people, children, the police</b> + verbe au pluriel ; <b>everyone, everybody, nobody, every teenager</b> + verbe au singulier.</li>
+<li>Les <b>adjectifs sont invariables</b> : <i>young people</i>, jamais <i>youngs people</i>.</li>
+</ul>
+<div class="tw"><table>
+<tr><th>Sujet</th><th>Complément</th><th>Déterminant possessif</th><th>Pronom possessif</th></tr>
+<tr><td>I (je)</td><td>me (me, moi)</td><td>my (mon, ma, mes)</td><td>mine (le mien)</td></tr>
+<tr><td>you (tu, vous)</td><td>you (te, vous)</td><td>your (ton, votre)</td><td>yours (le tien, le vôtre)</td></tr>
+<tr><td>he (il)</td><td>him (le, lui)</td><td>his (son, sa, ses : à lui)</td><td>his (le sien : à lui)</td></tr>
+<tr><td>she (elle)</td><td>her (la, lui)</td><td>her (son, sa, ses : à elle)</td><td>hers (le sien : à elle)</td></tr>
+<tr><td>it (il, elle : chose)</td><td>it (le, la)</td><td>its (son, sa, ses : chose)</td><td>— (inutilisé pour une chose)</td></tr>
+<tr><td>we (nous)</td><td>us (nous)</td><td>our (notre, nos)</td><td>ours (le nôtre)</td></tr>
+<tr><td>they (ils, elles)</td><td>them (les, leur)</td><td>their (leur, leurs)</td><td>theirs (le leur)</td></tr>
+</table></div>
+<div class="box know"><b>Bon à savoir</b> : en espagnol, <i>su</i> ne dit pas qui possède (<i>su consola</i> : la console de qui ?). L'anglais, lui, le précise : <i>his console</i> (à lui), <i>her console</i> (à elle). Attention aussi au français : « votre » (sans accent) est un déterminant, « le vôtre » (avec accent) un pronom.</div>
+<h3>This rather than that</h3>
+<ul class="pairs">
+<li><span class="ok">✓</span> <i>He plays.</i> &nbsp; <span class="ko">✗</span> <i>He play.</i><br>Troisième personne du singulier → -s.<span class="fr">Il joue.</span></li>
+<li><span class="ok">✓</span> <i>People are worried.</i> &nbsp; <span class="ko">✗</span> <i>People is worried.</i><br>« people » est un pluriel.<span class="fr">Les gens sont inquiets.</span></li>
+<li><span class="ok">✓</span> <i>Everyone has a console.</i> &nbsp; <span class="ko">✗</span> <i>Everyone have a console.</i><br>« everyone » est singulier.<span class="fr">Tout le monde a une console.</span></li>
+<li><span class="ok">✓</span> <i>Paul and his sister</i> &nbsp; <span class="ko">✗</span> <i>Paul and her sister</i> (pour la sœur de Paul)<br>Le possesseur est Paul → his.<span class="fr">Paul et sa sœur</span></li>
+<li><span class="ok">✓</span> <i>the game and its rules</i> &nbsp; <span class="ko">✗</span> <i>the game and it's rules</i><br>« it's » = it is. Le possessif s'écrit « its », sans apostrophe.<span class="fr">le jeu et ses règles</span></li>
+<li><span class="ok">✓</span> <i>their parents</i> &nbsp; <span class="ko">✗</span> <i>there parents</i><br>« there » = là, il y a ; « their » = leur(s).<span class="fr">leurs parents</span></li>
+</ul>
+<div class="box dist"><b class="t">⚠ À distinguer</b><br><b>its</b> (son, sa : chose) / <b>it's</b> (it is) · <b>their</b> (leur) / <b>there</b> (là) / <b>they're</b> (they are) · <b>his</b> (à lui) / <b>her</b> (à elle).</div>
+<h3>Practice 1 · QCM</h3>
+<div id="q-agree"></div>
+<h3>Practice 2 · Transformations</h3>
+<div id="tr-agree"></div>
+</section>
+
+<!-- ============ THEME ============ -->
+<section class="tab" id="t-theme" data-label="Thème">
+<h2>Thème · Translate into English</h2>
+<div class="box dist"><b class="t">⚠ Les pièges du thème</b>
+<ul class="pairs">
+<li><span class="ok">✓</span> <i>Teenagers need boundaries.</i> &nbsp; <span class="ko">✗</span> <i>The teenagers need boundaries.</i><br>Généralité : pas de « the ».</li>
+<li><span class="ok">✓</span> <i>He has played since 2024.</i> &nbsp; <span class="ko">✗</span> <i>He plays since 2024.</i><br>« depuis » → present perfect.</li>
+<li><span class="ok">✓</span> <i>When he is 18, …</i> &nbsp; <span class="ko">✗</span> <i>When he will be 18, …</i><br>Pas de « will » après « when ».</li>
+<li><span class="ok">✓</span> <i>personal data, homework, information</i> &nbsp; <span class="ko">✗</span> <i>datas, homeworks, informations</i><br>Indénombrables : jamais de -s.</li>
+<li><span class="ok">✓</span> <i>Perhaps he will stop.</i> &nbsp; <span class="ko">✗</span> <i>Eventually he will stop.</i> (pour dire « éventuellement »)<br>Faux ami : « eventually » veut dire « finalement, au bout du compte » ; « éventuellement » se dit <i>perhaps, possibly</i>.</li>
+</ul></div>
+<p>
+<button class="btn" id="th-new">🔀 Nouveau tirage (10 phrases)</button>
+<button class="btn sec" id="th-all">Toutes les phrases</button>
+</p>
+<div id="th-list"></div>
+</section>
+
+<!-- ============ CHECKLIST ============ -->
+<section class="tab" id="t-check" data-label="Checklist">
+<h2>Checklist · Before handing in your writing</h2>
+<p>Relis ton expression écrite et coche chaque point vérifié. Le lien → renvoie à l'onglet qui explique la règle.</p>
+<div class="bar"><div id="ck-bar"></div></div>
+<p class="stat" id="ck-count"></p>
+<div class="chk" id="ck-list"></div>
+<p><button class="btn sec" id="ck-reset">Tout décocher</button></p>
+<div class="box hackbox">
+<b style="color:var(--pink)">⚡ Qu'est-ce qui m'amène vraiment vers le B2 ?</b>
+<ul>
+<li>Je n'écris pas <i>good, bad, thing</i> : j'emploie le <b>mot précis</b>.</li>
+<li>Je <b>nuance</b> (<i>although, whereas, to some extent</i>) et j'envisage l'autre point de vue avant de trancher.</li>
+<li>Je <b>développe</b> chaque argument : idée → exemple → conséquence.</li>
+<li>Je <b>varie mes structures</b> : relatives, modaux de nuance (<i>might, should have</i>), comparatifs, passif.</li>
+<li>Mon texte est organisé en <b>paragraphes</b>, avec des connecteurs qui expriment une vraie relation logique.</li>
+<li>Je <b>reformule avec mes mots</b> au lieu de recopier les documents.</li>
+</ul>
+</div>
+</section>
+</main>
+
+<div class="modal" id="m-open"><div class="in">
+<h3>📵 Je n'arrive pas à ouvrir la page</h3><p style="background:#e8f1f8;border-left:4px solid #2E6F9E;padding:8px 10px;border-radius:6px"><b>✅ Le plus simple : ouvre le lien en ligne</b> dans le navigateur de ton téléphone ou de ton ordinateur :<br><a href="https://myteacherismagic.github.io/awa/tg/dc1-get-ready.html" target="_blank" rel="noopener" style="word-break:break-all">https://myteacherismagic.github.io/awa/tg/dc1-get-ready.html</a></p><p><b>Tu as reçu le fichier lui-même ?</b> Alors :</p>
+<ul>
+<li>Évite l'<b>aperçu</b> de l'appli Pronote, ENT ou Fichiers : il affiche la page mais bloque les boutons.</li>
+<li><b>iPhone</b> : ouvre l'ENT ou Pronote dans <b>Safari</b> (pas dans l'appli), puis touche le fichier.</li>
+<li><b>Android</b> : télécharge le fichier, puis dans <b>Fichiers</b>, appui long → <b>Ouvrir avec</b> → <b>Chrome</b> (ou Firefox).</li>
+<li>En dernier recours, la solution la plus sûre : l'<b>ordinateur</b> (PC ou Mac), double-clic sur le fichier.</li>
+</ul>
+<button class="btn" onclick="closeModal('m-open')">Fermer</button>
+</div></div>
+<div class="modal" id="m-sound"><div class="in">
+<h3>🔇 Je n'entends rien</h3>
+<ul>
+<li>Vérifie le <b>volume</b> et désactive le <b>mode silencieux</b> de l'iPhone (bouton sur le côté).</li>
+<li>Le son vient de la <b>voix de synthèse de ton appareil</b>, pas d'internet.</li>
+<li>Installe une voix anglaise si besoin (les chemins peuvent varier) :
+<ul>
+<li>iPhone : Réglages → Accessibilité → Contenu énoncé → Voix → Anglais.</li>
+<li>Android : Paramètres → Accessibilité → Synthèse vocale → installer l'anglais.</li>
+<li>Windows : Paramètres → Heure et langue → Voix → Ajouter des voix → Anglais.</li>
+<li>Mac : Réglages Système → Accessibilité → Contenu énoncé → Voix du système.</li>
+</ul></li>
+<li>Sur ordinateur, <b>Chrome</b> et <b>Edge</b> proposent souvent déjà des voix anglaises.</li>
+<li>Si rien ne marche, pas de panique : <b>tout le reste de la page fonctionne</b>, y compris la transcription phonétique.</li>
+</ul>
+<button class="btn" onclick="closeModal('m-sound')">Fermer</button>
+</div></div>
+<footer>© 2026 Ivan Puig-Otero. Tous droits réservés.</footer>
+<script>
+const BLOCS = {
+  A: "A · Words from the text",
+  B: "B · Individual freedom",
+  C: "C · The need for boundaries",
+  D: "D · Idioms"
+};
+// [bloc, français, english (variantes séparées par " / "), API, piège1, explication1, piège2, explication2]
+const VOCAB = [
+["A","refuser un dispositif, s'en retirer","to opt out (of sth)","/ˌɒpt ˈaʊt/","to opt for","« to opt for » = choisir, opter pour : c'est le contraire.","to unsubscribe","« to unsubscribe » = se désabonner d'une liste ou d'une newsletter, pas refuser un dispositif."],
+["A","un refus (d'un dispositif), une possibilité de s'en retirer","an opt-out","/ˈɒpt aʊt/","an opt-in","« an opt-in » = une adhésion volontaire : c'est l'inverse.","an outing","« an outing » = une sortie, une excursion."],
+["A","un couvre-feu","a curfew","/ˈkɜːfjuː/","a fire-cover","Calque mot à mot du français : n'existe pas.","a lockdown","« a lockdown » = un confinement, pas un couvre-feu."],
+["A","efficace (qui produit l'effet voulu)","effective","/ɪˈfektɪv/","efficient","« efficient » = efficace au sens de rentable, sans gaspillage (rendement).","affective","« affective » = affectif, qui concerne les émotions."],
+["A","efficace (rentable, sans gaspillage)","efficient","/ɪˈfɪʃnt/","effective","« effective » = qui produit l'effet voulu, pas qui a un bon rendement.","sufficient","« sufficient » = suffisant."],
+["A","l'efficacité (d'une mesure)","effectiveness","/ɪˈfektɪvnəs/","efficacity","N'existe pas en anglais : calque du français.","efficiency","« efficiency » = le rendement, l'efficience."],
+["A","reconnaître, admettre","to acknowledge","/əkˈnɒlɪdʒ/","to knowledge","« knowledge » est un nom (la connaissance), pas un verbe.","to confess","« to confess » = avouer une faute : beaucoup plus fort que reconnaître."],
+["A","exiger, nécessiter","to demand","/dɪˈmɑːnd/","to command","« to command » = ordonner, commander (armée).","to claim","« to claim » = affirmer ou revendiquer."],
+["A","en soi, par nature","inherently","/ɪnˈhɪərəntli/","inheritably","Vient de « inherit » (hériter) : rien à voir.","coherently","« coherently » = de façon cohérente."],
+["A","≈ le bac (au Royaume-Uni)","A-levels","/ˈeɪ levlz/","the baccalaureate","C'est le nom du bac français (ou international), pas de l'examen britannique.","GCSEs","Les GCSEs se passent vers 16 ans : c'est plutôt l'équivalent du brevet."],
+["A","≈ le brevet, mais passé vers 16 ans","GCSEs","/ˌdʒiː siː es ˈiːz/","A-levels","Les A-levels se passent vers 18 ans : c'est l'équivalent du bac.","the SATs","Les SATs sont un examen américain d'entrée à l'université."],
+["A","s'engager dans l'armée","to enlist","/ɪnˈlɪst/","to engage in","« to engage in sth » = se lancer dans une activité.","to list","« to list » = faire une liste, énumérer."],
+["A","obligatoire","mandatory / compulsory","/ˈmændətəri/","obligated","« obligated » s'emploie pour une personne contrainte (I feel obligated to…), pas pour une règle.","forced","« forced » = forcé, contraint par la force."],
+["B","la liberté individuelle","individual freedom","/ˌɪndɪˈvɪdʒuəl ˈfriːdəm/","the free individual","= l'individu libre : ce n'est pas la notion de liberté.","individualism","« individualism » = l'individualisme, une attitude."],
+["B","la liberté de choix","freedom of choice","/ˌfriːdəm əv ˈtʃɔɪs/","freedom of choose","Après « of », il faut un nom (choice), pas un verbe (choose).","choice of freedom","Ordre inversé : « le choix de la liberté »."],
+["B","l'autonomie","autonomy","/ɔːˈtɒnəmi/","automony","Lettres inversées : mot qui n'existe pas.","self-sufficiency","« self-sufficiency » = l'autosuffisance matérielle."],
+["B","avoir le droit de (faire qqch)","to be entitled to (do sth)","/ɪnˈtaɪtld/","to have the right of doing","Calque : on dit « the right to do sth ».","to be titled to","N'existe pas : « titled » = intitulé, titré."],
+["B","un droit","a right","/raɪt/","a law","« a law » = une loi.","a straight","« straight » = droit au sens de rectiligne."],
+["B","la vie privée (sa protection)","privacy","/ˈprɪvəsi/","intimacy","« intimacy » = l'intimité amoureuse ou affective.","private","« private » est un adjectif (privé), pas un nom."],
+["B","une atteinte à la vie privée","an infringement on privacy / an infringement of privacy","/ɪnˈfrɪndʒmənt/","an infraction to privacy","Calque du mot « infraction » et mauvaise préposition.","an intrusion into intimacy","« intimacy » = intimité amoureuse, pas vie privée."],
+["B","porter atteinte aux droits de qqn","to infringe on sb's rights / to infringe sb's rights","/ɪnˈfrɪndʒ/","to infract sb's rights","N'existe pas en anglais courant.","to attain sb's rights","Faux ami : « to attain » = atteindre un but."],
+["B","les données personnelles","personal data","/ˌpɜːsənl ˈdeɪtə/","personal datas","« data » est indénombrable : jamais de -s.","personal informations","« information » est indénombrable : jamais de -s."],
+["B","faire confiance à qqn","to trust sb","/trʌst/","to make confidence to sb","Calque du français : n'existe pas.","to trust on sb","Pas de préposition : « to trust sb »."],
+["B","prendre ses propres décisions","to make one's own decisions","/dɪˈsɪʒnz/","to do one's own decisions","On « make » une décision, on ne la « do » pas.","to take one's proper decisions","« proper » = convenable, correct, pas « propre » (à soi)."],
+["B","atteindre la majorité","to come of age","/ˌkʌm əv ˈeɪdʒ/","to become major","« major » = majeur au sens d'important.","to come to majority","Calque : on dit « to come of age »."],
+["B","l'âge de la majorité","the age of majority","/ði ˌeɪdʒ əv məˈdʒɒrəti/","the major age","Calque : n'existe pas.","the majority","« the majority » = la plupart des gens."],
+["B","l'indépendance","independence","/ˌɪndɪˈpendəns/","independance","Orthographe française : en anglais, c'est -ence.","dependence","« dependence » = la dépendance : le contraire."],
+["B","défendre ses droits","to stand up for one's rights","/ˌstænd ˈʌp fə wʌnz ˈraɪts/","to stand for one's rights","« to stand for » = représenter, signifier.","to stand up one's rights","Il manque la préposition « for »."],
+["C","des limites (éducatives, personnelles)","boundaries","/ˈbaʊndriz/","borders","« borders » = des frontières entre pays.","limitations","« limitations » = des faiblesses, des points faibles."],
+["C","fixer des limites","to set limits","/ˌset ˈlɪmɪts/","to settle limits","« to settle » = régler (un conflit, une facture).","to fix limits","« to fix » = réparer : on dit « to set limits »."],
+["C","un cadre (éducatif)","a framework","/ˈfreɪmwɜːk/","a frame","« a frame » = le cadre d'un tableau ou d'une fenêtre.","an executive","« an executive » = un cadre en entreprise."],
+["C","le contrôle parental","parental controls / parental control","/pəˌrentl kənˈtrəʊl/","parent control","Il faut l'adjectif « parental ».","parental check","« check » = une vérification ponctuelle."],
+["C","le temps d'écran","screen time","/ˈskriːn taɪm/","time of screen","Calque : en anglais, le nom complément se place devant.","screening time","« screening » = une projection ou un dépistage."],
+["C","surveiller de près","to monitor","/ˈmɒnɪtə(r)/","to survey","« to survey » = sonder, faire une enquête.","to control","« to control » = diriger, maîtriser, pas surveiller."],
+["C","encadrer, superviser","to supervise","/ˈsuːpəvaɪz/","to frame","« to frame » = encadrer un tableau… ou piéger quelqu'un.","to overview","« overview » est un nom (une vue d'ensemble)."],
+["C","faire respecter une règle","to enforce a rule","/ɪnˈfɔːs ə ˈruːl/","to force a rule","« to force » = forcer : ne s'emploie pas avec « a rule ».","to respect a rule","« to respect a rule » = s'y plier soi-même, pas l'imposer aux autres."],
+["C","interdire / une interdiction","to ban / a ban","/bæn/","to banish","« to banish » = bannir, exiler quelqu'un.","to defend","Faux ami : « to defend » = défendre au sens de protéger."],
+["C","restreindre / une restriction","to restrict / a restriction","/rɪˈstrɪkt/","to retract","« to retract » = revenir sur ses propos.","to restreint","N'existe pas : calque du français."],
+["C","protéger qqn de qqch","to protect sb from sth","/prəˈtekt/","to protect sb of sth","Mauvaise préposition : « from ».","to protect sb to sth","Mauvaise préposition : « from »."],
+["C","vulnérable","vulnerable","/ˈvʌlnərəbl/","sensible","Faux ami : « sensible » = raisonnable.","weak-minded","« weak-minded » = faible d'esprit."],
+["C","addictif, qui rend accro","addictive","/əˈdɪktɪv/","addicted","« addicted » décrit la personne dépendante, pas le jeu.","addicting","Forme rare et familière : à éviter à l'écrit."],
+["C","être dépendant de, accro à","to be addicted to / to be hooked on","/əˈdɪktɪd/","to be addict to","« an addict » est un nom (un toxicomane) : il faut « addicted ».","to be dependant of","Orthographe et préposition : « dependent on »."],
+["C","la pression du groupe, des pairs","peer pressure","/ˈpɪə ˌpreʃə(r)/","pair pressure","« a pair » = une paire.","group pressing","Calque : n'existe pas."],
+["C","le bien-être","wellbeing / well-being","/ˌwelˈbiːɪŋ/","good-being","Calque : n'existe pas.","welfare","« welfare » = l'aide sociale, la protection sociale."],
+["C","la santé mentale","mental health","/ˌmentl ˈhelθ/","mind health","Calque : n'existe pas.","mental healthy","« healthy » est un adjectif : il faut le nom « health »."],
+["C","un enjeu de santé publique","a public health issue","/ˌpʌblɪk ˈhelθ ˌɪʃuː/","a public health stake","« stake » = un enjeu financier, une mise : calque.","a public healthy issue","« healthy » est un adjectif : il faut le nom « health »."],
+["C","priver qqn de sortie","to ground sb","/ɡraʊnd/","to deprive sb of exit","Calque mot à mot : n'existe pas.","to lock sb","« to lock sb in » = enfermer quelqu'un à clé."],
+["C","négocier","to negotiate","/nɪˈɡəʊʃieɪt/","to negociate","Orthographe française : en anglais, c'est -tiate.","to bargain","« to bargain » = marchander un prix."],
+["C","l'argent de poche","pocket money","/ˈpɒkɪt ˌmʌni/","pocket change","« pocket change » = la petite monnaie.","money of pocket","Calque : le nom complément se place devant."],
+["D","laisser la bride sur le cou, laisser carte blanche","to give sb free rein","/ˌfriː ˈreɪn/","to give sb free reign","Homophone : « reign » = le règne d'un roi. Ici, c'est « rein » (la rêne).","to give sb a white card","Calque de « carte blanche » : n'existe pas."],
+["D","tenir qqn en laisse, serrer la vis","to keep sb on a tight leash","/ˌtaɪt ˈliːʃ/","to keep sb on a tight lash","« a lash » = un cil ou un coup de fouet.","to hold sb in leash","Expression déformée : on dit « on a tight leash »."],
+["D","fixer la limite, dire stop","to draw the line (at sth)","/ˌdrɔː ðə ˈlaɪn/","to trace the line","Calque : on « draw » la ligne.","to draw a limit","Expression déformée : on dit « draw the line »."],
+["D","trouver le juste milieu","to strike a balance (between … and …)","/ˌstraɪk ə ˈbæləns/","to find the right middle","Calque du français.","to hit a balance","Le verbe de l'expression est « strike »."],
+["D","lâcher du lest","to cut sb some slack","/ˌkʌt ... sʌm ˈslæk/","to drop some ballast","Calque mot à mot du français.","to cut sb some slacks","« slacks » = un pantalon !"],
+["D","faire la loi, décider de tout","to call the shots","/ˌkɔːl ðə ˈʃɒts/","to make the law","Calque : « make the law » = légiférer.","to shoot the calls","Mots inversés : on dit « call the shots »."],
+["D","une arme à double tranchant","a double-edged sword","/ˌdʌbl ˌedʒd ˈsɔːd/","a two-sharp weapon","Calque : n'existe pas.","a double-faced sword","« double-faced » = hypocrite."],
+["D","un engrenage, une pente glissante","a slippery slope","/ˌslɪpəri ˈsləʊp/","a sliding slope","Expression déformée : on dit « slippery ».","a slippery pent","« pent » n'est pas « pente » : faux ami inventé."],
+["D","se montrer ferme, taper du poing sur la table","to put one's foot down","/ˌpʊt wʌnz ˈfʊt ˈdaʊn/","to hit one's fist on the table","Calque du français : n'existe pas.","to put one's feet up","« to put one's feet up » = se détendre, mettre les pieds sous la table !"],
+["D","imposer sa loi, poser les règles","to lay down the law","/ˌleɪ daʊn ðə ˈlɔː/","to impose one's law","Calque du français.","to lie down the law","« to lie down » = s'allonger."]
+];
+// ===================== QCM =====================
+// item: {q:"…", o:[["option", true/false, "explication"], …]}
+const QCM = {
+link: [
+ {q:"He kept playing ___ his mother's warnings.", o:[
+  ["despite",true,"« despite » + nom (his mother's warnings) : c'est la concession."],
+  ["although",false,"« although » doit être suivi d'un sujet + verbe (although his mother warned him), pas d'un nom seul."],
+  ["because",false,"« because » exprime la cause : ici, il continue malgré les avertissements, pas à cause d'eux."]]},
+ {q:"Her brother plays every night, ___ she prefers reading.", o:[
+  ["whereas",true,"« whereas » (alors que) oppose deux personnes ou deux comportements."],
+  ["therefore",false,"« therefore » exprime une conséquence : lire n'est pas la conséquence du jeu de son frère."],
+  ["despite",false,"« despite » doit être suivi d'un nom ou d'un -ing, pas d'une proposition complète."]]},
+ {q:"The console broke. ___, he had to read a book for once.", o:[
+  ["As a result",true,"« As a result » (en conséquence) : lire est la conséquence de la panne."],
+  ["However",false,"« However » oppose deux idées : ici, il y a un lien de cause à effet."],
+  ["Subsequently",false,"Piège ! « subsequently » veut dire « ensuite » (chronologie), pas « par conséquent »."]]},
+ {q:"___ he is eighteen, his parents still check his screen time.", o:[
+  ["Even though",true,"« Even though » (bien que, même si) + sujet + verbe : c'est la concession."],
+  ["Despite",false,"« Despite » ne peut pas être suivi d'une proposition (he is eighteen)."],
+  ["Because of",false,"« Because of » exprime la cause et doit être suivi d'un nom."]]},
+ {q:"She was grounded ___ her terrible grades.", o:[
+  ["because of",true,"« because of » + nom (her terrible grades) exprime la cause."],
+  ["because",false,"« because » doit être suivi d'un sujet + verbe (because her grades were terrible)."],
+  ["although",false,"« although » exprime la concession, et il faudrait un verbe."]]},
+ {q:"___, video games help teenagers relax; on the other hand, they can isolate them.", o:[
+  ["On the one hand",true,"« On the one hand… on the other hand » (d'une part… d'autre part) présente deux aspects d'une question."],
+  ["On the contrary",false,"« On the contrary » contredit ce qui précède : il n'y a rien avant."],
+  ["In addition",false,"« In addition » ajoute un argument : il ne peut pas annoncer « on the other hand »."]]},
+ {q:"His parents are strict. ___, he never complains.", o:[
+  ["Yet",true,"« Yet » (pourtant) : on s'attendrait à des plaintes, mais il n'y en a pas."],
+  ["So",false,"« So » exprime une conséquence : ne jamais se plaindre n'est pas une conséquence logique de la sévérité."],
+  ["Since",false,"« Since » (puisque) introduit une cause et doit être suivi d'une proposition."]]},
+ {q:"___ she had finished her homework, she was allowed to play.", o:[
+  ["As",true,"« As » (comme, puisque) introduit ici une cause."],
+  ["Due to",false,"« Due to » doit être suivi d'un nom, pas d'une proposition."],
+  ["However",false,"« However » oppose deux idées et se place en début de phrase suivi d'une virgule."]]},
+ {q:"Gaming can improve reflexes. ___, it can damage sleep.", o:[
+  ["However",true,"« However » (cependant) oppose un avantage et un inconvénient. Il est suivi d'une virgule."],
+  ["Therefore",false,"« Therefore » exprime une conséquence : abîmer le sommeil n'est pas la conséquence des réflexes."],
+  ["Because",false,"« Because » introduit une cause et ne se met pas seul en tête de phrase suivi d'une virgule."]]},
+ {q:"Tom's parents trust him; ___, they rarely check his screen time.", o:[
+  ["therefore",true,"« therefore » (par conséquent) : la confiance a pour conséquence peu de contrôles."],
+  ["whereas",false,"« whereas » oppose deux éléments : ici, c'est une conséquence."],
+  ["in spite of",false,"« in spite of » doit être suivi d'un nom ou d'un -ing."]]}
+],
+tool: [
+ {q:"Pour commencer une introduction : « De nos jours, … »", o:[
+  ["Nowadays, …",true,"« Nowadays » = de nos jours."],
+  ["Actually, …",false,"Faux ami ! « actually » = en fait, en réalité, pas « actuellement »."],
+  ["At the moment of today, …",false,"Calque : n'existe pas."]]},
+ {q:"Pour donner son avis : « Selon moi, … »",o:[
+  ["In my opinion, …",true,"« In my opinion » ou « In my view » : c'est la formule correcte."],
+  ["According to me, …",false,"« according to » s'emploie pour rapporter l'avis de quelqu'un d'autre, jamais pour soi."],
+  ["For me, I think that …",false,"Redondant et familier : « for me » + « I think » disent la même chose."]]},
+ {q:"« C'est un sujet très débattu. »",o:[
+  ["It is a much-debated topic.",true,"« a much-debated topic » = un sujet très débattu."],
+  ["It is a very discussed subject.",false,"« very » ne s'emploie pas devant un participe comme « discussed » : on dit « much-debated » ou « widely discussed »."],
+  ["It is a hot potato subject.",false,"Mélange d'expressions : « a hot potato » existe seul, mais c'est familier."]]},
+ {q:"« C'est bien connu que… »",o:[
+  ["It is common knowledge that …",true,"« It is common knowledge that » = c'est de notoriété publique que."],
+  ["It is a common knowledge that …",false,"« knowledge » est indénombrable : pas d'article « a »."],
+  ["Everybody knows it that …",false,"Construction impossible : « it » et « that » font doublon."]]},
+ {q:"Pour conclure : « Pour résumer, … »",o:[
+  ["To sum up, …",true,"« To sum up » ou « All in all » : formules de conclusion."],
+  ["To resume, …",false,"Faux ami : « to resume » = reprendre (après une pause)."],
+  ["In resume, …",false,"Calque : n'existe pas."]]},
+ {q:"Pour nuancer : « Dans une certaine mesure… »",o:[
+  ["To some extent, …",true,"« To some extent » = dans une certaine mesure."],
+  ["In a certain measure, …",false,"Calque du français."],
+  ["At some point, …",false,"« At some point » = à un moment donné : sens temporel."]]}
+],
+hack: [
+ {q:"Too much screen time is ___ to teenagers' sleep.", o:[
+  ["detrimental",true,"« detrimental to » = nuisible à : précis et soutenu."],
+  ["very bad",false,"Correct mais B1 : « very bad » est le mot passe-partout à éviter."],
+  ["very detrimental",false,"Possible, mais inutile : « detrimental » est déjà fort."]]},
+ {q:"After a night of gaming, he was absolutely ___.", o:[
+  ["exhausted",true,"Adjectif fort : il se combine avec « absolutely », jamais avec « very »."],
+  ["tired",false,"« absolutely tired » ne se dit pas : « tired » est un adjectif ordinaire (very tired)."],
+  ["very exhausted",false,"Doublon : « absolutely very exhausted » est impossible."]]},
+ {q:"Let's ___ the issue of screen time.", o:[
+  ["discuss",true,"« to discuss sth » se construit sans préposition."],
+  ["discuss about",false,"Piège ! On dit « discuss sth », jamais « discuss about »."],
+  ["talk",false,"« talk » aurait besoin de « about » : talk about the issue."]]},
+ {q:"___ teenagers play online every day.", o:[
+  ["A large number of",true,"« a large number of » + dénombrable pluriel (teenagers)."],
+  ["A great deal of",false,"« a great deal of » s'emploie avec un indénombrable (a great deal of time)."],
+  ["A lot",false,"Il faudrait « a lot of », et c'est le mot passe-partout à éviter."]]},
+ {q:"Strict rules can ___ conflicts at home.", o:[
+  ["lead to",true,"« lead to » = mener à, provoquer : plus précis que « make »."],
+  ["make",false,"« make » est trop vague ici : make conflicts ne se dit pas."],
+  ["do",false,"« do conflicts » n'existe pas."]]},
+ {q:"It is ___ believed that gaming makes players violent.", o:[
+  ["widely",true,"« it is widely believed that » = beaucoup pensent que."],
+  ["largely",false,"« largely » = en grande partie : ne se combine pas avec « believed » ici."],
+  ["a lot",false,"« a lot believed » est impossible."]]},
+ {q:"His grades have ___ since he started gaming at night.", o:[
+  ["deteriorated",true,"« deteriorate » = se dégrader : version B2 de « get worse »."],
+  ["got worst",false,"« worst » est le superlatif : il faudrait « got worse »."],
+  ["decreased of",false,"« decrease » se construit sans « of »."]]},
+ {q:"Trust is ___ in a parent-teen relationship.", o:[
+  ["crucial",true,"« crucial » = essentiel, décisif."],
+  ["very important",false,"Correct, mais c'est l'expression B1 qu'on veut remplacer."],
+  ["very crucial",false,"« crucial » est déjà un adjectif fort : pas de « very »."]]}
+],
+modals: [
+ {q:"You ___ wear a uniform at my school: it's optional.", o:[
+  ["don't have to",true,"« don't have to » = ne pas être obligé de."],
+  ["mustn't",false,"« mustn't » = interdiction : ça voudrait dire qu'il est interdit de porter l'uniforme."],
+  ["shouldn't",false,"« shouldn't » = déconseillé : ce n'est pas le sens."]]},
+ {q:"You ___ play during lessons: it's against the rules.", o:[
+  ["mustn't",true,"« mustn't » = interdiction."],
+  ["don't have to",false,"« don't have to » = pas d'obligation : ce n'est pas une interdiction."],
+  ["don't must",false,"« must » ne prend jamais l'auxiliaire « do »."]]},
+ {q:"He ___ apologise to his parents tomorrow.", o:[
+  ["will have to",true,"« must » n'a pas de futur : on utilise « will have to »."],
+  ["will must",false,"Deux modaux ne se suivent jamais."],
+  ["musts",false,"Les modaux ne prennent jamais de -s."]]},
+ {q:"Parents ___ set limits, in my opinion.", o:[
+  ["should",true,"« should » + base verbale = conseil."],
+  ["should to",false,"Jamais de « to » après « should »."],
+  ["shoulds",false,"Les modaux ne prennent jamais de -s."]]},
+ {q:"Last year, she ___ go out after 10 p.m.", o:[
+  ["wasn't allowed to",true,"Au passé, la permission s'exprime avec « was / wasn't allowed to »."],
+  ["mustn't",false,"« mustn't » n'a pas de passé."],
+  ["didn't can",false,"« can » ne prend jamais l'auxiliaire « do »."]]},
+ {q:"He looks exhausted. He ___ have played all night.", o:[
+  ["might",true,"« might have + participe » = il se peut qu'il ait… (hypothèse sur le passé)."],
+  ["should",false,"« should have played » = il aurait dû jouer : ce n'est pas le sens."],
+  ["has to",false,"« has to have played » ne s'emploie pas ici."]]},
+ {q:"When I am 18, I ___ vote.", o:[
+  ["will be able to",true,"« can » n'a pas de futur : on utilise « will be able to »."],
+  ["will can",false,"Deux modaux ne se suivent jamais."],
+  ["can to",false,"Jamais de « to » après « can »."]]},
+ {q:"You ___ tell your parents everything: some things are private.", o:[
+  ["don't have to",true,"Absence d'obligation : tu n'es pas obligé."],
+  ["mustn't",false,"Ce serait une interdiction de tout leur dire."],
+  ["haven't to",false,"Forme incorrecte : la négation de « have to » se fait avec « do »."]]}
+],
+tenses: [
+ {q:"Tom ___ this game since 2024.", o:[
+  ["has played",true,"« since » + point de départ → present perfect (durée jusqu'à maintenant)."],
+  ["plays",false,"Calque du français « il joue depuis » : en anglais, il faut le present perfect."],
+  ["played",false,"Le prétérit coupe l'action du présent : impossible avec « since »."]]},
+ {q:"He bought his console two years ___.", o:[
+  ["ago",true,"« ago » = il y a (date passée) → prétérit."],
+  ["since",false,"« since » + point de départ, pas une durée, et pas avec le prétérit seul."],
+  ["for",false,"« for » + durée : bought for two years ne veut rien dire ici."]]},
+ {q:"I ___ him for three years.", o:[
+  ["have known",true,"Durée qui continue jusqu'à maintenant → present perfect."],
+  ["know",false,"Calque : « je le connais depuis » se dit au present perfect."],
+  ["am knowing",false,"« know » ne se met pas à la forme en -ing."]]},
+ {q:"When I ___ 18, I will make my own decisions.", o:[
+  ["am",true,"Après « when » (futur), on met le présent."],
+  ["will be",false,"Piège ! Jamais de « will » après « when », « as soon as », « once »."],
+  ["would be",false,"« would » ne convient pas ici."]]},
+ {q:"If I ___ a console, I would play every day.", o:[
+  ["had",true,"Conditionnel de type 2 : if + prétérit, would + base verbale."],
+  ["would have",false,"Jamais de « would » dans la proposition en « if »."],
+  ["have",false,"Avec « would » dans l'autre partie, il faut le prétérit."]]},
+ {q:"My father said that he ___ take my console.", o:[
+  ["would",true,"Discours indirect au passé : « will » devient « would »."],
+  ["will",false,"Après « said », la concordance des temps impose « would »."],
+  ["was",false,"« was take » n'existe pas."]]},
+ {q:"___ have you been playing this game?", o:[
+  ["How long",true,"« How long have you been…? » = depuis combien de temps ?"],
+  ["How much",false,"« How much » porte sur une quantité, pas sur une durée."],
+  ["Since how long",false,"Calque du français : n'existe pas."]]},
+ {q:"I ___ my homework yet.", o:[
+  ["haven't finished",true,"« yet » à la négative → present perfect."],
+  ["didn't finish",false,"Le prétérit ne s'emploie pas avec « yet » en anglais britannique."],
+  ["don't finish",false,"Le présent simple ne convient pas : c'est un bilan."]]}
+],
+agree: [
+ {q:"Paul's mother checks ___ screen time.", o:[
+  ["his",true,"Le possessif s'accorde avec le possesseur : le temps d'écran de Paul → his."],
+  ["her",false,"« her » renverrait à la mère, pas à Paul."],
+  ["its",false,"« its » renvoie à une chose ou un animal."]]},
+ {q:"My brother ___ video games every evening.", o:[
+  ["plays",true,"Troisième personne du singulier au présent simple → -s."],
+  ["play",false,"Il manque le -s de la troisième personne."],
+  ["is play",false,"Forme impossible."]]},
+ {q:"People ___ worried about screen time.", o:[
+  ["are",true,"« people » est un pluriel."],
+  ["is",false,"« people » n'est jamais singulier."],
+  ["was",false,"Singulier et passé : doublement faux ici."]]},
+ {q:"Everyone ___ an opinion on video games.", o:[
+  ["has",true,"« everyone » est singulier."],
+  ["have",false,"« everyone » se conjugue au singulier."],
+  ["are having",false,"« have » au sens de posséder ne se met pas en -ing."]]},
+ {q:"The game is popular, but ___ rules are complicated.", o:[
+  ["its",true,"« its » = son, sa, ses (pour une chose)."],
+  ["it's",false,"« it's » = it is : « it is rules » n'a pas de sens."],
+  ["his",false,"« his » renvoie à une personne de sexe masculin."]]},
+ {q:"Teenagers often argue with ___ parents.", o:[
+  ["their",true,"« their » = leur(s)."],
+  ["there",false,"« there » = là, il y a."],
+  ["they're",false,"« they're » = they are."]]},
+ {q:"Léa lent ___ console to her brother.", o:[
+  ["her",true,"La console appartient à Léa → her."],
+  ["his",false,"« his » renverrait au frère."],
+  ["hers",false,"« hers » est un pronom (la sienne), pas un déterminant : il ne peut pas précéder un nom."]]},
+ {q:"Those ___ players spend hours online.", o:[
+  ["young",true,"L'adjectif est invariable en anglais."],
+  ["youngs",false,"Jamais de -s à un adjectif."],
+  ["youngers",false,"Jamais de -s à un adjectif."]]}
+]
+};
+
+// ===================== TRANSFORMATIONS (réponse exacte) =====================
+// {i:consigne, s:départ, a:[réponses acceptées], m:modèle, w:pourquoi}
+const TRANS = {
+link: {
+ ex:{i:"Join with « because ».",s:"The school banned phones in class. Students were constantly distracted.",m:"The school banned phones in class because students were constantly distracted.",w:"« because » introduit la cause (les élèves étaient distraits) et se place devant la proposition qui l'exprime."},
+ items:[
+ {i:"Join with « because ».",s:"Tom failed his exam. He had played video games all week.",a:["Tom failed his exam because he had played video games all week."],m:"Tom failed his exam because he had played video games all week.",w:"La deuxième phrase donne la cause de la première : « because » + sujet + verbe."},
+ {i:"Join with « however ».",s:"Her parents set strict limits. She rarely argues with them.",a:["Her parents set strict limits. However, she rarely argues with them.","Her parents set strict limits; however, she rarely argues with them."],m:"Her parents set strict limits. However, she rarely argues with them.",w:"« however » ouvre une nouvelle phrase (ou suit un point-virgule) et il est suivi d'une virgule."},
+ {i:"Join with « although » (start with it).",s:"The game is violent. Many teenagers buy it.",a:["Although the game is violent, many teenagers buy it."],m:"Although the game is violent, many teenagers buy it.",w:"« although » + sujet + verbe introduit la concession ; la principale suit après une virgule."},
+ {i:"Join with « therefore ».",s:"He lied about his grades. His parents confiscated his console.",a:["He lied about his grades; therefore, his parents confiscated his console.","He lied about his grades. Therefore, his parents confiscated his console.","He lied about his grades, therefore his parents confiscated his console."],m:"He lied about his grades; therefore, his parents confiscated his console.",w:"« therefore » introduit la conséquence ; il se place après un point-virgule ou un point."},
+ {i:"Join with « despite » (start with it).",s:"His parents warned him. He kept playing.",a:["Despite his parents' warnings, he kept playing.","Despite his parents warning him, he kept playing.","Despite the warnings of his parents, he kept playing."],m:"Despite his parents' warnings, he kept playing.",w:"« despite » est suivi d'un nom (his parents' warnings) ou d'un -ing, jamais d'un sujet + verbe."},
+ {i:"Join with « whereas ».",s:"Léa reads every evening. Her brother plays online.",a:["Léa reads every evening, whereas her brother plays online.","Lea reads every evening, whereas her brother plays online.","Léa reads every evening whereas her brother plays online."],m:"Léa reads every evening, whereas her brother plays online.",w:"« whereas » (alors que) oppose deux personnes qui ont des comportements différents."},
+ {i:"Join with « as a result ».",s:"She played until 3 a.m. She fell asleep in class.",a:["She played until 3 a.m. As a result, she fell asleep in class.","She played until 3 a.m.; as a result, she fell asleep in class."],m:"She played until 3 a.m. As a result, she fell asleep in class.",w:"« as a result » introduit une conséquence et il est suivi d'une virgule."},
+ {i:"Join with « because of ».",s:"He was grounded. His lies were the reason.",a:["He was grounded because of his lies."],m:"He was grounded because of his lies.",w:"« because of » + nom (his lies) exprime la cause, sans verbe."}
+ ]},
+modals: {
+ ex:{i:"Rewrite with a modal.",s:"It is a good idea to switch off your console before dinner.",m:"You should switch off your console before dinner.",w:"Un conseil s'exprime avec « should » + base verbale."},
+ items:[
+ {i:"Rewrite with a modal (interdiction).",s:"It is forbidden to play after 10 p.m.",a:["You mustn't play after 10 p.m.","You must not play after 10 p.m.","You mustn't play after 10 pm.","You must not play after 10 pm."],m:"You mustn't play after 10 p.m.",w:"L'interdiction s'exprime avec « mustn't » (must not)."},
+ {i:"Rewrite with a modal (absence d'obligation).",s:"It isn't necessary to tell your parents everything.",a:["You don't have to tell your parents everything.","You do not have to tell your parents everything.","You needn't tell your parents everything."],m:"You don't have to tell your parents everything.",w:"« don't have to » = tu n'es pas obligé ; ce n'est pas une interdiction (mustn't)."},
+ {i:"Rewrite with a modal (hypothèse).",s:"Perhaps he is addicted.",a:["He might be addicted.","He may be addicted.","He could be addicted."],m:"He might be addicted.",w:"« might / may » + base verbale expriment une possibilité. Après le modal, « is » devient « be »."},
+ {i:"Rewrite in the future.",s:"Next year, he will be obliged to share his console.",a:["Next year, he will have to share his console.","Next year he will have to share his console."],m:"Next year, he will have to share his console.",w:"« must » n'a pas de futur : on emploie « will have to »."},
+ {i:"Rewrite with « allowed ».",s:"He was forbidden to go out.",a:["He wasn't allowed to go out.","He was not allowed to go out."],m:"He wasn't allowed to go out.",w:"Au passé, la permission (ou son absence) s'exprime avec « was / wasn't allowed to »."},
+ {i:"Rewrite with a modal (conseil négatif).",s:"It is a bad idea for parents to ban everything.",a:["Parents shouldn't ban everything.","Parents should not ban everything."],m:"Parents shouldn't ban everything.",w:"Le conseil négatif s'exprime avec « shouldn't » + base verbale."}
+ ]},
+tenses: {
+ ex:{i:"Rewrite with « since ».",s:"She started learning the guitar in 2022.",m:"She has learnt the guitar since 2022.",w:"« since » + point de départ : l'action continue jusqu'à maintenant, donc present perfect. « learned » est aussi accepté."},
+ items:[
+ {i:"Rewrite with « since ».",s:"He started playing this game in 2023.",a:["He has played this game since 2023.","He has been playing this game since 2023."],m:"He has played this game since 2023.",w:"« since » + date → present perfect, car l'action dure encore."},
+ {i:"Rewrite with « for ».",s:"They started arguing about screen time three months ago.",a:["They have argued about screen time for three months.","They have been arguing about screen time for three months."],m:"They have been arguing about screen time for three months.",w:"« for » + durée qui va jusqu'à maintenant → present perfect."},
+ {i:"Report the sentence: My mum said…",s:"My mum: \"I will take your console.\"",a:["My mum said she would take my console.","My mum said that she would take my console."],m:"My mum said that she would take my console.",w:"Discours indirect au passé : « will » devient « would », « your » devient « my »."},
+ {i:"Join with « when ».",s:"I will be 18 next year. Then I will vote.",a:["When I am 18, I will vote.","When I'm 18, I will vote.","When I am 18, I'll vote.","I will vote when I am 18."],m:"When I am 18, I will vote.",w:"Jamais de « will » après « when » : on met le présent (I am)."},
+ {i:"Rewrite with « If ».",s:"He doesn't have a console, so he is bored.",a:["If he had a console, he wouldn't be bored.","If he had a console, he would not be bored.","If he had a console he wouldn't be bored."],m:"If he had a console, he wouldn't be bored.",w:"Situation imaginaire au présent : if + prétérit (had), would + base verbale."},
+ {i:"Rewrite with « ago ».",s:"Their parents gave them a console in 2024. (we are in 2026)",a:["Their parents gave them a console two years ago."],m:"Their parents gave them a console two years ago.",w:"« ago » (il y a) s'emploie avec le prétérit, pour un moment daté du passé."}
+ ]},
+agree: {
+ ex:{i:"Replace the underlined words with pronouns or possessives.",s:"[Tom's sister] borrows [Tom's] headphones.",m:"His sister borrows his headphones.",w:"Les headphones et la sœur appartiennent à Tom (un garçon) → his."},
+ items:[
+ {i:"Replace the words in brackets.",s:"[Léa's brother] borrows [Léa's] console.",a:["Her brother borrows her console."],m:"Her brother borrows her console.",w:"Le frère et la console sont ceux de Léa → her, même si le frère est un garçon."},
+ {i:"Replace the words in brackets.",s:"[Paul's mother] checks [Paul's] screen time.",a:["His mother checks his screen time."],m:"His mother checks his screen time.",w:"Le possesseur est Paul → his, même si la mère est une femme."},
+ {i:"Correct the mistake.",s:"My sister play online every evening.",a:["My sister plays online every evening."],m:"My sister plays online every evening.",w:"Troisième personne du singulier au présent simple → -s."},
+ {i:"Correct the mistake.",s:"The people is worried about addiction.",a:["People are worried about addiction.","The people are worried about addiction."],m:"People are worried about addiction.",w:"« people » est un pluriel ; pour une généralité, on l'emploie sans « the »."},
+ {i:"Correct the mistake.",s:"Every teenager have a different relationship with games.",a:["Every teenager has a different relationship with games."],m:"Every teenager has a different relationship with games.",w:"« every » + singulier → verbe au singulier (has)."},
+ {i:"Correct the mistake.",s:"Teenagers and there parents often disagree.",a:["Teenagers and their parents often disagree."],m:"Teenagers and their parents often disagree.",w:"« their » = leur(s) ; « there » = là, il y a."}
+ ]}
+};
+
+// ===================== CHECKPOINTS (phrases libres) =====================
+// {s:départ, m:modèle, v:variantes affichées, c:[[label,[regex…]]], w:pourquoi}
+const FREE = {
+link: [
+ {s:"Gaming helps teenagers relax. It can isolate them. (choose a linking word of opposition)",m:"Gaming helps teenagers relax. However, it can isolate them.",v:"Aussi accepté : …relax, but it can isolate them. / Although gaming helps teenagers relax, it can isolate them. / On the one hand…, on the other hand…",c:[["Connecteur d'opposition ou de concession",["\\bhowever\\b","\\bbut\\b","\\balthough\\b","\\beven though\\b","\\byet\\b","\\bwhereas\\b","on the other hand","\\bwhile\\b","\\bnevertheless\\b"]],["Les deux idées sont présentes",["relax.*isolat|isolat.*relax"]]],w:"Les deux phrases s'opposent (un avantage, un inconvénient) : il faut un connecteur d'opposition ou de concession."},
+ {s:"He stayed up all night. He failed his test. (choose a linking word of consequence)",m:"He stayed up all night. As a result, he failed his test.",v:"Aussi accepté : …all night, so he failed his test. / …all night; therefore, he failed his test. / …; consequently, …",c:[["Connecteur de conséquence",["\\bso\\b","therefore","as a result","consequently","\\bthus\\b"]],["Les deux idées sont présentes",["night.*fail"]]],w:"Échouer est la conséquence de la nuit blanche : so, therefore, as a result, consequently."},
+ {s:"His parents took his console. He had lied. (choose a linking word of cause)",m:"His parents took his console because he had lied.",v:"Aussi accepté : …since he had lied / …as he had lied / …because of his lies.",c:[["Connecteur de cause",["\\bbecause\\b","\\bsince\\b","\\bas he\\b","due to","because of"]],["Les deux idées sont présentes",["console.*li(e|ed|es)"]]],w:"Le mensonge est la cause : because / since / as + proposition, ou because of / due to + nom."},
+ {s:"The rules are strict. He respects them. (choose a linking word of concession)",m:"Although the rules are strict, he respects them.",v:"Aussi accepté : Even though the rules are strict, … / The rules are strict, yet he respects them. / Despite the strict rules, …",c:[["Connecteur de concession",["although","even though","\\byet\\b","despite","in spite of","nevertheless"]],["Les deux idées sont présentes",["strict.*respect|respect.*strict"]]],w:"On s'attendrait à ce qu'il ne respecte pas des règles strictes : c'est une concession."}
+],
+hack: [
+ {s:"Video games are very bad for kids and parents think it is a big problem.",m:"Video games are detrimental to children, and parents believe it is a major issue.",v:"Aussi accepté : harmful / damaging · teenagers / children / young people · consider / are convinced · a major / significant concern…",c:[["« very bad » remplacé",["detrimental","harmful","damaging","\\bawful\\b","terrible"]],["« kids » remplacé",["children","teenagers","young people","adolescents"]],["« a big problem » remplacé",["major (issue|concern|problem|challenge)","significant (issue|concern|problem|challenge)","serious (issue|concern|problem)","considerable"]]],w:"On remplace chaque mot passe-partout par un mot précis de niveau B2."},
+ {s:"A lot of teenagers play a lot and they get very tired.",m:"A large number of teenagers play considerably, and they become exhausted.",v:"Aussi accepté : Numerous / Many teenagers · excessively / for hours · end up exhausted…",c:[["« A lot of » remplacé",["a large number of","numerous","\\bmany\\b","an increasing number of"]],["« very tired » remplacé",["exhausted","worn out"]]],w:"« a large number of » + dénombrable ; « exhausted » remplace « very tired » (et ne prend jamais « very »)."},
+ {s:"Parents must talk about the thing with their kids.",m:"Parents must discuss the issue with their children.",v:"Aussi accepté : address / tackle the issue · teenagers…",c:[["« talk about » remplacé (sans about)",["discuss (the|this|that)","address","tackle"]],["« thing » remplacé",["issue","matter","problem","topic","question"]],["« kids » remplacé",["children","teenagers","young people","adolescents"]]],w:"« discuss » se construit sans « about » ; « issue » est plus précis que « thing »."},
+ {s:"Gaming is good but it can make problems.",m:"Gaming can be beneficial; however, it can lead to issues.",v:"Aussi accepté : valuable / positive · yet / nevertheless · cause / result in problems…",c:[["« good » remplacé",["beneficial","valuable","positive","rewarding"]],["« but » remplacé",["however","\\byet\\b","nevertheless","although","even though"]],["« make problems » remplacé",["lead to","cause","result in"]]],w:"Trois mots passe-partout remplacés : un adjectif précis, un connecteur soutenu, un verbe exact."}
+]
+};
+// {f:français, m:modèle, v:variantes affichées, c:[[label,[regex…]]], w:pièges}
+const THEME = [
+{f:"Mes parents m'ont privé de sortie parce que j'avais joué jusqu'à deux heures du matin.",m:"My parents grounded me because I had played until two in the morning.",v:"Aussi accepté : until 2 a.m. / till two o'clock in the morning.",c:[["« priver de sortie » : grounded",["grounded me"]],["plus-que-parfait : had played",["had played","had been playing"]],["cause : because",["because","as i had","since i had"]]],w:"« to ground sb » = priver de sortie. L'action de jouer est antérieure : plus-que-parfait (had played)."},
+{f:"Depuis qu'il a eu sa console, Tom n'a pas ouvert un seul livre.",m:"Since he got his console, Tom has not opened a single book.",v:"Aussi accepté : Tom hasn't opened a single book since he got his console.",c:[["since + prétérit : since he got",["since he (got|received|was given|has had)"]],["present perfect : has not opened",["has not opened","has never opened"]],["« sa console » : his console",["his console"]]],w:"« since » + événement passé au prétérit ; le bilan jusqu'à maintenant se met au present perfect."},
+{f:"Les parents devraient fixer des limites, mais ils ne devraient pas tout interdire.",m:"Parents should set limits, but they should not ban everything.",v:"Aussi accepté : …but they shouldn't forbid everything.",c:[["should + base verbale : should set",["should set"]],["« fixer des limites » : set limits",["set limits","set boundaries"]],["should not + ban / forbid",["should not (ban|forbid)","ought not to (ban|forbid)"]]],w:"Conseil : « should » + base verbale, sans « to ». Pas de « the » devant « parents » (généralité)."},
+{f:"Bien qu'elle soit majeure, Léa n'a pas le droit de jouer après minuit chez ses parents.",m:"Although she has come of age, Léa is not allowed to play after midnight at her parents' house.",v:"Aussi accepté : Even though she is an adult / is of age… · at her parents' (place).",c:[["concession : although / even though",["although","even though","though she"]],["« majeure » : come of age / of age / an adult",["come of age","is of age","an adult","over 18","eighteen"]],["« n'a pas le droit » : is not allowed to",["is not allowed to","is not permitted to","cannot","may not"]],["« chez ses parents » : her parents'",["her parents'"]]],w:"« although » + sujet + verbe. « majeur » = of age / an adult (jamais « major »). Le possessif « her » renvoie à Léa."},
+{f:"Malgré les règles, il continue de jouer en cachette.",m:"Despite the rules, he keeps playing in secret.",v:"Aussi accepté : In spite of the rules, he goes on playing secretly / behind their backs.",c:[["despite / in spite of + nom",["despite the rules","in spite of the rules"]],["« continue de » : keeps / goes on + -ing",["keeps (on )?playing","goes on playing","continues (playing|to play)","still plays"]],["« en cachette » : in secret / secretly",["in secret","secretly","behind"]]],w:"« despite » + nom, sans « of » ; « keep + -ing » = continuer de."},
+{f:"Ce jeu est addictif : un grand nombre d'adolescents y sont accros.",m:"This game is addictive: a large number of teenagers are hooked on it.",v:"Aussi accepté : …many teenagers are addicted to it.",c:[["« addictif » : addictive",["addictive"]],["« un grand nombre de » : a large number of / many",["a large number of","many teenagers","numerous"]],["« accros » : hooked on it / addicted to it",["hooked on it","addicted to it"]]],w:"« addictive » qualifie le jeu ; « addicted / hooked » qualifie la personne. Préposition : addicted TO, hooked ON."},
+{f:"Les jeux vidéo sont une arme à double tranchant.",m:"Video games are a double-edged sword.",v:"",c:[["« video games » sans article",["^video games"]],["« a double-edged sword »",["double-edged sword","double edged sword"]]],w:"Généralité : pas de « the » devant « video games »."},
+{f:"Quand il aura dix-huit ans, il prendra ses propres décisions.",m:"When he is eighteen, he will make his own decisions.",v:"Aussi accepté : When he turns 18…",c:[["pas de will après when : when he is / turns",["when he (is|turns)"]],["« prendre des décisions » : make … decisions",["make his own decisions","make his own choices"]]],w:"Jamais de « will » après « when ». On « make » une décision."},
+{f:"Si mes parents me faisaient confiance, ils me laisseraient la bride sur le cou.",m:"If my parents trusted me, they would give me free rein.",v:"",c:[["if + prétérit : if my parents trusted me",["if my parents trusted me"]],["would + base verbale",["they would"]],["« free rein » (pas reign)",["free rein"]]],w:"Conditionnel de type 2 : if + prétérit, would + base verbale. « rein » = la rêne (pas « reign », le règne)."},
+{f:"La mère de Paul surveille son temps d'écran grâce au contrôle parental.",m:"Paul's mother monitors his screen time with parental controls.",v:"Aussi accepté : thanks to parental control(s).",c:[["« Paul's mother »",["paul's mother"]],["« surveiller » : monitors (-s)",["monitors","checks","keeps an eye on"]],["« son » = celui de Paul : his",["his screen time"]],["« parental control(s) »",["parental control"]]],w:"Le possessif s'accorde avec le possesseur (Paul) : his. Troisième personne : monitors."},
+{f:"Ma sœur a négocié son argent de poche avec notre père.",m:"My sister negotiated her pocket money with our father.",v:"Aussi accepté : …with our dad.",c:[["« négocier » : negotiated",["negotiated"]],["« son » = celui de ma sœur : her",["her pocket money"]],["« notre père » : our father / dad",["our (father|dad)"]]],w:"« negotiate » (orthographe en -tiate). « her » renvoie à la sœur."},
+{f:"Beaucoup de gens croient que les jeux rendent violent, mais aucune étude ne le prouve vraiment.",m:"Many people believe that games make players violent, but no study really proves it.",v:"Aussi accepté : …make people violent… · no research really proves it.",c:[["« people » + verbe au pluriel",["people (believe|think)"]],["« rendre + adjectif » : make … violent",["make (players|people|them|gamers) violent"]],["« aucune étude » : no study / no research",["no study","no research","no studies"]]],w:"« people » est pluriel. « rendre violent » = make sb violent."},
+{f:"Mon frère joue trois heures par jour ; par conséquent, ses notes ont baissé.",m:"My brother plays three hours a day; as a result, his grades have dropped.",v:"Aussi accepté : …therefore / consequently, his marks have fallen.",c:[["-s de la 3e personne : plays",["brother plays"]],["« par jour » : a day / per day",["a day","per day"]],["connecteur de conséquence",["as a result","therefore","consequently","so his"]],["present perfect : have dropped / fallen",["have (dropped|fallen|gone down|decreased)"]]],w:"Bilan visible aujourd'hui : present perfect. « par jour » = a day."},
+{f:"Il faut trouver un juste équilibre entre liberté et protection.",m:"We must strike a balance between freedom and protection.",v:"Aussi accepté : It is necessary to strike a balance…",c:[["obligation : must / it is necessary / we need to",["must","necessary","need to","have to"]],["« trouver un juste équilibre » : strike a balance",["strike a balance","find a balance"]],["« between … and … »",["between freedom and protection"]]],w:"« strike a balance between A and B ». Pas d'article devant « freedom » et « protection » (notions générales)."},
+{f:"Le gouvernement ne devrait pas porter atteinte à la vie privée des familles.",m:"The government should not infringe on families' privacy.",v:"Aussi accepté : …infringe (on) the privacy of families.",c:[["should not",["should not","ought not to"]],["« porter atteinte » : infringe (on)",["infringe"]],["« la vie privée » : privacy",["privacy"]]],w:"« privacy » = la vie privée (pas « intimacy »)."},
+{f:"Les données personnelles des joueurs sont collectées sans leur accord.",m:"Players' personal data is collected without their consent.",v:"Aussi accepté : The personal data of players are collected…",c:[["« personal data » sans -s",["personal data\\b"]],["passif : is / are collected",["(is|are) collected"]],["« sans leur accord » : without their consent / permission",["without their (consent|permission|agreement)"]]],w:"« data » ne prend jamais de -s. Passif : be + participe passé."},
+{f:"On ne peut pas tout interdire, car les adolescents trouvent toujours un moyen de contourner les règles.",m:"We cannot ban everything because teenagers always find a way to get around the rules.",v:"Aussi accepté : It is impossible to ban everything, as teenagers…",c:[["« on ne peut pas » : we cannot / it is impossible",["we cannot","we can not","it is impossible","you cannot","one cannot"]],["cause : because / as / since",["because","\\bas teenagers","since"]],["« teenagers » sans the",["(because|as|since) teenagers"]]],w:"« on » se traduit par « we » ou « you ». Généralité : pas de « the » devant « teenagers »."},
+{f:"Je n'ai pas encore fini mes devoirs, donc je ne peux pas jouer.",m:"I have not finished my homework yet, so I cannot play.",v:"",c:[["present perfect + yet",["have not finished my homework yet","have not yet finished"]],["« homework » sans -s",["homework\\b"]],["conséquence : so / therefore",["so i","therefore"]]],w:"« yet » à la négative → present perfect. « homework » est indénombrable."},
+{f:"Il y a deux ans, mes parents ont offert une console à mon petit frère.",m:"Two years ago, my parents bought my little brother a console.",v:"Aussi accepté : …gave my little brother a console / bought a console for my little brother.",c:[["« il y a » : ago",["two years ago","2 years ago"]],["prétérit : bought / gave",["bought","gave"]]],w:"« ago » s'emploie avec le prétérit (date passée)."},
+{f:"Ses parents ont fini par lâcher du lest.",m:"His parents eventually cut him some slack.",v:"Aussi accepté : finally · ended up cutting him some slack · her parents (si c'est une fille).",c:[["« ont fini par » : eventually / finally / ended up",["eventually","finally","ended up"]],["« lâcher du lest » : cut him / her some slack",["cut (him|her) some slack","cutting (him|her) some slack"]]],w:"« eventually » = finalement (faux ami : pas « éventuellement »)."},
+{f:"Ce n'est pas obligatoire, mais c'est fortement conseillé.",m:"It is not compulsory, but it is highly recommended.",v:"Aussi accepté : mandatory · strongly advised.",c:[["« obligatoire » : compulsory / mandatory",["compulsory","mandatory"]],["« fortement conseillé » : highly recommended / strongly advised",["highly recommended","strongly (recommended|advised)"]]],w:"« obligatory » existe mais « compulsory / mandatory » sont plus courants."},
+{f:"Les adolescents ne sont pas obligés de tout dire à leurs parents.",m:"Teenagers do not have to tell their parents everything.",v:"Aussi accepté : Teenagers don't have to tell everything to their parents.",c:[["absence d'obligation : do not have to",["do not have to","do not need to","need not"]],["« leurs » : their",["their parents"]]],w:"« don't have to » = pas d'obligation (≠ mustn't, interdiction)."},
+{f:"Tu ne dois pas jouer pendant les cours !",m:"You must not play during lessons!",v:"Aussi accepté : during class.",c:[["interdiction : must not",["must not","are not allowed to"]],["« pendant » : during",["during"]]],w:"Interdiction : mustn't. « pendant » + nom = during (pas « for »)."},
+{f:"La pression du groupe pousse certains jeunes à jouer toute la nuit.",m:"Peer pressure pushes some young people to play all night.",v:"Aussi accepté : leads some young people to… · encourages some teenagers to…",c:[["« peer pressure » sans article",["^peer pressure"]],["verbe au singulier : pushes / leads / drives",["pushes","leads","drives","encourages","makes"]],["« jeunes » : young people (jamais youngs)",["young people","teenagers","youngsters"]]],w:"« peer pressure » est singulier → pushes. L'adjectif « young » ne prend jamais de -s."},
+{f:"Mon père a dit qu'il confisquerait ma console si mes notes baissaient.",m:"My father said that he would confiscate my console if my grades dropped.",v:"Aussi accepté : would take away my console · if my marks went down.",c:[["concordance : would",["he would"]],["« confisquer » : confiscate / take away",["confiscate","take away","take my console"]],["if + prétérit",["if my (grades|marks) (dropped|fell|went down|decreased)"]]],w:"Discours indirect au passé : will → would ; après « if », le prétérit."},
+{f:"Il a reconnu qu'il passait trop de temps devant les écrans.",m:"He acknowledged that he spent too much time in front of screens.",v:"Aussi accepté : admitted · was spending.",c:[["« reconnaître » : acknowledged / admitted",["acknowledged","admitted"]],["concordance : spent / was spending",["spent","was spending"]],["« trop de temps » : too much time",["too much time"]]],w:"« time » est indénombrable : too MUCH time. Concordance au passé : spent."},
+{f:"Une fois qu'on commence à mentir à ses parents, c'est l'engrenage.",m:"Once you start lying to your parents, it is a slippery slope.",v:"Aussi accepté : Once teenagers start lying to their parents…",c:[["« once » + présent",["once (you|we|teenagers|people) (start|begin)"]],["« mentir à » : lie to (lying to)",["lying to","to lie to"]],["« l'engrenage » : a slippery slope",["slippery slope"]]],w:"« on » = you ; « ses » s'accorde avec « you » : your parents."},
+{f:"Chez nous, c'est ma mère qui fait la loi.",m:"At home, my mother calls the shots.",v:"Aussi accepté : In our house, my mum lays down the law.",c:[["« chez nous » : at home / in our house",["at home","in our house","at our place"]],["« faire la loi » : calls the shots / lays down the law",["calls the shots","lays down the law"]],["-s de la 3e personne",["(calls|lays)"]]],w:"Pas de calque « it is my mother who… » nécessaire : la phrase simple est plus naturelle."},
+{f:"Le bien-être des enfants devrait passer avant les profits des fabricants de jeux.",m:"Children's wellbeing should come before game makers' profits.",v:"Aussi accepté : The wellbeing of children… · games companies' profits.",c:[["« le bien-être » : wellbeing",["well-?being"]],["should come before / be more important than",["should (come before|be more important than|matter more than)"]],["génitif ou of",["children's|of children"]]],w:"« wellbeing » (pas « welfare », l'aide sociale). Pas de « the » devant une notion générale."},
+{f:"Bien que les règles soient strictes, elles ne sont pas toujours efficaces.",m:"Although the rules are strict, they are not always effective.",v:"Aussi accepté : Even though…",c:[["concession : although / even though",["although","even though"]],["« efficaces » : effective (pas efficient)",["effective"]],["« pas toujours » : not always",["not always"]]],w:"« effective » = qui produit l'effet voulu ; « efficient » = rentable, sans gaspillage."}
+];
+
+// ===================== CHECKLIST =====================
+const CHECK = [
+["Toutes mes formes « I » sont en majuscule.","agree"],
+["J'ai mis le -s à la troisième personne du singulier (he plays, she thinks, it makes).","agree"],
+["« people » est suivi d'un verbe au pluriel ; « everyone / every teenager » d'un verbe au singulier.","agree"],
+["Mes possessifs his / her s'accordent avec le possesseur ; their ≠ there ≠ they're ; its ≠ it's.","agree"],
+["Mes adjectifs sont avant le nom et ne prennent jamais de -s (young people).","agree"],
+["Les adjectifs de nationalité et les langues ont une majuscule (English, French, British).",""],
+["Pas de -s aux indénombrables : information, advice, homework, data, time.",""],
+["Pas de « the » devant un pluriel ou une notion générale (Teenagers…, Freedom…).",""],
+["Pas de « will » après when / if / as soon as / once.","tenses"],
+["Since / for → present perfect ; ago → prétérit.","tenses"],
+["Après un modal : pas de to, pas de -s (should stop).","modals"],
+["J'ai utilisé au moins trois connecteurs logiques… et ils expriment une vraie relation.","link"],
+["Mon texte est organisé en paragraphes (introduction, développement, conclusion).","tool"],
+["J'ai remplacé les mots passe-partout (good, bad, thing, a lot of, very…).","hack"],
+["J'ai atteint le nombre de mots minimum (LVA : 200, LVB : 150).",""],
+["Pas de contractions (do not, cannot) ni de langage familier (gonna, kids).","hack"]
+];
+// ===================== OUTILS =====================
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function openModal(id){$(id).classList.add("on")}
+function closeModal(id){$(id).classList.remove("on")}
+document.addEventListener("click",e=>{if(e.target.classList&&e.target.classList.contains("modal"))e.target.classList.remove("on")});
+function reveal(btn){const d=btn.nextElementSibling;d.style.display=d.style.display==="none"?"block":"none"}
+function store(k,v){try{localStorage.setItem("fb_"+k,JSON.stringify(v))}catch(e){}}
+function load(k,d){try{const v=localStorage.getItem("fb_"+k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+
+// normalisation souple (phrases)
+function soft(s){
+  s=String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  s=s.replace(/[’‘`´]/g,"'").replace(/[“”«»]/g,'"');
+  s=s.replace(/\bcan't\b/g,"cannot").replace(/\bwon't\b/g,"will not").replace(/\bshan't\b/g,"shall not");
+  s=s.replace(/\b(\w+)n't\b/g,"$1 not").replace(/\bcan not\b/g,"cannot");
+  s=s.replace(/\bi'm\b/g,"i am").replace(/\b(\w+)'re\b/g,"$1 are").replace(/\b(\w+)'ll\b/g,"$1 will").replace(/\b(\w+)'ve\b/g,"$1 have");
+  s=s.replace(/\bit's\b/g,"it is").replace(/\bthat's\b/g,"that is");
+  s=s.replace(/\s+/g," ").trim();
+  return s;
+}
+// normalisation stricte (comparaison exacte)
+function hard(s){
+  s=soft(s).replace(/\ba\.m\.?/g,"am").replace(/\bp\.m\.?/g,"pm");
+  s=s.replace(/[.,;:!?"()]/g," ").replace(/-/g," ").replace(/\s+/g," ").trim();
+  return s;
+}
+function canonVoc(s){
+  s=hard(s).replace(/\.\.\.|…/g," ");
+  s=s.replace(/\b(somebody|someone)\b/g,"sb").replace(/\bsomething\b/g,"sth");
+  s=s.replace(/\b(one's|ones|his|her|your|their|my|our)\b/g,"one's");
+  s=s.replace(/^to /,"").replace(/\s+/g," ").trim();
+  return s;
+}
+function vocVariants(en){
+  const out=new Set();
+  en.split(" / ").forEach(v=>{
+    const without=v.replace(/\([^)]*\)/g," ");
+    const withp=v.replace(/[()]/g," ");
+    [without,withp].forEach(x=>{
+      const c=canonVoc(x);out.add(c);
+      const na=c.replace(/^(a|an|the) /,"");out.add(na);
+    });
+  });
+  return [...out];
+}
+function vocOk(ans,en){
+  const a=canonVoc(ans);if(!a)return false;
+  const b=canonVoc(String(ans).replace(/\b(him|her|them|me|you|us)\b/gi,"sb"));
+  const vs=vocVariants(en);return vs.includes(a)||vs.includes(b);
+}
+function mainEn(en){return en.split(" / ")[0]}
+function speakText(en){return mainEn(en).replace(/\([^)]*\)/g,"").replace(/\bsb\b/g,"somebody").replace(/\bsth\b/g,"something").replace(/…|\.\.\./g,"").trim()}
+
+// ===================== SON =====================
+let VOICE=null, TTS_OK=("speechSynthesis" in window);
+function pickVoice(){
+  if(!TTS_OK)return;
+  const vs=speechSynthesis.getVoices();
+  VOICE=vs.find(v=>/^en[-_]GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null;
+  const st=$("ttsState");
+  if(st){
+    if(!vs.length)st.textContent="🔊 Son : en attente des voix de l'appareil…";
+    else st.textContent=VOICE?("🔊 Son : voix anglaise trouvée ("+VOICE.lang+")"):"🔇 Son : aucune voix anglaise sur cet appareil";
+  }
+}
+if(TTS_OK){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+else{setTimeout(()=>{const st=$("ttsState");if(st)st.textContent="🔇 Son : cet appareil ne sait pas lire à voix haute"},0)}
+function speak(text){
+  if(!TTS_OK){openModal("m-sound");return}
+  const vs=speechSynthesis.getVoices();
+  if(vs.length&&!VOICE){openModal("m-sound");return}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);u.lang=VOICE?VOICE.lang:"en-GB";if(VOICE)u.voice=VOICE;u.rate=0.9;
+  speechSynthesis.speak(u);
+}
+function spk(en){return '<button class="spk" title="Écouter" onclick="speak(\''+esc(speakText(en)).replace(/'/g,"\\'")+'\')">🔊</button>'}
+
+// ===================== NAVIGATION =====================
+function buildNav(){
+  const nav=$("nav");
+  document.querySelectorAll("section.tab").forEach((s,i)=>{
+    const b=document.createElement("button");b.textContent=s.dataset.label;
+    if(s.dataset.cls)b.className=s.dataset.cls;
+    b.onclick=()=>showTab(s.id);b.dataset.t=s.id;nav.appendChild(b);
+  });
+  showTab("t-home");
+}
+function showTab(id){
+  document.querySelectorAll("section.tab").forEach(s=>s.classList.toggle("on",s.id===id));
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===id));
+  window.scrollTo(0,0);
+}
+
+// ===================== QCM GÉNÉRIQUE =====================
+function renderQCM(cid,items){
+  const c=$(cid);if(!c)return;let score=0,done=0;
+  const head=document.createElement("p");head.className="stat";c.appendChild(head);
+  const upd=()=>head.textContent="Score : "+score+" / "+done+" (sur "+items.length+" questions)";upd();
+  items.forEach((it,n)=>{
+    const d=document.createElement("div");d.className="q";
+    d.innerHTML="<b>"+(n+1)+".</b> "+esc(it.q)+'<div class="opts"></div><div class="fb"></div>';
+    const opts=d.querySelector(".opts"),fb=d.querySelector(".fb");
+    shuffle(it.o).forEach(o=>{
+      const b=document.createElement("button");b.textContent=o[0];
+      b.onclick=()=>{
+        if(d.dataset.done)return;d.dataset.done=1;done++;
+        const good=it.o.find(x=>x[1]);
+        if(o[1]){score++;b.classList.add("good");fb.innerHTML='<p><span class="ok">✓ Bravo !</span> '+esc(o[2])+"</p>"}
+        else{b.classList.add("bad");opts.querySelectorAll("button").forEach(x=>{if(x.textContent===good[0])x.classList.add("good")});
+          fb.innerHTML='<p><span class="ko">✗ C\'est le piège !</span> '+esc(o[2])+'</p><p><span class="ok">✓ Bonne réponse : '+esc(good[0])+"</span> — "+esc(good[2])+"</p>"}
+        it.o.filter(x=>!x[1]&&x!==o).forEach(x=>fb.innerHTML+='<p class="stat"><span class="ko">✗</span> <i>'+esc(x[0])+"</i> : "+esc(x[2])+"</p>");
+        upd();
+      };
+      opts.appendChild(b);
+    });
+    c.appendChild(d);
+  });
+}
+
+// ===================== TRANSFORMATIONS =====================
+function renderTrans(cid,set){
+  const c=$(cid);if(!c)return;
+  const ex=set.ex;
+  c.innerHTML='<div class="box know"><b>Exemple résolu</b><br>'+esc(ex.i)+"<br><i>"+esc(ex.s)+"</i><br>→ <b>"+esc(ex.m)+"</b><br><span class=\"stat\">"+esc(ex.w)+"</span></div>";
+  set.items.forEach((it,n)=>{
+    const d=document.createElement("div");d.className="q";
+    d.innerHTML="<b>"+(n+1)+".</b> "+esc(it.i)+"<br><i>"+esc(it.s)+'</i><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn">Vérifier</button><button class="btn sec">Voir le modèle</button><div class="fb"></div>';
+    const inp=d.querySelector("input"),[bv,bm]=d.querySelectorAll("button"),fb=d.querySelector(".fb");
+    bv.onclick=()=>{
+      if(!inp.value.trim()){fb.innerHTML='<p class="stat">Écris d\'abord ta réponse.</p>';return}
+      const ok=it.a.some(a=>hard(a)===hard(inp.value));
+      fb.innerHTML=(ok?'<p><span class="ok">✓ Correct !</span></p>':'<p><span class="ko">✗ Pas tout à fait.</span> Compare avec le modèle :</p><p><b>'+esc(it.m)+"</b></p>")+'<div class="why"><b>Pourquoi ?</b> '+esc(it.w)+"</div>";
+    };
+    bm.onclick=()=>{fb.innerHTML="<p><b>Modèle :</b> "+esc(it.m)+'</p><div class="why"><b>Pourquoi ?</b> '+esc(it.w)+"</div>"};
+    c.appendChild(d);
+  });
+}
+
+// ===================== POINTS DE CONTRÔLE (phrases libres + thème) =====================
+function checkPoints(text,checks){
+  const t=soft(text);
+  return checks.map(([label,res])=>[label,res.some(r=>new RegExp(r,"i").test(t))]);
+}
+function freeBlock(it,label,n){
+  const d=document.createElement("div");d.className="q";
+  d.innerHTML="<b>"+n+".</b> "+label+'<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn">Vérifier</button><button class="btn sec">Voir le modèle</button><div class="fb"></div>';
+  const inp=d.querySelector("input"),[bv,bm]=d.querySelectorAll("button"),fb=d.querySelector(".fb");
+  const model=()=>"<p><b>Modèle :</b> "+esc(it.m)+"</p>"+(it.v?'<p class="stat">'+esc(it.v)+"</p>":"")+'<div class="why"><b>Pourquoi ?</b> '+esc(it.w)+"</div>";
+  bv.onclick=()=>{
+    if(!inp.value.trim()){fb.innerHTML='<p class="stat">Écris d\'abord ta réponse.</p>';return}
+    const r=checkPoints(inp.value,it.c),all=r.every(x=>x[1]);
+    fb.innerHTML='<div class="pts">'+r.map(([l,ok])=>'<span>'+(ok?'<span class="ok">✓</span> ':'<span class="ko">✗</span> ')+esc(l)+"</span>").join("")+"</div>"+(all?'<p><span class="ok">✓ Tous les points clés sont là !</span> Compare quand même avec le modèle.</p>':'<p><span class="ko">✗ Il reste des points à revoir.</span></p>')+model();
+  };
+  bm.onclick=()=>{fb.innerHTML=model()};
+  return d;
+}
+function renderFree(cid,items){const c=$(cid);if(!c)return;items.forEach((it,n)=>c.appendChild(freeBlock(it,"<i>"+esc(it.s)+"</i>",n+1)))}
+
+// ===================== VOCABULAIRE =====================
+const V=VOCAB.map((r,i)=>({id:i,b:r[0],fr:r[1],en:r[2],ipa:r[3],t:[[r[4],r[5]],[r[6],r[7]]]}));
+function vstep(s){
+  document.querySelectorAll("#vsteps button").forEach(b=>b.classList.toggle("on",b.dataset.s===s));
+  ["discover","cards","mcq","test"].forEach(k=>$("v-"+k).style.display=k===s?"block":"none");
+  if(s==="mcq"&&!$("v-mcq").dataset.init)startVMCQ();
+  if(s==="test"&&!$("v-test").dataset.init)startVTest();
+}
+function buildDiscover(){
+  let h="<p>Lis, écoute, observe les pièges. Rien à écrire à cette étape.</p>";
+  Object.keys(BLOCS).forEach(b=>{
+    h+="<h3>"+esc(BLOCS[b])+'</h3><div class="tw"><table><tr><th>Français</th><th>English</th></tr>';
+    V.filter(v=>v.b===b).forEach(v=>{h+="<tr><td>"+esc(v.fr)+"</td><td><b>"+esc(v.en)+"</b> "+spk(v.en)+'<span class="ipa">'+esc(v.ipa)+"</span></td></tr>"});
+    h+="</table></div>";
+  });
+  h+='<div class="box dist"><b class="t">⚠ À distinguer</b><br><b>effective</b> (qui produit l\'effet voulu) ≠ <b>efficient</b> (rentable, sans gaspillage).<br><b>to demand</b> = exiger ≠ <b>to ask</b> = demander.<br><b>addictive</b> (le jeu) ≠ <b>addicted</b> (la personne).<br><b>privacy</b> (la vie privée) ≠ <b>intimacy</b> (l\'intimité amoureuse).<br><b>mandatory / compulsory</b> (une règle) ≠ <b>obligated</b> (une personne contrainte).<br><b>free rein</b> (la rêne) ≠ <b>free reign</b> (le règne).</div>';
+  h+='<div class="box know"><b>Bon à savoir</b> : « obligatory » existe aussi, mais « compulsory » et « mandatory » sont bien plus courants. « personal data is » et « personal data are » sont tous deux acceptés.</div>';
+  h+='<p><button class="btn" onclick="vstep(\'cards\')">Étape suivante : mémoriser avec les cartes →</button></p>';
+  $("v-discover").innerHTML=h;
+}
+// --- cartes ---
+let deck=[],cur=null,flipped=false,known=0,total=0;
+function buildCards(){
+  const c=$("v-cards");
+  let opts='<option value="all">Tous les mots ('+V.length+")</option>";
+  Object.keys(BLOCS).forEach(b=>opts+='<option value="'+b+'">'+esc(BLOCS[b])+"</option>");
+  c.innerHTML='<p>Lis le mot français, essaie de trouver l\'anglais, puis touche la carte pour la retourner.</p>'+
+   '<p><label>Paquet : <select id="deckSel">'+opts+'</select></label> <button class="btn sec" id="deckGo">Recommencer</button></p>'+
+   (TTS_OK?'<p><button class="btn sec" id="autoBtn"></button></p>':"")+
+   '<div class="bar"><div id="cardBar"></div></div><p class="stat" id="cardCount"></p>'+
+   '<div class="card" id="card"></div>'+
+   '<p id="cardBtns" style="display:none"><button class="btn" style="background:var(--green)" id="cKnew">✓ Je savais</button><button class="btn" style="background:var(--red)" id="cAgain">↻ À revoir</button></p>'+
+   '<div id="cardEnd" style="display:none" class="box know"><b>Bravo, paquet terminé !</b><p>Et maintenant ?</p><button class="btn navy" onclick="vstep(\'test\')">Je me sens au point → test blanc</button><button class="btn sec" onclick="vstep(\'mcq\')">Je préfère une étape intermédiaire → QCM d\'abord</button></div>';
+  $("deckGo").onclick=startDeck;$("deckSel").onchange=startDeck;
+  $("card").onclick=flip;$("cKnew").onclick=()=>next(true);$("cAgain").onclick=()=>next(false);
+  if(TTS_OK){const ab=$("autoBtn");const upd=()=>ab.textContent=load("auto",true)?"🔊 Lecture auto : activée":"🔇 Lecture auto : coupée";upd();
+    ab.onclick=()=>{const v=!load("auto",true);store("auto",v);if(!v)speechSynthesis.cancel();upd()}}
+  startDeck();
+}
+function startDeck(){
+  const sel=$("deckSel").value;deck=shuffle(V.filter(v=>sel==="all"||v.b===sel));total=deck.length;known=0;
+  $("cardEnd").style.display="none";$("card").style.display="flex";showCard();
+}
+function showCard(){
+  $("cardBar").style.width=(100*known/total)+"%";$("cardCount").textContent=known+" / "+total+" mots sus · "+deck.length+" carte(s) restante(s)";
+  if(!deck.length){$("card").style.display="none";$("cardBtns").style.display="none";$("cardEnd").style.display="block";return}
+  cur=deck[0];flipped=false;const c=$("card");c.classList.remove("back");
+  c.innerHTML="<div>"+esc(cur.fr)+'<br><span class="stat">(touche pour retourner)</span></div>';$("cardBtns").style.display="none";
+}
+function flip(){
+  if(!cur||flipped)return;flipped=true;const c=$("card");c.classList.add("back");
+  c.innerHTML="<div><b>"+esc(cur.en)+"</b> "+spk(cur.en)+'<span class="ipa">'+esc(cur.ipa)+'</span><span class="stat">'+esc(cur.fr)+"</span></div>";
+  $("cardBtns").style.display="block";
+  if(TTS_OK&&load("auto",true))speak(speakText(cur.en));
+}
+function next(k){deck.shift();if(k)known++;else deck.push(cur);showCard()}
+// --- QCM vocabulaire ---
+function startVMCQ(){
+  const c=$("v-mcq");c.dataset.init=1;
+  const items=shuffle(V).slice(0,15).map(v=>({q:"Comment dit-on « "+v.fr+" » ?",o:[[mainEn(v.en).replace(/ \(.*?\)/g,""),true,"C'est bien « "+v.en+" »."],[v.t[0][0],false,v.t[0][1]],[v.t[1][0],false,v.t[1][1]]]}));
+  c.innerHTML='<p>15 mots tirés au hasard. Attention, les mauvaises réponses sont des pièges fréquents.</p><div id="vmcqList"></div><p><button class="btn sec" onclick="this.closest(\'div\').dataset.init=\'\';startVMCQ()">🔀 Nouveau tirage</button> <button class="btn navy" onclick="vstep(\'test\')">Passer au test blanc →</button></p>';
+  renderQCM("vmcqList",items);
+}
+// --- Test blanc ---
+function startVTest(){
+  const c=$("v-test");c.dataset.init=1;const items=shuffle(V).slice(0,20);
+  c.innerHTML='<p>20 mots tirés au hasard : écris l\'anglais. Les « to », sb / sth et les possessifs (one\'s / his / her…) sont acceptés librement.</p><div id="vtList"></div><p><button class="btn" id="vtGo">Corriger</button> <button class="btn sec" id="vtNew">🔀 Nouveau tirage</button></p><div id="vtScore"></div>';
+  const L=$("vtList");
+  items.forEach((v,n)=>{const d=document.createElement("div");d.className="q";d.innerHTML="<b>"+(n+1)+".</b> "+esc(v.fr)+'<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="fb"></div>';d._v=v;L.appendChild(d)});
+  $("vtGo").onclick=()=>{let s=0;L.querySelectorAll(".q").forEach(d=>{const v=d._v,a=d.querySelector("input").value,ok=vocOk(a,v.en);if(ok)s++;
+    d.querySelector(".fb").innerHTML=ok?'<span class="ok">✓</span> '+esc(v.en)+" "+spk(v.en):'<span class="ko">✗</span> Réponse attendue : <b>'+esc(v.en)+"</b> "+spk(v.en)+'<span class="ipa">'+esc(v.ipa)+"</span>"});
+    $("vtScore").innerHTML='<div class="box know"><b>Score : '+s+" / 20</b>"+(s>=16?" — Excellent, tu es prêt(e) !":s>=10?" — Bien. Repasse les cartes « À revoir ».":" — Reprends les cartes, puis retente un tirage.")+"</div>"};
+  $("vtNew").onclick=()=>{c.dataset.init="";startVTest()};
+}
+
+// ===================== AVANT / APRÈS =====================
+const BA=[
+["Video games are very bad for kids.","Video games can be detrimental to children."],
+["A lot of teenagers think it is a big problem.","A large number of teenagers consider it a major issue."],
+["After the game, he was very tired.","After the game, he was completely exhausted."],
+["Parents must talk about the thing with their kids.","Parents must discuss the issue with their children."],
+["It is good but it can make problems.","It can be beneficial; however, it may lead to conflicts."],
+["More and more people think that gaming is very important.","An increasing number of people believe that gaming is crucial."]
+];
+function buildBA(){
+  const c=$("ba-hack");if(!c)return;
+  BA.forEach(([b,a])=>{const d=document.createElement("div");d.className="q";
+    d.innerHTML='<span class="stat">B1 :</span> <i>'+esc(b)+'</i><br><button class="btn pink">Voir la version B2</button><div class="fb" style="display:none"><span class="stat">B2 :</span> <b>'+esc(a)+"</b></div>";
+    d.querySelector("button").onclick=e=>{const f=d.querySelector(".fb");f.style.display=f.style.display==="none"?"block":"none"};c.appendChild(d)});
+}
+
+// ===================== THÈME =====================
+function renderTheme(all){
+  const L=$("th-list");L.innerHTML="";
+  const items=all?shuffle(THEME):shuffle(THEME).slice(0,10);
+  items.forEach((it,n)=>L.appendChild(freeBlock(it,esc(it.f),n+1)));
+}
+
+// ===================== CHECKLIST =====================
+function buildCheck(){
+  const L=$("ck-list"),st=load("check",{});
+  const upd=()=>{const n=Object.values(load("check",{})).filter(Boolean).length;$("ck-bar").style.width=(100*n/CHECK.length)+"%";$("ck-count").textContent=n+" / "+CHECK.length+" points vérifiés"};
+  CHECK.forEach(([t,tab],i)=>{
+    const lab=document.createElement("label");
+    lab.innerHTML='<input type="checkbox"'+(st[i]?" checked":"")+"><span>"+esc(t)+(tab?' <span class="lnk" data-t="t-'+tab+'">→ revoir</span>':"")+"</span>";
+    lab.querySelector("input").onchange=e=>{const s=load("check",{});s[i]=e.target.checked;store("check",s);upd()};
+    const l=lab.querySelector(".lnk");if(l)l.onclick=e=>{e.preventDefault();showTab(l.dataset.t)};
+    L.appendChild(lab);
+  });
+  $("ck-reset").onclick=()=>{store("check",{});L.querySelectorAll("input").forEach(x=>x.checked=false);upd()};
+  upd();
+}
+
+// ===================== DÉMARRAGE =====================
+buildNav();
+document.querySelectorAll("#vsteps button").forEach(b=>b.onclick=()=>vstep(b.dataset.s));
+buildDiscover();buildCards();vstep("discover");
+renderQCM("q-link",QCM.link);renderTrans("tr-link",TRANS.link);renderFree("fr-link",FREE.link);
+renderQCM("q-tool",QCM.tool);
+buildBA();renderQCM("q-hack",QCM.hack);renderFree("fr-hack",FREE.hack);
+renderQCM("q-modals",QCM.modals);renderTrans("tr-modals",TRANS.modals);
+renderQCM("q-tenses",QCM.tenses);renderTrans("tr-tenses",TRANS.tenses);
+renderQCM("q-agree",QCM.agree);renderTrans("tr-agree",TRANS.agree);
+$("th-new").onclick=()=>renderTheme(false);$("th-all").onclick=()=>renderTheme(true);renderTheme(false);
+buildCheck();
+</script>
+<!-- awa-share v1 -->
+<style>
+#awa-share-btn{position:fixed;right:12px;bottom:12px;z-index:9999;background:#2E6F9E;color:#fff;border:0;border-radius:999px;padding:9px 14px;font:600 14px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer}
+#awa-share-btn:active{background:#16324F}
+#awa-share-toast{position:fixed;left:50%;bottom:62px;transform:translateX(-50%);z-index:9999;background:#2E7D4F;color:#fff;padding:8px 14px;border-radius:8px;font:14px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;display:none;max-width:90%;text-align:center;word-break:break-all}
+body{padding-bottom:64px}
+@media print{#awa-share-btn,#awa-share-toast{display:none!important}}
+</style>
+<button id="awa-share-btn" type="button">🔗 Partager</button>
+<div id="awa-share-toast"></div>
+<script>
+(function(){
+  var URL_ONLINE="https://myteacherismagic.github.io/awa/tg/dc1-get-ready.html";
+  var btn=document.getElementById('awa-share-btn'),toast=document.getElementById('awa-share-toast');
+  function say(m){toast.textContent=m;toast.style.display='block';clearTimeout(say.t);say.t=setTimeout(function(){toast.style.display='none'},3000)}
+  function fallback(){
+    var t=document.createElement('textarea');t.value=URL_ONLINE;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';
+    document.body.appendChild(t);t.select();
+    var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+    document.body.removeChild(t);
+    say(ok?'✓ Lien copié : colle-le où tu veux':URL_ONLINE);
+  }
+  function copy(){
+    if(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext){
+      navigator.clipboard.writeText(URL_ONLINE).then(function(){say('✓ Lien copié : colle-le où tu veux')},fallback);
+    } else fallback();
+  }
+  btn.addEventListener('click',function(){
+    if(navigator.share){navigator.share({title:document.title,url:URL_ONLINE}).catch(function(e){if(e&&e.name!=='AbortError')copy();});}
+    else copy();
+  });
+})();
+</script>
+</body></html>

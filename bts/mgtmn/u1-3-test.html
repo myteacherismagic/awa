@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BTS MGTMN · Units 1-3 · Test practice</title>
+<style>
+:root{--navy:#16324F;--teal:#2E6F9E;--red:#A83232;--ok:#2E7D4F;--grey:#F4F6F7;--line:#D5DCE1;--warn:#FFF7D6;--warnb:#E0B000;--redp:#FBECEC;--tealp:#E8F1F8}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#1d2a35;background:#fff;line-height:1.5;font-size:16px}
+header{background:var(--navy);color:#fff;padding:18px 16px 14px}
+header .unit{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+header h1{margin:4px 0 2px;font-size:1.35rem;line-height:1.25}
+header p{margin:0;font-size:.9rem;opacity:.9}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px;background:var(--grey);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav button{border:1px solid var(--line);background:#fff;color:var(--navy);padding:7px 11px;border-radius:999px;font-size:.88rem;cursor:pointer;font-weight:600}
+nav button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+main{max-width:860px;margin:0 auto;padding:6px 16px 30px}
+h2{color:var(--navy);font-size:1.3rem;margin:22px 0 8px}
+h3{color:var(--teal);font-size:1.08rem;margin:22px 0 8px;border-bottom:2px solid var(--tealp);padding-bottom:3px}
+.box{background:var(--grey);border-radius:10px;padding:12px 14px;margin:8px 0}
+.box p{margin:6px 0}
+.ex{font-style:italic;color:var(--navy);font-weight:600}
+.x{color:var(--red);font-weight:700}
+.warnm{color:#8A5410;font-weight:700}
+.v{color:var(--ok);font-weight:700}
+.small{font-size:.88rem;color:#4a5865}
+table.t{border-collapse:collapse;width:100%;margin:6px 0;font-size:.95rem}
+table.t td,table.t th{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+table.t th{background:var(--tealp);color:var(--navy)}
+.vs{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0}
+.vs .y,.vs .n{margin:2px 0}
+.vs .tr{font-size:.86rem;font-style:italic;color:#4a5865;margin:0 0 4px 22px}
+.vs .why{font-size:.92rem;color:#3c4a56;margin-top:4px}
+.dist{background:var(--redp);border-left:4px solid var(--red);border-radius:6px;padding:10px 12px;margin:10px 0}
+.dist b.h{color:var(--red)}
+.warn{background:var(--warn);border-left:4px solid var(--warnb);border-radius:6px;padding:10px 12px;margin:10px 0}
+.good{background:var(--tealp);border-left:4px solid var(--teal);border-radius:6px;padding:10px 12px;margin:10px 0}
+.item{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0}
+.q{font-weight:600;margin-bottom:6px}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opts button,.btn{font-size:.95rem;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;text-align:left;color:#1d2a35}
+.opts button.good{border-color:var(--ok);background:#E7F4EC}
+.opts button.bad{border-color:var(--red);background:var(--redp)}
+.btn.p{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:600}
+.btn.n{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:600}
+.btn.g{background:var(--ok);color:#fff;border-color:var(--ok);font-weight:600}
+.btn.r{background:#fff;color:var(--red);border-color:var(--red);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.fb{margin-top:8px;font-size:.94rem}
+.fb p{margin:4px 0}
+.verdict{font-weight:700}
+.verdict.y{color:var(--ok)}.verdict.n{color:var(--red)}
+input[type=text],textarea{width:100%;font-size:1rem;padding:8px 10px;border:1px solid #b9c4cc;border-radius:8px;font-family:inherit}
+textarea{min-height:64px}
+.voc td{padding:6px 8px}
+.voc td.fr{width:46%}
+.voc .en{font-weight:600;color:var(--navy)}
+.voc .note{font-size:.84rem;color:#4a5865;font-weight:400;margin-top:2px}
+.say{border:none;background:var(--tealp);border-radius:999px;cursor:pointer;font-size:.95rem;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.steps button{flex:1 1 140px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px;cursor:pointer;font-weight:600;color:var(--navy);font-size:.9rem}
+.steps button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.card{border:2px solid var(--teal);border-radius:14px;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;cursor:pointer;user-select:none;background:#fff;margin:10px 0}
+.card .big{font-size:1.45rem;font-weight:700;color:var(--navy)}
+.card .hint{font-size:.85rem;color:#6a7884;margin-top:8px}
+.card.back{background:var(--tealp)}
+.prog{height:10px;background:var(--grey);border-radius:6px;overflow:hidden;margin:6px 0}
+.prog div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.choice{border:2px dashed var(--teal);border-radius:12px;padding:12px 14px;margin:14px 0;background:#fff}
+.status{font-size:.86rem;margin:6px 0;color:#4a5865}
+.helpbtns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.modal{position:fixed;inset:0;background:rgba(10,25,40,.55);display:none;align-items:flex-start;justify-content:center;z-index:20;overflow-y:auto;padding:20px 12px}
+.modal.on{display:flex}
+.modal .in{background:#fff;border-radius:12px;max-width:640px;width:100%;padding:16px 18px}
+.modal h3{margin-top:4px}
+.modal li{margin:5px 0}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:9px 14px;border-radius:8px;font-size:.9rem;display:none;z-index:30;max-width:92%}
+.keys{list-style:none;padding:0;margin:6px 0}
+.keys li{margin:3px 0}
+.score{font-size:1.15rem;font-weight:700;color:var(--navy)}
+footer{text-align:center;font-size:.82rem;color:#6a7884;padding:16px;border-top:1px solid var(--line);margin-top:20px}
+@media (max-width:520px){header h1{font-size:1.18rem}.voc td.fr{width:42%}.card .big{font-size:1.25rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="unit">BTS MGTMN · Units 1 to 3</div>
+  <h1>Workplaces · Recruiting Talent · Digital World — Test practice</h1>
+  <p>Articles · Questions · Voix passive · Vocabulaire · Thème · Expression écrite</p>
+</header>
+<nav id="tabs"></nav>
+<main id="main"></main>
+<footer>© 2026 Ivan Puig-Otero. Tous droits réservés.</footer>
+
+<div class="modal" id="modal"><div class="in" id="modalIn"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===================== DONNÉES ===================== */
+const VOC_TC = [
+ [0,`faire la navette (domicile-travail)`,`to commute`,[],`<i>commuting</i> = les trajets quotidiens ; <i>a commuter</i> = un navetteur.`],
+ [0,`un(e) collègue`,`a co-worker`,[`a coworker`,`a colleague`],``],
+ [0,`des horaires flexibles`,`flexitime`,[`flextime`,`flexible hours`,`flexible working hours`],`Indénombrable : pas de <i>a</i>, pas de -s.`],
+ [0,`travailler à distance`,`to work remotely`,[`to work from home`,`to telework`],``],
+ [0,`un poste (période de travail : matin, nuit)`,`a shift`,[],`<i>a night shift</i> = un poste de nuit ; <i>shift work</i> = le travail posté.`],
+ [0,`pointer (en arrivant / en partant)`,`to clock in / out`,[`to clock in and out`,`to clock in`,`to clock out`,`to clock in/out`],``],
+ [0,`indépendant, à son compte`,`self-employed`,[`freelance`],``],
+ [0,`à temps partiel`,`part-time`,[`part time`],`≠ <i>full-time</i> (à temps plein).`],
+ [0,`un stage`,`an internship`,[`a work placement`,`a placement`],`un(e) stagiaire = <i>an intern</i> (US) / <i>a trainee</i> (UK).`],
+ [0,`sans emploi, au chômage`,`jobless`,[`unemployed`,`out of work`],``],
+ [0,`un avantage (lié au poste)`,`a perk`,[`a fringe benefit`,`a benefit`],`<i>the perks of the job</i> : les avantages du métier.`],
+ [0,`une rémunération globale`,`a pay package`,[`a salary package`,`a compensation package`],``],
+ [0,`somptueux, luxueux`,`lavish`,[`luxurious`,`swanky`],`<i>lavish offices</i> : des bureaux somptueux.`],
+ [0,`stupéfiant, ahurissant`,`astounding`,[`astonishing`,`amazing`],``],
+ [0,`la présence (au travail)`,`attendance`,[],`Faux ami : <i>assistance</i> = l'aide.`],
+ [0,`respecter, se conformer à`,`to comply with`,[],`Préposition obligatoire : <i>with</i>.`],
+ [0,`sévir contre, réprimer`,`to crack down on`,[],``],
+ [0,`l'équilibre vie professionnelle / vie personnelle`,`work-life balance`,[`a work-life balance`,`the work-life balance`,`a good work-life balance`],``],
+ [0,`améliorer la productivité`,`to boost productivity`,[`to increase productivity`,`to improve productivity`],``],
+ [0,`interdire`,`to ban`,[`to forbid`,`to prohibit`],``],
+ [0,`se déconnecter`,`to unplug`,[`to disconnect`,`to switch off`],``],
+ [0,`la solitude`,`loneliness`,[],`<i>lonely</i> = seul, isolé (adjectif).`],
+ [0,`entraver, freiner`,`to hinder`,[`to hamper`],``],
+ [1,`embaucher, recruter`,`to hire`,[`to recruit`,`to employ`,`to take on`],``],
+ [1,`un demandeur d'emploi`,`a job seeker`,[`a jobseeker`,`a job hunter`],``],
+ [1,`une compétence`,`a skill`,[],``],
+ [1,`un atout`,`an asset`,[],``],
+ [1,`un entretien d'embauche`,`a job interview`,[`an interview`],``],
+ [1,`un poste vacant`,`a vacancy`,[`a job vacancy`,`a job opening`,`an opening`],``],
+ [1,`postuler à / pour (un emploi)`,`to apply for`,[],`<i>to apply <b>for</b> a job</i>, mais <i>to apply <b>to</b> a company</i>.`],
+ [1,`un(e) candidat(e) (à un emploi)`,`an applicant`,[`a candidate`],`<i>an application</i> = une candidature.`],
+ [1,`un diplôme universitaire`,`a degree`,[`a university degree`],`<i>a diploma</i> = un diplôme professionnel ou secondaire ; un diplôme de l'université = <i>a degree</i>.`],
+ [1,`un(e) jeune diplômé(e)`,`a graduate`,[`a recent graduate`],``],
+ [1,`un apprentissage (en alternance)`,`an apprenticeship`,[],`un(e) apprenti(e) = <i>an apprentice</i>.`],
+ [1,`des postes de débutant`,`entry-level positions`,[`entry-level jobs`,`entry level positions`],``],
+ [1,`des compétences transférables`,`transferable skills`,[],``],
+ [1,`l'expérience pratique`,`hands-on experience`,[`practical experience`],`Indénombrable : pas de <i>a</i>, pas de -s.`],
+ [1,`une force, un point fort`,`a strength`,[],``],
+ [1,`une faiblesse, un point faible`,`a weakness`,[],``],
+ [1,`présélectionner (des candidats)`,`to shortlist`,[`to short-list`],`<i>a shortlist</i> = une liste de présélection.`],
+ [1,`un préjugé, un biais`,`a bias`,[`a prejudice`],``],
+ [1,`le talent naturel, à l'état brut`,`raw talent`,[],``],
+ [1,`une lettre de motivation`,`a cover letter`,[`a covering letter`,`a letter of application`],``],
+ [1,`la main-d'œuvre, les effectifs`,`a workforce`,[`the workforce`,`a labour force`,`the labour force`],``],
+ [2,`un casque de réalité virtuelle`,`a VR headset`,[`a virtual reality headset`],`≠ <i>a helmet</i> (casque de protection).`],
+ [2,`la réalité augmentée`,`augmented reality`,[`AR`],``],
+ [2,`un avatar`,`an avatar`,[],``],
+ [2,`changer de nom (de marque)`,`to rebrand`,[],`<i>Facebook rebranded as Meta.</i>`],
+ [2,`le battage médiatique`,`hype`,[`the hype`],``],
+ [2,`imiter, reproduire`,`to mimic`,[`to imitate`],``],
+ [2,`le service après-vente`,`aftersales`,[`after-sales service`,`aftersales service`,`after sales`,`after-sales`],``],
+ [2,`mettre en œuvre`,`to implement`,[],``],
+ [2,`une demande de renseignements`,`an inquiry`,[`an enquiry`],``],
+ [2,`l'élément vital (d'une entreprise)`,`lifeblood`,[`the lifeblood`],``],
+ [2,`protéger, mettre en sécurité`,`to keep sb safe`,[`to keep somebody safe`,`to keep someone safe`,`to keep sth safe`,`to keep something safe`],``],
+ [2,`une intention malveillante`,`malicious intent`,[],`Indénombrable : <i>with malicious intent</i>.`],
+ [2,`concevoir, mettre au point`,`to devise`,[],`Verbe /dɪˈvaɪz/ ≠ <i>a device</i> /dɪˈvaɪs/, un appareil.`],
+ [2,`un pare-feu`,`a firewall`,[],``],
+ [2,`un objet connecté`,`a smart object`,[`a connected object`,`a smart device`,`a connected device`],``],
+ [2,`une industrie en plein essor`,`a growing industry`,[`a booming industry`],``],
+ [2,`un métier très recherché`,`an in-demand career`,[`an in-demand job`],``],
+ [2,`percer dans (un secteur)`,`to break into`,[],``],
+ [2,`se démarquer`,`to stand out`,[],``],
+ [2,`faire des ravages, semer le chaos`,`to wreak havoc`,[`to cause havoc`],`<i>wreak</i> se prononce /riːk/.`]
+];
+const TRAPS_TC = [
+ [[`to shuttle`,`<i>to shuttle</i> = faire des allers-retours (une navette de transport) ; pour le trajet domicile-travail, on dit <i>to commute</i>.`],[`to navigate`,`<i>to navigate</i> = naviguer, s'orienter.`]],
+ [[`a collaborator`,`<i>a collaborator</i> = un collaborateur… ou un collabo (sens péjoratif historique) : faux ami gênant.`],[`a college`,`<i>a college</i> = un établissement d'enseignement supérieur : forme proche de <i>colleague</i>.`]],
+ [[`flexible clocks`,`calque : <i>a clock</i> = une horloge.`],[`elastic hours`,`calque : <i>elastic</i> ne s'emploie pas pour les horaires.`]],
+ [[`to work at distance`,`calque : <i>at a distance</i> = de loin (regarder de loin).`],[`to work distantly`,`<i>distantly</i> = de façon distante, froide.`]],
+ [[`a post`,`<i>a post</i> = un poste au sens d'emploi : ici, c'est une période de travail.`],[`a team`,`<i>a team</i> = une équipe de personnes, pas une période de travail.`]],
+ [[`to point in`,`calque de « pointer » : n'existe pas.`],[`to clock up`,`<i>to clock up</i> = accumuler (des kilomètres, des heures).`]],
+ [[`auto-employed`,`calque de « auto-entrepreneur » : n'existe pas.`],[`on his own account`,`calque de « à son compte ».`]],
+ [[`partial time`,`calque : <i>partial</i> = partiel, incomplet.`],[`partly time`,`calque : n'existe pas.`]],
+ [[`a stage`,`<i>a stage</i> = une scène, une étape : faux ami !`],[`an internat`,`n'existe pas : un internat = <i>a boarding school</i>.`]],
+ [[`chomaging`,`n'existe pas.`],[`jobbless`,`orthographe : <i>jobless</i>, un seul b.`]],
+ [[`an advantage in nature`,`calque de « avantage en nature ».`],[`a perc`,`orthographe : <i>perk</i>.`]],
+ [[`a remuneration pack`,`calque : on dit <i>a pay package</i>.`],[`a pay packet`,`<i>a pay packet</i> = l'enveloppe de paie, le salaire de la semaine.`]],
+ [[`sumptuary`,`<i>sumptuary</i> = somptuaire (lois sur les dépenses) : sens différent.`],[`lazy`,`<i>lazy</i> = paresseux : forme proche.`]],
+ [[`stupefacting`,`n'existe pas : calque de « stupéfiant ».`],[`astounded`,`<i>astounded</i> = stupéfait (la personne) ; la chose qui stupéfie est <i>astounding</i>.`]],
+ [[`presence`,`<i>presence</i> = le fait d'être là, la prestance : pour le suivi de présence au travail, on dit <i>attendance</i>.`],[`assistance`,`<i>assistance</i> = l'aide : faux ami.`]],
+ [[`to respect with`,`<i>to respect</i> se construit sans préposition, et signifie respecter quelqu'un.`],[`to comply to`,`mauvaise préposition : <i>to comply with</i>.`]],
+ [[`to sevir`,`n'existe pas.`],[`to crack up on`,`<i>to crack up</i> = craquer, éclater de rire.`]],
+ [[`life-work equilibrium`,`calque : <i>equilibrium</i> est un terme scientifique.`],[`work-life balancing`,`l'expression consacrée est <i>work-life balance</i>.`]],
+ [[`to amelior productivity`,`n'existe pas : calque d'« améliorer ».`],[`to boast productivity`,`<i>to boast</i> = se vanter : forme proche de <i>to boost</i>.`]],
+ [[`to interdict`,`<i>to interdict</i> = intercepter (terme militaire ou juridique).`],[`to bang`,`<i>to bang</i> = claquer, cogner : forme proche.`]],
+ [[`to deconnect`,`n'existe pas : <i>to disconnect</i> ou <i>to unplug</i>.`],[`to unplugged`,`<i>to</i> + base verbale : pas de -ed.`]],
+ [[`solitude`,`<i>solitude</i> = la solitude choisie, souvent positive ; la solitude subie = <i>loneliness</i>.`],[`loneness`,`n'existe pas : <i>loneliness</i>.`]],
+ [[`to entrave`,`n'existe pas en anglais.`],[`to hinge`,`<i>to hinge on</i> = dépendre de ; <i>a hinge</i> = une charnière.`]],
+ [[`to embauch`,`n'existe pas.`],[`to higher`,`<i>higher</i> = plus haut : homophone de <i>hire</i>.`]],
+ [[`a job demander`,`calque : <i>demander</i> n'existe pas comme nom.`],[`a job asker`,`calque : n'existe pas.`]],
+ [[`a competence`,`<i>competence</i> = la compétence au sens général, juridique ; une compétence précise = <i>a skill</i>.`],[`a skil`,`orthographe : <i>skill</i>, deux l.`]],
+ [[`an atout`,`mot français : n'existe pas en anglais.`],[`an asset's`,`forme impossible.`]],
+ [[`an embauche interview`,`mélange de français et d'anglais.`],[`a job entertainment`,`<i>entertainment</i> = le divertissement : faux ami d'« entretien ».`]],
+ [[`a vacant post's`,`forme impossible.`],[`vacations`,`<i>vacations</i> (US) = des vacances : faux ami !`]],
+ [[`to postulate for`,`<i>to postulate</i> = postuler une hypothèse (logique, maths) : faux ami.`],[`to apply to a job`,`mauvaise préposition : <i>apply for a job</i> (on postule <i>to</i> une entreprise).`]],
+ [[`a postulant`,`<i>a postulant</i> = un postulant dans un ordre religieux : faux ami.`],[`an appliance`,`<i>an appliance</i> = un appareil électroménager !`]],
+ [[`a diploma of university`,`calque : on dit <i>a degree</i>.`],[`a grade`,`<i>a grade</i> = une note, une classe : faux ami.`]],
+ [[`a young diplomed`,`n'existe pas.`],[`a graduated`,`<i>graduated</i> est un participe passé : le nom est <i>a graduate</i>.`]],
+ [[`an apprentice`,`<i>an apprentice</i> = un(e) apprenti(e), la personne : la formation est <i>an apprenticeship</i>.`],[`a learning`,`<i>learning</i> = l'apprentissage au sens général (le fait d'apprendre).`]],
+ [[`beginner posts`,`calque : l'expression consacrée est <i>entry-level positions</i>.`],[`entrance-level positions`,`<i>an entrance</i> = une entrée (porte) : forme proche.`]],
+ [[`transportable skills`,`<i>transportable</i> = qu'on peut transporter physiquement.`],[`transferred skills`,`<i>transferred</i> = transférées (déjà) : l'adjectif est <i>transferable</i>.`]],
+ [[`a practical experiment`,`<i>an experiment</i> = une expérience scientifique : faux ami.`],[`hand-on experiences`,`il manque le s de <i>hands</i>, et le nom est indénombrable ici.`]],
+ [[`a force`,`<i>a force</i> = une force physique, militaire : faux ami.`],[`a strenght`,`orthographe : <i>strength</i>.`]],
+ [[`a feebleness`,`rare et littéraire.`],[`a weekness`,`orthographe : <i>weakness</i> (≠ <i>week</i>).`]],
+ [[`to select before`,`calque mot à mot de « présélectionner ».`],[`to shortcut`,`<i>a shortcut</i> = un raccourci.`]],
+ [[`a biais`,`orthographe française : <i>bias</i>.`],[`a prejudge`,`n'existe pas comme nom : <i>to prejudge</i> = préjuger.`]],
+ [[`brut talent`,`calque : <i>brut</i> n'existe que pour le champagne.`],[`row talent`,`<i>a row</i> = une rangée : forme proche de <i>raw</i>.`]],
+ [[`a motivation letter`,`calque : on dit <i>a cover letter</i>.`],[`a covered letter`,`<i>covered</i> = couvert : l'expression est <i>cover letter</i>.`]],
+ [[`the hand-work`,`calque de « main-d'œuvre ».`],[`a workforces`,`<i>a</i> + singulier : pas de -s.`]],
+ [[`a VR helmet`,`<i>a helmet</i> = un casque de protection (chantier, moto).`],[`VR headphones`,`<i>headphones</i> = un casque audio.`]],
+ [[`increased reality`,`<i>increased</i> = accru : ce n'est pas le terme technique.`],[`augmented realty`,`<i>realty</i> = l'immobilier (US) : orthographe de <i>reality</i>.`]],
+ [[`an avatars`,`<i>an</i> + singulier : pas de -s.`],[`an avatare`,`orthographe : <i>avatar</i>.`]],
+ [[`to rename the brand of`,`calque mot à mot : un seul verbe suffit, <i>to rebrand</i>.`],[`to rebrandish`,`n'existe pas.`]],
+ [[`the media beating`,`calque mot à mot.`],[`hip`,`<i>hip</i> = branché, ou la hanche.`]],
+ [[`to mime`,`<i>to mime</i> = mimer (sans parler) : faux ami partiel.`],[`to mimick`,`orthographe : <i>to mimic</i> (mais <i>mimicking</i>, <i>mimicked</i>).`]],
+ [[`the after-sale's service`,`forme impossible.`],[`the sav`,`sigle français : n'existe pas en anglais.`]],
+ [[`to put in work`,`calque mot à mot.`],[`to implant`,`<i>to implant</i> = implanter (médecine, idée) : faux ami partiel.`]],
+ [[`a demand of information`,`calque : <i>a demand</i> = une exigence, une revendication.`],[`an inquest`,`<i>an inquest</i> = une enquête judiciaire.`]],
+ [[`the vital element`,`calque : on dit <i>lifeblood</i>.`],[`the bloodline`,`<i>a bloodline</i> = une lignée.`]],
+ [[`to put sb in security`,`calque : on dit <i>to keep sb safe</i>.`],[`to keep sb save`,`<i>to save</i> = sauver, économiser : l'adjectif est <i>safe</i>.`]],
+ [[`malicious intend`,`<i>to intend</i> est un verbe (avoir l'intention de) : le nom est <i>intent</i>.`],[`a malicious intent`,`indénombrable dans cette expression : pas de <i>a</i>.`]],
+ [[`to device`,`<i>a device</i> est un nom (un appareil) : le verbe est <i>to devise</i>.`],[`to devize`,`orthographe : <i>to devise</i> (avec un s qui se prononce /z/).`]],
+ [[`a fire wall`,`en un seul mot : <i>firewall</i>.`],[`a barrier of fire`,`calque mot à mot.`]],
+ [[`a connected thing`,`<i>a thing</i> = une chose : l'expression est <i>a smart object</i>.`],[`an intelligent object`,`calque : on dit <i>smart</i>.`]],
+ [[`an industry in full growth`,`calque de « en plein essor ».`],[`a grown industry`,`<i>grown</i> = qui a grandi : il faut le participe présent, <i>growing</i>.`]],
+ [[`a very searched job`,`calque : <i>to search</i> = fouiller.`],[`a demanding career`,`<i>demanding</i> = exigeant : faux ami !`]],
+ [[`to pierce in`,`calque : <i>to pierce</i> = percer (un trou).`],[`to break in`,`<i>to break in</i> = entrer par effraction.`]],
+ [[`to demark oneself`,`n'existe pas.`],[`to stand up`,`<i>to stand up</i> = se lever.`]],
+ [[`to make ravages`,`calque : on dit <i>to wreak havoc</i>.`],[`to wreck havoc`,`<i>to wreck</i> = détruire, démolir : forme proche, mais l'expression consacrée est <i>wreak havoc</i>.`]]
+];
+
+const G = [
+{ id:'art', t:'Les articles',
+  obs:{ex:`<b>Ø</b> Apprenticeships offer <b>an</b> alternative route into many tech companies.`,fr:`Les apprentissages offrent une voie alternative pour entrer dans de nombreuses entreprises de la tech.`,q:`❓ Le français dit « <b>Les</b> apprentissages ». Et l'anglais ? Et pourquoi <i>an</i>, et pas <i>a</i>, devant <i>alternative</i> ?`,a:`L'anglais ne met <b>pas d'article</b> (on note Ø) : on parle des apprentissages <b>en général</b>. Et on écrit <i>an</i> parce que <i>alternative</i> commence par un <b>son voyelle</b>.`},
+  rule:`<p><b>En une phrase :</b> en français, presque tous les noms ont un article. En anglais, <b>pas d'article (Ø) quand on parle en général</b>.</p>
+<table class="t"><tr><th>Article</th><th>Quand ?</th><th>Exemple</th></tr>
+<tr><td><b>a / an</b> (un, une)</td><td>un nom dénombrable singulier, pas encore précisé ; <b>devant un métier</b></td><td><span class="ex">She is an engineer.</span> (Elle est ingénieure.)</td></tr>
+<tr><td><b>an</b></td><td>devant un <b>son</b> voyelle (pas une lettre)</td><td><span class="ex">an hour, an IT job, an asset</span> (une heure, un emploi dans l'informatique, un atout)</td></tr>
+<tr><td><b>a</b></td><td>devant un <b>son</b> consonne, même si le mot commence par une voyelle</td><td><span class="ex">a university, a European company</span> (une université, une entreprise européenne)</td></tr>
+<tr><td><b>the</b> (le, la, les)</td><td>quelque chose de <b>précis</b>, déjà connu ou unique</td><td><span class="ex">The engineers at Airbus are well paid.</span> (Les ingénieurs d'Airbus…)</td></tr>
+<tr><td><b>Ø</b> (rien)</td><td>une <b>généralité</b> : pluriel ou indénombrable</td><td><span class="ex">Engineers are well paid. Work is stressful.</span> (Les ingénieurs sont bien payés. Le travail est stressant.)</td></tr></table>
+<p><b>Ø aussi</b> après <i>most</i> (la plupart des) : <span class="ex">most employees</span> ; dans <i>go to work, at work, at home</i> ; devant les langues (<i>English</i>) et la plupart des pays (<i>France</i>, mais <i>the UK, the USA</i>).</p>
+<p><b>Les indénombrables du monde du travail</b> n'ont jamais <i>a</i> ni -s : <span class="ex">work, advice, software, equipment, information, feedback, hands-on experience</span> (le travail, les conseils, les logiciels, le matériel, les informations, les retours, l'expérience pratique).</p>`,
+  vs:[
+   [`Apprenticeships offer a good route into tech.`,`The apprenticeships offer a good route into tech.`,`On parle des apprentissages en général : pas d'article. Avec <i>the</i>, on parlerait de certains apprentissages précis.`,`Les apprentissages offrent une bonne voie d'accès à la tech.`],
+   [`She is an engineer.`,`She is engineer.`,`Devant un métier, l'anglais met toujours <i>a / an</i>, alors que le français n'a pas d'article.`,`Elle est ingénieure.`],
+   [`an hour, an IT job`,`a hour, a IT job`,`C'est le <b>son</b> qui compte : le h de <i>hour</i> ne se prononce pas, et <i>IT</i> se dit /aɪ ˈtiː/.`,`une heure, un emploi dans l'informatique`],
+   [`a university, a European company`,`an university, an European company`,`<i>university</i> et <i>European</i> commencent par le son /j/, une consonne : on garde <i>a</i>.`,`une université, une entreprise européenne`],
+   [`Most employees want flexitime.`,`The most employees want flexitime. / Most of employees want flexitime.`,`« La plupart des » + nom = <i>most</i> + nom, sans <i>the</i> ni <i>of</i>.`,`La plupart des salariés veulent des horaires flexibles.`],
+   [`He gave me some useful advice.`,`He gave me an useful advice.`,`<i>advice</i> est indénombrable : ni <i>a</i>, ni -s. Pour « un conseil » : <i>a piece of advice</i>. Et <i>useful</i> commence par /j/ : <i>a</i>, pas <i>an</i>.`,`Il m'a donné un conseil utile.`],
+   [`I go to work by bike.`,`I go to the work by bike.`,`Expressions figées sans article : <i>go to work, at work, at home</i>.`,`Je vais au travail à vélo.`]
+  ],
+  dist:[
+   `<b class="h">⚠ À distinguer : généralité ou chose précise ?</b><br><span class="ex">Engineers are well paid.</span> = les ingénieurs en général.<br><span class="ex">The engineers at Airbus are well paid.</span> = les ingénieurs d'Airbus, un groupe précis.`,
+   `<b class="h">⚠ À distinguer : a ou an ? On écoute, on ne lit pas.</b><br><span class="ex">an hour, an IT job, an MBA</span> (son voyelle) · <span class="ex">a university, a European firm, a useful tool</span> (son /j/).`,
+   `<b class="h">⚠ À distinguer : dénombrable ou indénombrable ?</b><br><span class="ex">a job</span> (un emploi, dénombrable) ≠ <span class="ex">work</span> (le travail, indénombrable).<br><span class="ex">a piece of advice / some advice</span>, jamais <i>an advice</i> ni <i>advices</i>.`
+  ],
+  good:`<b>Bon à savoir</b> : les pays avec <i>the</i> sont ceux dont le nom contient un nom commun ou un pluriel : <i>the United Kingdom, the United States, the Netherlands</i>.`,
+  warn:`<b>⚠ Pour aller plus loin</b><br>Exclamation : <span class="ex">What a great job!</span> (Quel super boulot !) · <span class="ex">It's such an exciting career!</span> L'article <i>a / an</i> est obligatoire devant un nom singulier dénombrable.`,
+  mcq:[
+   {q:`« Les salariés veulent plus de flexibilité. » (en général)`,o:[`Employees want more flexibility.`,`The employees want more flexibility.`,`The employees want the more flexibility.`],a:0,e:[`Généralité : pas d'article devant <i>employees</i> ni devant <i>flexibility</i>.`,`Avec <i>the</i>, on parle de salariés précis (ceux d'une entreprise donnée).`,`Deux articles en trop : <i>more flexibility</i> n'en prend jamais.`]},
+   {q:`« Il est développeur. »`,o:[`He is developer.`,`He is a developer.`,`He is the developer.`],a:1,e:[`Calque du français : devant un métier, l'anglais met <i>a / an</i>.`,`Métier : <i>a</i> + nom.`,`<i>the developer</i> = le développeur (un précis, celui de l'équipe).`]},
+   {q:`« Elle a attendu une heure. »`,o:[`She waited a hour.`,`She waited an hour.`,`She waited the hour.`],a:1,e:[`Le h de <i>hour</i> est muet : son voyelle, donc <i>an</i>.`,`Son voyelle /aʊ/ : <i>an hour</i>.`,`<i>the hour</i> = l'heure (précise) : ce n'est pas le sens.`]},
+   {q:`« une université »`,o:[`an university`,`a university`,`university`],a:1,e:[`<i>university</i> commence par le son /j/ : c'est une consonne.`,`Son /j/ : <i>a</i>.`,`Nom dénombrable singulier : il faut un article.`]},
+   {q:`« Il m'a donné un bon conseil. »`,o:[`He gave me a good advice.`,`He gave me a good piece of advice.`,`He gave me good advices.`],a:1,e:[`<i>advice</i> est indénombrable : jamais <i>a</i>.`,`« un conseil » = <i>a piece of advice</i>.`,`Indénombrable : jamais de -s.`]},
+   {q:`« La plupart des entreprises recrutent en ligne. »`,o:[`The most companies recruit online.`,`Most of companies recruit online.`,`Most companies recruit online.`],a:2,e:[`<i>the most</i> = le plus (superlatif) : faux ici.`,`<i>most of</i> s'emploie seulement devant un déterminant : <i>most of the companies</i>, <i>most of them</i>.`,`« la plupart des » + nom = <i>most</i> + nom.`]},
+   {q:`« Je vais au travail à vélo. »`,o:[`I go to work by bike.`,`I go to the work by bike.`,`I go at work with the bike.`],a:0,e:[`Expression figée sans article : <i>go to work</i> ; moyen de transport : <i>by bike</i>.`,`Pas d'article dans <i>go to work</i>.`,`<i>at work</i> = au travail (sans mouvement) ; et le moyen de transport se dit <i>by bike</i>.`]},
+   {q:`« Le télétravail réduit les trajets. » (en général)`,o:[`The remote work reduces the commuting.`,`Remote work reduces commuting.`,`A remote work reduces commuting.`],a:1,e:[`Généralité et indénombrables : pas de <i>the</i>.`,`Deux indénombrables pris en général : aucun article.`,`<i>work</i> est indénombrable : jamais <i>a</i>.`]}
+  ],
+  ex:{i:`Rewrite with the right article (a, an, the) or no article.`,p:`(…) cybersecurity is (…) growing industry.`,a:`Cybersecurity is a growing industry.`,e:`<i>cybersecurity</i> est pris en général : pas d'article. <i>industry</i> est ici un nom dénombrable singulier non précisé, et <i>growing</i> commence par un son consonne : <i>a</i>.`},
+  tr:[
+   {p:`Il est technicien réseau.`,i:`Translate into English.`,acc:[`He is a network technician.`,`He's a network technician.`],e:`Devant un métier, l'anglais met <i>a / an</i>. Et <i>network</i> sert d'adjectif : il se place <b>avant</b> <i>technician</i>.`},
+   {p:`The loneliness is a problem for remote workers.`,i:`Correct the mistake.`,acc:[`Loneliness is a problem for remote workers.`],e:`On parle de la solitude <b>en général</b> : <i>loneliness</i> est indénombrable, donc pas de <i>the</i>.`},
+   {p:`She gave me an useful advice.`,i:`Correct the mistakes.`,acc:[`She gave me useful advice.`,`She gave me some useful advice.`,`She gave me a useful piece of advice.`,`She gave me a piece of useful advice.`],e:`Deux erreurs. <i>advice</i> est indénombrable : on ne peut pas dire <i>an advice</i> (« un conseil » = <i>a piece of advice</i>). Et <i>useful</i> commence par le son /j/ : on écrirait <i>a useful</i>, pas <i>an useful</i>.`},
+   {p:`Les jeunes diplômés cherchent des postes de débutant.`,i:`Translate into English.`,acc:[`Graduates look for entry-level positions.`,`Graduates are looking for entry-level positions.`,`Young graduates look for entry-level positions.`,`Young graduates are looking for entry-level positions.`,`Graduates look for entry-level jobs.`,`Graduates are looking for entry-level jobs.`,`Young graduates look for entry-level jobs.`,`Young graduates are looking for entry-level jobs.`,`Recent graduates look for entry-level positions.`,`Recent graduates are looking for entry-level positions.`],e:`Les jeunes diplômés <b>en général</b> : pas d'article, ni devant <i>graduates</i>, ni devant <i>entry-level positions</i> (« des » ne se traduit pas devant un pluriel).`},
+   {p:`I waited a hour for the interview.`,i:`Correct the mistake.`,acc:[`I waited an hour for the interview.`],e:`Le h de <i>hour</i> est muet : le mot commence par un son voyelle, donc <i>an</i>. <i>the interview</i> est juste : c'est un entretien précis.`},
+   {p:`Most of employees want a good work-life balance.`,i:`Correct the mistake.`,acc:[`Most employees want a good work-life balance.`],e:`« La plupart des » + nom = <i>most</i> + nom, sans <i>of</i>. On dit <i>most of</i> seulement devant un déterminant : <i>most of the employees</i>, <i>most of my colleagues</i>.`}
+  ]
+},
+{ id:'q', t:'Poser des questions',
+  obs:{ex:`Why <b>have you</b> changed jobs so frequently?`,fr:`Pourquoi avez-vous changé d'emploi si souvent ?`,q:`❓ Où se place le sujet <i>you</i> ? Et comment fait-on au prétérit, quand il n'y a pas d'auxiliaire : « Pourquoi as-tu quitté ton poste ? »`,a:`L'<b>auxiliaire</b> (<i>have</i>) passe <b>devant</b> le sujet. Quand la phrase n'a pas d'auxiliaire, on appelle <b>do / does / did</b>, et le verbe reprend sa base : <span class="ex">Why did you leave your job?</span>`},
+  rule:`<p><b>En une phrase :</b> pour poser une question, on met un <b>auxiliaire devant le sujet</b>. S'il n'y en a pas, <b>do / does / did</b> vient faire le travail.</p>
+<table class="t"><tr><th>Type</th><th>Structure</th><th>Exemple (manuel p. 19 et 26)</th></tr>
+<tr><td>fermée (yes / no)</td><td>auxiliaire + sujet + verbe ?</td><td><span class="ex">Can you start next week? Do you have a driving licence?</span> (Pouvez-vous commencer… ? Avez-vous le permis ?)</td></tr>
+<tr><td>ouverte (wh- / how)</td><td>mot interrogatif + auxiliaire + sujet + verbe ?</td><td><span class="ex">What is your greatest weakness? Why did you leave your previous job?</span> (Quel est… ? Pourquoi avez-vous quitté… ?)</td></tr>
+<tr><td>sur le <b>sujet</b></td><td>who / what + verbe (pas de <i>do</i>)</td><td><span class="ex">Who hired you? What happened?</span> (Qui t'a embauché ? Que s'est-il passé ?)</td></tr>
+<tr><td>indirecte</td><td>… + mot interrogatif + sujet + verbe (ordre normal)</td><td><span class="ex">I wonder why you didn't finish your studies.</span> (Je me demande pourquoi…)</td></tr></table>
+<p><b>Les mots interrogatifs :</b> <i>what</i> (que, quoi, quel) · <i>which</i> (lequel, quel, parmi un choix) · <i>who</i> (qui) · <i>whose</i> (à qui) · <i>where</i> (où) · <i>when</i> (quand) · <i>why</i> (pourquoi) · <i>how</i> (comment) · <i>how long</i> (combien de temps, depuis combien de temps) · <i>how often</i> (à quelle fréquence) · <i>how much</i> + indénombrable (combien de) · <i>how many</i> + pluriel (combien de) · <i>how old</i> (quel âge).</p>
+<p>Comme en espagnol, le mot interrogatif ouvre la question (<i>¿<b>Por qué</b> dejaste tu trabajo?</i>), mais l'anglais ajoute l'auxiliaire.</p>`,
+  vs:[
+   [`Why did you leave your job?`,`Why you left your job?`,`Au prétérit, sans auxiliaire, on ajoute <i>did</i> devant le sujet, et le verbe reprend sa base (<i>leave</i>).`,`Pourquoi as-tu quitté ton emploi ?`],
+   [`Does she work remotely?`,`Does she works remotely?`,`Le -s de la 3<sup>e</sup> personne passe sur <i>does</i> : le verbe reste à la base.`,`Est-ce qu'elle travaille à distance ?`],
+   [`Who hired you?`,`Who did hire you?`,`<i>Who</i> est le <b>sujet</b> (c'est lui qui a embauché) : pas de <i>do</i>, on garde l'ordre de la phrase affirmative.`,`Qui t'a embauché ?`],
+   [`I wonder why he left.`,`I wonder why did he leave.`,`Question <b>indirecte</b> : pas d'inversion, pas de <i>did</i>, ordre sujet + verbe.`,`Je me demande pourquoi il est parti.`],
+   [`How many applicants did you shortlist?`,`How much applicants did you shortlist?`,`<i>how many</i> + pluriel dénombrable ; <i>how much</i> + indénombrable (<i>how much money, how much time</i>).`,`Combien de candidats avez-vous présélectionnés ?`],
+   [`How long have you worked here?`,`Since when do you work here?`,`« Depuis combien de temps » + une action qui dure encore → <i>how long</i> + present perfect.`,`Depuis combien de temps travailles-tu ici ?`]
+  ],
+  dist:[
+   `<b class="h">⚠ À distinguer : question sur le sujet ou sur le complément ?</b><br><span class="ex">Who called the recruiter?</span> = qui a appelé le recruteur ? (<i>who</i> = sujet, pas de <i>did</i>)<br><span class="ex">Who did the recruiter call?</span> = qui le recruteur a-t-il appelé ? (<i>who</i> = complément, avec <i>did</i>)`,
+   `<b class="h">⚠ À distinguer : question directe ou indirecte ?</b><br>Directe : <span class="ex">What are your strengths?</span><br>Indirecte : <span class="ex">Tell me what your strengths are.</span> · <span class="ex">Explain what the role of cybersecurity professionals is.</span> L'ordre redevient sujet + verbe.`,
+   `<b class="h">⚠ À distinguer : how much ou how many ?</b><br><span class="ex">How much experience do you have?</span> (indénombrable) · <span class="ex">How many interns do you need?</span> (pluriel)`
+  ],
+  good:`<b>Bon à savoir</b> : à l'oral, la voix <b>descend</b> à la fin d'une question en <i>wh-</i> et <b>monte</b> à la fin d'une question fermée (yes / no). <i>Have you got any questions?</i> (britannique) = <i>Do you have any questions?</i> : les deux sont justes.`,
+  warn:`<b>⚠ Pour aller plus loin</b><br>Préposition rejetée à la fin : <span class="ex">Who do you work for?</span> (Pour qui travailles-tu ?) · <span class="ex">What are you looking for?</span> (Que cherches-tu ?)`,
+  mcq:[
+   {q:`« Tu parles anglais ? »`,o:[`Do you speak English?`,`Speak you English?`,`Are you speak English?`],a:0,e:[`Présent simple sans auxiliaire : <i>do</i> + sujet + base verbale.`,`L'inversion directe du verbe n'existe plus en anglais moderne (sauf avec <i>be</i> et les auxiliaires).`,`On ne mélange pas <i>be</i> et un verbe à la base.`]},
+   {q:`« Pourquoi as-tu quitté ton poste ? »`,o:[`Why you left your job?`,`Why did you left your job?`,`Why did you leave your job?`],a:2,e:[`Il manque l'auxiliaire <i>did</i>.`,`Après <i>did</i>, le verbe reprend sa base : <i>leave</i>, pas <i>left</i>.`,`<i>did</i> + sujet + base verbale.`]},
+   {q:`« Qui a appelé le recruteur ? »`,o:[`Who called the recruiter?`,`Who did call the recruiter?`,`Who did the recruiter call?`],a:0,e:[`<i>Who</i> est le sujet : pas de <i>did</i>.`,`<i>did</i> est inutile quand <i>who</i> est sujet (sauf pour insister : « Qui donc a appelé ? »).`,`Cela signifie « Qui le recruteur a-t-il appelé ? ».`]},
+   {q:`« Je me demande quand il va venir. »`,o:[`I wonder when will he come.`,`I wonder when he will come.`,`I wonder when does he come.`],a:1,e:[`Question indirecte : pas d'inversion.`,`Ordre normal : sujet + verbe.`,`Ni <i>does</i>, ni inversion dans une question indirecte.`]},
+   {q:`« Combien de candidats avez-vous reçus ? »`,o:[`How much applicants did you receive?`,`How many applicants did you receive?`,`How many applicants you received?`],a:1,e:[`<i>much</i> s'emploie avec un indénombrable.`,`<i>many</i> + pluriel, puis <i>did</i> + sujet + base verbale.`,`Il manque l'auxiliaire <i>did</i>.`]},
+   {q:`« Depuis combien de temps travailles-tu à distance ? »`,o:[`Since when do you work remotely?`,`How long do you work remotely?`,`How long have you been working remotely?`],a:2,e:[`Calque du français : une action qui dure encore se met au present perfect.`,`Présent simple : cela demande combien de temps tu travailles d'habitude (par jour, par exemple).`,`<i>how long</i> + present perfect (ici en be + -ing) : l'action a commencé et continue.`]},
+   {q:`« Est-ce qu'elle a une lettre de motivation ? »`,o:[`Does she have a cover letter?`,`Does she has a cover letter?`,`Do she have a cover letter?`],a:0,e:[`<i>does</i> porte le -s ; <i>have</i> reste à la base.`,`Le -s est déjà sur <i>does</i> : <i>have</i>, pas <i>has</i>.`,`3<sup>e</sup> personne : <i>does</i>, pas <i>do</i>.`]},
+   {q:`« Dites-nous ce que vous faites pendant votre temps libre. »`,o:[`Tell us what do you do in your spare time.`,`Tell us what you do in your spare time.`,`Tell us what are you doing in your spare time.`],a:1,e:[`Question indirecte : pas de <i>do</i>.`,`Ordre normal : <i>what you do</i>.`,`Pas d'inversion dans une question indirecte.`]}
+  ],
+  ex:{i:`Ask the question corresponding to the words in bold.`,p:`She started her internship <b>in March</b>.`,a:`When did she start her internship?`,e:`Les mots en gras indiquent une date : <i>when</i>. Au prétérit, on ajoute <i>did</i>, et <i>started</i> redevient <i>start</i>.`},
+  tr:[
+   {p:`I have worked here <b>for two years</b>.`,i:`Ask the question corresponding to the words in bold.`,acc:[`How long have you worked here?`,`How long have you been working here?`],e:`Une durée qui continue (<i>for two years</i>, present perfect) → <i>how long</i> + present perfect. L'auxiliaire <i>have</i> passe devant le sujet.`},
+   {p:`The company hired <b>twelve</b> interns.`,i:`Ask the question corresponding to the words in bold.`,acc:[`How many interns did the company hire?`],e:`On demande un nombre de personnes (pluriel) : <i>how many</i> + nom. Au prétérit : <i>did</i> + sujet + base verbale (<i>hire</i>).`},
+   {p:`<b>Léa</b> wrote the cover letter.`,i:`Ask the question corresponding to the words in bold.`,acc:[`Who wrote the cover letter?`],e:`Léa est le <b>sujet</b> : <i>who</i> la remplace directement, sans <i>did</i>, et le verbe reste au prétérit (<i>wrote</i>).`},
+   {p:`He works from home <b>three days a week</b>.`,i:`Ask the question corresponding to the words in bold.`,acc:[`How often does he work from home?`,`How many days a week does he work from home?`],e:`On demande une fréquence : <i>how often</i>. Présent simple, 3<sup>e</sup> personne : <i>does</i> porte le -s, et <i>work</i> reste à la base.`},
+   {p:`Why did she apply for this job?`,i:`Rewrite as an indirect question, starting with “I wonder”.`,acc:[`I wonder why she applied for this job.`],e:`Question indirecte : on supprime <i>did</i> et on revient à l'ordre normal. Le verbe reprend donc la marque du prétérit : <i>she applied</i>.`},
+   {p:`Avez-vous déjà travaillé en équipe ?`,i:`Translate into English.`,acc:[`Have you ever worked in a team?`,`Have you already worked in a team?`,`Have you ever worked as part of a team?`,`Have you ever worked in teams?`],e:`Expérience de vie, sans date : present perfect. L'auxiliaire <i>have</i> passe devant le sujet. « déjà » dans une question = <i>ever</i> (au moins une fois dans ta vie).`}
+  ]
+},
+{ id:'pv', t:'La voix passive',
+  obs:{ex:`Digital technology <b>is used</b> more and more at work nowadays.`,fr:`On utilise de plus en plus le numérique au travail, de nos jours.`,q:`❓ Qui utilise le numérique ? Le sait-on ? Et comment est formé <i>is used</i> ?`,a:`On ne sait pas qui l'utilise, et peu importe : le passif met en avant <b>ce qui subit l'action</b>. Il se forme avec <b>be</b> au temps voulu + le <b>participe passé</b>. Il traduit très souvent le « <b>on</b> » français.`},
+  rule:`<p><b>En une phrase :</b> au passif, ce qui subit l'action devient le sujet. Forme : <b>be (au bon temps) + participe passé</b> (-ed, ou 3<sup>e</sup> colonne des verbes irréguliers).</p>
+<table class="t"><tr><th>Temps</th><th>Forme</th><th>Exemple</th></tr>
+<tr><td>présent</td><td>is / are + p.p.</td><td><span class="ex">The data is stored in the cloud.</span> (Les données sont stockées dans le cloud.)</td></tr>
+<tr><td>prétérit</td><td>was / were + p.p.</td><td><span class="ex">Facebook was rebranded as Meta in 2021.</span> (Facebook a été rebaptisé Meta en 2021.)</td></tr>
+<tr><td>present perfect</td><td>has / have been + p.p.</td><td><span class="ex">Aftersales services have been transformed.</span> (Les services après-vente ont été transformés.)</td></tr>
+<tr><td>be + -ing</td><td>is / are being + p.p.</td><td><span class="ex">New jobs are being created.</span> (De nouveaux emplois sont en train d'être créés.)</td></tr>
+<tr><td>futur</td><td>will be + p.p.</td><td><span class="ex">Interns will be hired next year.</span> (Des stagiaires seront embauchés l'an prochain.)</td></tr>
+<tr><td>modal</td><td>can / must / should be + p.p.</td><td><span class="ex">Deep knowledge can be built over time.</span> (Des connaissances approfondies peuvent se construire avec le temps.)</td></tr></table>
+<p><b>by + agent</b> seulement s'il apporte une information : <span class="ex">The tool was created by Airbus.</span> Mais pas <i>by someone, by people</i>.</p>
+<p><b>Participes irréguliers fréquents :</b> <i>build → built</i> (construire), <i>make → made</i> (faire), <i>steal → stolen</i> (voler), <i>write → written</i> (écrire), <i>send → sent</i> (envoyer), <i>cut → cut</i> (réduire), <i>lose → lost</i> (perdre), <i>choose → chosen</i> (choisir), <i>take → taken</i> (prendre).</p>`,
+  vs:[
+   [`Digital technology is used more and more.`,`Digital technology is use more and more.`,`Sans participe passé, il n'y a pas de passif : <i>be + used</i>.`,`On utilise de plus en plus le numérique.`],
+   [`A new tool was created last year.`,`One created a new tool last year.`,`Le « on » français (quelqu'un, on ne sait pas qui) se traduit par un passif. <i>One</i> est très soutenu et ne s'emploie que pour des vérités générales.`,`On a créé un nouvel outil l'an dernier.`],
+   [`The interns were trained by Airbus.`,`The interns were trained from Airbus.`,`L'agent du passif est introduit par <i>by</i>.`,`Les stagiaires ont été formés par Airbus.`],
+   [`The passwords have been stolen.`,`The passwords have been stole.`,`Participe passé de <i>steal</i> : <i>stolen</i> (steal – stole – stolen).`,`Les mots de passe ont été volés.`],
+   [`New jobs are being created.`,`New jobs are creating.`,`<i>are creating</i> est actif (« créent ») : il faudrait un complément. Le sens passif demande <i>are being created</i>.`,`De nouveaux emplois sont en train d'être créés.`],
+   [`The applicants will be contacted.`,`The applicants will contacted.`,`Après un modal (<i>will, can, must</i>), on garde <i>be</i> : modal + <i>be</i> + participe passé.`,`Les candidats seront contactés.`]
+  ],
+  dist:[
+   `<b class="h">⚠ À distinguer : actif ou passif ?</b><br><span class="ex">The company is hiring.</span> = l'entreprise embauche (actif).<br><span class="ex">Interns are hired every year.</span> = des stagiaires sont embauchés (passif).`,
+   `<b class="h">⚠ À distinguer : prétérit ou present perfect au passif ?</b><br>Avec une date ou un moment passé (<i>yesterday, in 2021, last week</i>) → prétérit : <span class="ex">The firewall was installed yesterday.</span><br>Sans date, résultat visible aujourd'hui → present perfect : <span class="ex">The firewall has been installed.</span>`,
+   `<b class="h">⚠ À distinguer : by ou pas by ?</b><br>On supprime l'agent s'il est inconnu, évident ou vague : <span class="ex">My laptop was stolen.</span> (<i>by someone</i> n'apporte rien).`
+  ],
+  good:`<b>Bon à savoir</b> : le passif est très fréquent dans les consignes techniques et de sécurité : <span class="ex">Passwords must be changed every month. Helmets must be worn on site.</span> <i>data</i> s'accorde au singulier ou au pluriel : <i>the data is / are stored</i>, les deux sont acceptés.`,
+  warn:`<b>⚠ Pour aller plus loin</b><br>« On m'a proposé un stage » : le sujet du passif est la <b>personne</b> → <span class="ex">I was offered an internship.</span> Même chose avec <i>give, send, tell</i> : <span class="ex">She was told the news.</span> (On lui a annoncé la nouvelle.)`,
+  mcq:[
+   {q:`« Les mots de passe sont changés chaque mois. »`,o:[`Passwords are changed every month.`,`Passwords are changing every month.`,`Passwords change every month.`],a:0,e:[`Passif au présent : <i>are</i> + participe passé.`,`<i>are changing</i> = sont en train de changer (actif) : ce n'est pas le sens.`,`Actif : les mots de passe changeraient tout seuls.`]},
+   {q:`« Facebook a été rebaptisé Meta en 2021. »`,o:[`Facebook has been rebranded as Meta in 2021.`,`Facebook was rebranded as Meta in 2021.`,`Facebook was rebrand as Meta in 2021.`],a:1,e:[`Avec une date passée (<i>in 2021</i>), le present perfect est impossible : prétérit.`,`Date passée → prétérit passif : <i>was</i> + participe passé.`,`Il manque le -ed du participe passé.`]},
+   {q:`« On a embauché trois stagiaires. »`,o:[`One hired three interns.`,`Three interns were hired.`,`Three interns hired.`],a:1,e:[`<i>One</i> ne traduit pas ce « on » : on ne sait pas qui a embauché.`,`Le « on » français → passif : <i>were hired</i>.`,`Sans <i>were</i>, ce sont les stagiaires qui embauchent !`]},
+   {q:`« Le pare-feu est en train d'être installé. »`,o:[`The firewall is installing.`,`The firewall is being installed.`,`The firewall is been installed.`],a:1,e:[`Actif : le pare-feu installerait quelque chose.`,`be + -ing au passif : <i>is being</i> + participe passé.`,`<i>been</i> est le participe passé de <i>be</i> : il faut <i>being</i>.`]},
+   {q:`« Les candidats seront contactés par e-mail. »`,o:[`The applicants will be contacted by email.`,`The applicants will contacted by email.`,`The applicants will be contacting by email.`],a:0,e:[`Futur passif : <i>will be</i> + participe passé.`,`Il manque <i>be</i>.`,`<i>will be contacting</i> = seront en train de contacter (actif).`]},
+   {q:`« Ce poste a été créé par la directrice. »`,o:[`This position has been created by the manager.`,`This position has been created from the manager.`,`This position has created by the manager.`],a:0,e:[`Present perfect passif + agent introduit par <i>by</i>.`,`L'agent est introduit par <i>by</i>, pas <i>from</i>.`,`Il manque <i>been</i> : <i>has created</i> est actif.`]},
+   {q:`« Le mot de passe doit être changé. »`,o:[`The password must be change.`,`The password must be changed.`,`The password must to be changed.`],a:1,e:[`Il manque le -d du participe passé.`,`modal + <i>be</i> + participe passé.`,`Jamais <i>to</i> après <i>must</i>.`]},
+   {q:`« Beaucoup d'emplois ont été perdus. »`,o:[`Many jobs have been lost.`,`Many jobs have been losed.`,`Many jobs have lost.`],a:0,e:[`Participe passé irrégulier : lose – lost – lost.`,`<i>lose</i> est irrégulier : pas de -ed.`,`Actif : les emplois auraient perdu quelque chose.`]}
+  ],
+  ex:{i:`Put into the passive. Start with the words in bold.`,p:`Airbus trains <b>apprentices</b> every year.`,a:`Apprentices are trained by Airbus every year.`,e:`Présent simple → <i>are</i> + participe passé (<i>trained</i>). L'agent (<i>Airbus</i>) apporte une information : on le garde, avec <i>by</i>.`},
+  tr:[
+   {p:`The recruiter shortlisted <b>five applicants</b>.`,i:`Put into the passive. Start with the words in bold.`,acc:[`Five applicants were shortlisted by the recruiter.`,`Five applicants were shortlisted.`],e:`Prétérit actif (<i>shortlisted</i>) → <i>were</i> + participe passé, au pluriel car <i>five applicants</i> est pluriel. L'agent peut rester (<i>by the recruiter</i>) ou disparaître.`},
+   {p:`Someone has stolen <b>the passwords</b>.`,i:`Put into the passive. Start with the words in bold.`,acc:[`The passwords have been stolen.`],e:`Present perfect → <i>have been</i> + participe passé (<i>stolen</i>, irrégulier). <i>someone</i> n'apporte aucune information : on supprime l'agent.`},
+   {p:`Engineers are testing <b>the new software</b>.`,i:`Put into the passive. Start with the words in bold.`,acc:[`The new software is being tested by engineers.`,`The new software is being tested by the engineers.`,`The new software is being tested.`],e:`be + -ing → <i>is being</i> + participe passé. <i>software</i> est indénombrable : verbe au singulier, <i>is</i>.`},
+   {p:`Technicians will install <b>the equipment</b> tomorrow.`,i:`Put into the passive. Start with the words in bold.`,acc:[`The equipment will be installed tomorrow.`,`The equipment will be installed by technicians tomorrow.`,`The equipment will be installed by the technicians tomorrow.`,`The equipment will be installed tomorrow by technicians.`,`The equipment will be installed tomorrow by the technicians.`],e:`Futur → <i>will be</i> + participe passé. <i>equipment</i> est indénombrable : singulier. Les techniciens sont l'agent attendu : on peut les supprimer.`},
+   {p:`On a interdit les e-mails le week-end.`,i:`Translate into English.`,acc:[],e:`Le « on » français → passif. Sans date précise, résultat présent : present perfect (<i>have been banned</i>), mais le prétérit (<i>were banned</i>, une décision passée) et le présent (<i>are banned</i>, la règle en vigueur) sont acceptés. <i>emails</i> en général : pas d'article.`},
+   {p:`People can build <b>deep knowledge</b> over time.`,i:`Put into the passive. Start with the words in bold.`,acc:[`Deep knowledge can be built over time.`],e:`modal + <i>be</i> + participe passé (<i>built</i>, irrégulier). <i>people</i> est un agent vague : on le supprime.`}
+  ]
+}
+];
+/* variantes générées pour la phrase « On a interdit les e-mails le week-end » */
+(function(){ const acc=[]; ['Emails','E-mails','Work emails','Work e-mails'].forEach(s=>['have been banned','were banned','are banned'].forEach(v=>['at weekends','on weekends','at the weekend','on the weekend','during the weekend','at the weekends'].forEach(w=>acc.push(`${s} ${v} ${w}.`)))); G[2].tr[4].acc=acc; })();
+
+const THEME_TRAPS = [
+ [`Engineers are well paid.`,`The engineers are well paid.`,`Une <b>généralité</b> : pas d'article. Avec <i>the</i>, on parle d'ingénieurs précis.`,`Les ingénieurs sont bien payés.`],
+ [`She is an engineer.`,`She is engineer.`,`Devant un <b>métier</b> : <i>a / an</i>.`,`Elle est ingénieure.`],
+ [`some useful advice · hands-on experience · software`,`an useful advice · advices · softwares`,`<b>Indénombrables</b> : ni <i>a</i>, ni -s.`,`un conseil utile · l'expérience pratique · un logiciel`],
+ [`Why did you leave?`,`Why you left? · Why did you left?`,`Question au prétérit : <b>did + sujet + base verbale</b>.`,`Pourquoi es-tu parti ?`],
+ [`Who hired you?`,`Who did hire you?`,`Question <b>sur le sujet</b> : pas de <i>do / did</i>.`,`Qui t'a embauché ?`],
+ [`I wonder why he left. · Tell me where the server is.`,`I wonder why did he leave. · Tell me where is the server.`,`Question <b>indirecte</b> : ordre normal, sujet + verbe.`,`Je me demande pourquoi il est parti. · Dis-moi où se trouve le serveur.`],
+ [`A new tool was created yesterday.`,`One created a new tool yesterday. · A new tool has been created yesterday.`,`« On » → <b>passif</b>. Avec une date passée (<i>yesterday</i>) : prétérit, jamais present perfect.`,`On a créé un nouvel outil hier.`],
+ [`How long have you worked here?`,`Since when do you work here?`,`« depuis combien de temps » + action qui dure → <b>how long + present perfect</b>.`,`Depuis combien de temps travailles-tu ici ?`]
+];
+const CONNECT = [
+ [`Introduire`,`Nowadays, … (de nos jours) · Many people think that… (beaucoup pensent que) · The question is whether… (la question est de savoir si)`],
+ [`Ajouter`,`Firstly (premièrement) · Moreover / What's more (de plus) · In addition (en outre) · Also (aussi)`],
+ [`Illustrer`,`For instance / For example (par exemple) · such as (comme, tel que) · According to… (selon…)`],
+ [`Opposer, concéder`,`However (cependant) · On the other hand (d'un autre côté) · Although + sujet + verbe (bien que) · Despite + nom (malgré)`],
+ [`Conséquence`,`Therefore (donc) · As a result (par conséquent) · That's why (c'est pourquoi)`],
+ [`Conclure, donner son avis`,`To conclude / All in all (pour conclure, en somme) · In my opinion (à mon avis) · I am convinced that (je suis convaincu que)`]
+];
+const CHECK = [
+ `J'ai écrit au moins 150 mots.`,
+ `Mon introduction reformule la question.`,
+ `J'ai au moins deux arguments, chacun avec un exemple.`,
+ `J'ai une concession (<i>However, On the other hand, Although…</i>).`,
+ `Ma conclusion donne clairement mon avis.`,
+ `J'ai utilisé au moins 5 mots de la banque de vocabulaire.`,
+ `J'ai vérifié : les articles (généralité = Ø), le -s de la 3<sup>e</sup> personne, les questions (do / did), les passifs (be + participe passé).`,
+ `Aucun mot français, aucun calque (<i>a stage, to postulate, an advice</i>).`
+];
+function essay(){
+  const s = el(`<section><h2>Expression écrite</h2>
+  <div class="box"><p>Le jour du test : <b>un sujet d'argumentation, 150 mots minimum</b>, lié à ta spécialité. Ici, tu t'entraînes sur des sujets d'entraînement, avec une méthode, des connecteurs et une copie modèle.</p></div>
+  <h3>La méthode</h3>
+  <div class="box"><p><b>1. Introduction</b> (2 phrases) : reformule la question, annonce ta position ou le débat.</p>
+  <p><b>2. Premier argument</b> + un exemple précis (tiré des documents des Units 1 à 3, ou de ton expérience de stage ou d'apprentissage).</p>
+  <p><b>3. Deuxième argument</b>, ou l'autre point de vue (<b>concession</b>) + un exemple.</p>
+  <p><b>4. Conclusion</b> (1 ou 2 phrases) : ton avis, clairement.</p>
+  <p class="small">Un paragraphe par étape, avec une ligne sautée entre les paragraphes.</p></div>
+  <h3>Les connecteurs</h3></section>`);
+  const tb = el(`<table class="t"><tr><th>Pour…</th><th>Connecteurs</th></tr></table>`);
+  CONNECT.forEach(([a,b])=> tb.appendChild(el(`<table><tr><td><b>${a}</b></td><td>${b}</td></tr></table>`).querySelector('tr')));
+  s.appendChild(tb);
+  s.appendChild(el(`<div class="dist"><b class="h">⚠ À distinguer : although ou despite ?</b><br><span class="ex">Although AI is fast, it can be biased.</span> → <b>although + sujet + verbe</b> (bien que)<br><span class="ex">Despite the budget cuts, Meta is still working on the metaverse.</span> → <b>despite + groupe nominal</b> (malgré) : un nom, avec ou sans <i>the, a, my, its</i>…<br><span class="x">✗</span> <i>Despite AI is fast</i> : après <i>despite</i>, jamais de sujet + verbe.<br><span class="x">✗</span> <i>Despite of</i> : <i>of</i> n'existe pas après <i>despite</i>.</div>`));
+  s.appendChild(el(`<h3>Sujets d'entraînement</h3>`)); s.appendChild(el(`<div class="good">Le jour du test, tu auras <b>un autre sujet</b>, dans l'esprit de ces sujets d'entraînement : mêmes thèmes (Units 1 à 3), lien avec ta spécialité. Inutile d'apprendre une copie par cœur : entraîne-toi à argumenter.</div>`));
+  EE.subjects.forEach((x,k)=>{
+    const it = el(`<div class="item"><div class="small">${x.u}</div><div class="q">${k+1}. ${x.q}</div>
+    <div class="row"><button class="btn p">Voir des idées</button>${EE.model.i===k?'<button class="btn n">Voir la copie modèle</button>':''}</div><div class="fb"></div></div>`);
+    const [bi,bm] = it.querySelectorAll('.btn'), F = it.querySelector('.fb');
+    bi.onclick = ()=>{ F.innerHTML = `<p><b>Pour :</b></p><ul>${x.pro.map(p=>`<li>${p}</li>`).join('')}</ul><p><b>Contre :</b></p><ul>${x.con.map(p=>`<li>${p}</li>`).join('')}</ul><p><b>Mots utiles :</b> <i>${x.w}</i></p>`; };
+    if(bm) bm.onclick = ()=>{ const n = EE.model.text.trim().split(/\s+/).length; F.innerHTML = `<div class="good"><b>Copie modèle (${n} mots)</b>${EE.model.text.split(/\n\s*\n/).map(p=>`<p>${p}</p>`).join('')}<p class="small">Repère les connecteurs, les exemples précis et la concession. Ne l'apprends pas par cœur : le jour du test, le sujet sera différent.</p></div>`; };
+    s.appendChild(it);
+  });
+  s.appendChild(el(`<h3>À toi : écris, relis-toi, fais-toi corriger</h3>`));
+  const w = el(`<div class="item"><p class="q">1. Écris ton argumentation</p><label class="small">Choisis un sujet : <select id="eeS" style="font-size:1rem;padding:4px;max-width:100%">${EE.subjects.map((x,k)=>`<option value="${k}">${k+1}. ${x.q}</option>`).join('')}</select></label>
+  <textarea id="eeT" style="min-height:240px;margin-top:8px" spellcheck="false" autocapitalize="sentences"></textarea>
+  <p id="eeN" class="verdict n">0 mot · objectif : 150 minimum</p>
+  <p class="small">Ton brouillon est gardé dans ce navigateur, même si tu changes d'onglet. Il n'est envoyé nulle part.</p></div>`);
+  s.appendChild(w);
+  const cl = el(`<div class="item"><p class="q">2. Relis-toi avec la check-list</p></div>`);
+  CHECK.forEach((c,k)=> cl.appendChild(el(`<label style="display:block;margin:6px 0"><input type="checkbox" class="eeC"> ${c}</label>`)));
+  s.appendChild(cl);
+  const ai = el(`<div class="item"><p class="q">3. Fais-toi corriger par une IA</p>
+  <p class="small">Le bouton s'active quand ton texte fait au moins 150 mots et que toutes les cases de la check-list sont cochées.</p>
+  <div class="row"><button class="btn p" id="eeP" disabled style="opacity:.5">🤖 Préparer ma demande de correction</button></div>
+  <p id="eeW" class="small"></p><div id="eeO"></div></div>`);
+  s.appendChild(ai);
+  M.appendChild(s);
+  const KEY = SEC.key+'_ee';
+  const T = $('#eeT'), N = $('#eeN'), S = $('#eeS'), P = $('#eeP'), W = $('#eeW'), O = $('#eeO');
+  try{ const d = JSON.parse(localStorage.getItem(KEY)||'null'); if(d){ S.value = d.s; T.value = d.t; (d.c||[]).forEach((v,i)=>{ const c=document.querySelectorAll('.eeC')[i]; if(c) c.checked=v; }); } }catch(e){}
+  const count = ()=> (T.value.trim().match(/[A-Za-zÀ-ÿ0-9'’-]+/g)||[]).length;
+  const upd = ()=>{
+    const n = count(); N.textContent = `${n} mot${n>1?'s':''} · objectif : 150 minimum`; N.className = 'verdict ' + (n>=150?'y':'n');
+    const left = [...document.querySelectorAll('.eeC')].filter(c=>!c.checked).length;
+    const miss = []; if(n<150) miss.push(`il te manque ${150-n} mot${150-n>1?'s':''}`); if(left) miss.push(`${left} case${left>1?'s':''} de la check-list ${left>1?'ne sont pas cochées':'n’est pas cochée'}`);
+    P.disabled = miss.length>0; P.style.opacity = miss.length? .5 : 1;
+    W.innerHTML = miss.length ? `Pas encore : ${miss.join(' et ')}.` : `<span class="v">✓ Prêt !</span>`;
+    try{ localStorage.setItem(KEY, JSON.stringify({s:S.value, t:T.value, c:[...document.querySelectorAll('.eeC')].map(c=>c.checked)})); }catch(e){}
+  };
+  T.addEventListener('input', upd); S.addEventListener('change', upd);
+  document.querySelectorAll('.eeC').forEach(c=> c.addEventListener('change', upd));
+  upd();
+  P.onclick = ()=>{
+    const subj = EE.subjects[+S.value].q;
+    const prompt = `Tu es professeur d'anglais en BTS. Voici mon argumentation d'entraînement (niveau visé : B1-B2, 150 mots minimum) sur le sujet : « ${subj} ».
+
+1. Structure : dis-moi si j'ai une introduction qui reformule la question, deux arguments avec chacun un exemple, une concession et une conclusion qui donne mon avis. Dis-moi simplement ce qui manque.
+2. Langue : relève mes erreurs de grammaire, de syntaxe et de vocabulaire. Pour chacune, donne ma phrase, la correction et une explication courte en français. Vérifie en particulier les articles, le -s de la 3e personne, les questions (do / did) et le passif (be + participe passé).
+3. Ne réécris pas mon texte et ne me donne pas de nouvelle copie complète : je veux corriger moi-même.
+4. Termine par deux conseils concrets pour progresser.
+
+Mon texte :
+${T.value.trim()}`;
+    O.innerHTML = `<p class="small">Copie cette demande, puis colle-la dans l'IA de ton choix.</p><textarea id="eeQ" readonly style="min-height:220px;font-size:.9rem"></textarea>
+    <div class="row"><button class="btn g" id="eeK">📋 Copier la demande</button></div>
+    <div class="good"><p>⚠ <b>L'IA peut se tromper</b> : si une correction te semble bizarre, vérifie dans les onglets de grammaire ou demande à ton prof.</p>
+    <p>✍️ <b>Le jour du test, pas d'IA</b> : c'est toi qui écris. Ne te contente pas de lire la correction : <b><u>recopie tes phrases corrigées</u></b> dans ton cahier, pour une meilleure assimilation.</p></div>`;
+    const Q = $('#eeQ'); Q.value = prompt;
+    $('#eeK').onclick = ()=>{
+      const done = ()=> toast('Demande copiée : colle-la dans l’IA de ton choix.');
+      const fallback = ()=>{ Q.focus(); Q.select(); try{ document.execCommand('copy') ? done() : toast('Sélectionne le texte et copie-le à la main.'); }catch(e){ toast('Sélectionne le texte et copie-le à la main.'); } };
+      try{ navigator.clipboard ? navigator.clipboard.writeText(prompt).then(done, fallback) : fallback(); }catch(e){ fallback(); }
+    };
+    O.scrollIntoView({behavior:'smooth', block:'start'});
+  };
+}
+
+const SEC = {code:'MGTMN', full:'BTS MGTMN', group:'Spécialité MGTMN : géomètre-topographe et modélisation', key:'u13mgtmn'};
+const VOC_SEC = [
+ [3,`un(e) géomètre(-topographe)`,`a surveyor`,[`a land surveyor`],`/səˈveɪə/`],
+ [3,`un relevé topographique`,`a land survey`,[`a topographic survey`,`a topographical survey`,`a survey`],`le verbe : <i>to survey</i> (relever, faire un relevé).`],
+ [3,`une station totale`,`a total station`,[],``],
+ [3,`un récepteur GNSS`,`a GNSS receiver`,[`a GPS receiver`],``],
+ [3,`un drone`,`a drone`,[],``],
+ [3,`un scanner laser`,`a laser scanner`,[],``],
+ [3,`un nuage de points`,`a point cloud`,[],``],
+ [3,`une maquette 3D, un modèle 3D`,`a 3D model`,[],``],
+ [3,`le BIM (modélisation des données du bâtiment)`,`BIM`,[`building information modelling`,`building information modeling`],``],
+ [3,`un chantier`,`a building site`,[`a construction site`],``],
+ [3,`une parcelle (de terrain)`,`a plot of land`,[`a plot`],``],
+ [3,`une limite de propriété`,`a boundary`,[`a property line`,`a property boundary`],``],
+ [3,`implanter (un ouvrage sur le terrain)`,`to stake out`,[`to set out`],``],
+ [3,`la précision`,`accuracy`,[`precision`],`l'adjectif : <i>accurate</i> (précis).`],
+ [3,`un SIG (système d'information géographique)`,`GIS`,[`a GIS`,`a geographic information system`,`a geographical information system`],``]
+];
+const TRAPS_SEC = [
+ [[`a geometer`,`<i>a geometer</i> = un spécialiste de géométrie (mathématicien) : faux ami.`],[`a topograph`,`n'existe pas comme nom de métier.`]],
+ [[`a topographic raise`,`calque : <i>to raise</i> = lever, soulever.`],[`a land surway`,`orthographe : <i>survey</i>.`]],
+ [[`a total stop`,`<i>a stop</i> = un arrêt : calque de « station » au sens de gare.`],[`an overall station`,`calque : le terme technique est <i>total station</i>.`]],
+ [[`a GNSS recipient`,`<i>a recipient</i> = un destinataire : faux ami.`],[`a GNSS receptor`,`<i>a receptor</i> = un récepteur biologique (médecine).`]],
+ [[`a droon`,`orthographe : <i>drone</i>.`],[`a dron`,`orthographe : <i>drone</i>, avec un e.`]],
+ [[`a scanner laser`,`ordre français : en anglais, <i>laser</i> se place devant.`],[`a laser scan`,`<i>a laser scan</i> = un balayage laser (le résultat), pas l'appareil.`]],
+ [[`a cloud of points`,`calque : l'anglais forme un nom composé, <i>point cloud</i>.`],[`a points cloud`,`nom composé : le premier nom reste au singulier.`]],
+ [[`a 3D maquette`,`mot français : en anglais, <i>a model</i>.`],[`a 3D mockup`,`<i>a mock-up</i> = une maquette de démonstration, un prototype grandeur nature.`]],
+ [[`the BIMs`,`sigle indénombrable : pas de -s.`],[`a BIM`,`pour la démarche, pas d'article : <i>BIM</i>.`]],
+ [[`a chantier`,`mot français : n'existe pas en anglais.`],[`a building sight`,`<i>a sight</i> = une vue, un spectacle : homophone de <i>site</i>.`]],
+ [[`a parcel of land`,`<i>a parcel</i> = un colis, le plus souvent : le terme courant est <i>a plot of land</i>.`],[`a plot of earth`,`<i>earth</i> = la terre (matière, planète) : on dit <i>a plot of land</i>.`]],
+ [[`a limit of property`,`calque mot à mot.`],[`a boundry`,`orthographe : <i>boundary</i>.`]],
+ [[`to implant`,`<i>to implant</i> = implanter (médecine, idée) : faux ami.`],[`to stick out`,`<i>to stick out</i> = dépasser, ressortir.`]],
+ [[`accurateness`,`n'existe pas en anglais courant : <i>accuracy</i>.`],[`exactness`,`rare : on dit <i>accuracy</i> pour la précision d'une mesure.`]],
+ [[`a SIG`,`sigle français : en anglais, <i>GIS</i>.`],[`a GPS`,`<i>a GPS</i> = un appareil de navigation : ce n'est pas un système d'information.`]]
+];
+const THEME = [
+ {fr:`Les géomètres travaillent souvent en extérieur.`,m:`Surveyors often work outdoors.`,alt:[`Surveyors often work outside.`],
+  k:[{l:`généralité : <i>Surveyors</i>, sans <i>the</i>`,re:`^surveyors\\b`},{l:`adverbe de fréquence avant le verbe : <i>often work</i>`,a:[`often work`]},{l:`<i>outdoors / outside</i>`,a:[`outdoors`,`outside`]}]},
+ {fr:`Ma sœur est géomètre et elle travaille sur des chantiers.`,m:`My sister is a surveyor and she works on building sites.`,alt:[`… and she works on construction sites.`],
+  k:[{l:`métier : <i>a surveyor</i>`,a:[`a surveyor`]},{l:`<i>she works</i> (3<sup>e</sup> personne : -s)`,a:[`she works`]},{l:`<i>on building / construction sites</i>`,re:`\\bon (building|construction) sites\\b`}]},
+ {fr:`Mon tuteur m'a donné un conseil utile sur le BIM.`,m:`My tutor gave me a useful piece of advice on BIM.`,alt:[`My tutor gave me some useful advice about BIM.`],
+  k:[{l:`<i>advice</i> indénombrable : <i>a piece of advice / some advice</i>`,re:`\\b(a useful piece of advice|a piece of useful advice|some useful advice|useful advice)\\b`},{l:`<i>BIM</i> sans article`,re:`\\b(on|about) bim\\b`}]},
+ {fr:`La plupart des géomètres utilisent une station totale.`,m:`Most surveyors use a total station.`,alt:[],
+  k:[{l:`<i>Most surveyors</i> (ni <i>the most</i>, ni <i>most of</i>)`,re:`^most surveyors\\b`},{l:`<i>use</i> sans -s (sujet pluriel)`,re:`\\bsurveyors use\\b`},{l:`<i>a total station</i>`,a:[`a total station`]}]},
+ {fr:`Les drones font gagner du temps.`,m:`Drones save time.`,alt:[`Drones save a lot of time.`],
+  k:[{l:`généralité : <i>Drones</i>, sans <i>the</i>`,re:`^drones\\b`},{l:`<i>save time</i> (<i>time</i> sans article)`,re:`\\bsave (a lot of )?time\\b`}]},
+ {fr:`Il faut une heure pour relever la parcelle.`,m:`It takes an hour to survey the plot of land.`,alt:[`It takes one hour to survey the plot.`],
+  k:[{l:`<i>an hour</i> (h muet)`,a:[`an hour`,`one hour`]},{l:`<i>It takes</i> … <i>to survey</i>`,re:`^it takes .* to survey\\b`},{l:`<i>the plot (of land)</i>`,a:[`the plot`]}]},
+ {fr:`Les erreurs de mesure coûtent cher aux entreprises.`,m:`Measurement errors are costly for companies.`,alt:[`Measurement errors cost companies a lot of money.`,`Measurement errors are expensive for companies.`],
+  k:[{l:`nom composé, sans <i>the</i> : <i>Measurement errors</i>`,re:`^measurement (errors|mistakes)\\b`},{l:`<i>companies</i>, sans <i>the</i>`,re:`\\bcompanies\\b`,not:`the companies`}]},
+ {fr:`Il a trouvé un apprentissage dans une entreprise européenne.`,m:`He found an apprenticeship in a European company.`,alt:[`He found an apprenticeship with a European firm.`],
+  k:[{l:`<i>an apprenticeship</i> (son voyelle)`,a:[`an apprenticeship`]},{l:`<i>a European company</i> (son /j/)`,a:[`a european company`,`a european firm`]},{l:`prétérit irrégulier : <i>found</i>`,a:[`found`]}]},
+ {fr:`La précision est essentielle dans ce métier.`,m:`Accuracy is essential in this job.`,alt:[`Accuracy is crucial in this profession.`],
+  k:[{l:`généralité : <i>Accuracy</i>, sans <i>the</i>`,re:`^(accuracy|precision)\\b`},{l:`<i>essential / crucial / vital</i>`,a:[`essential`,`crucial`,`vital`]}]},
+ {fr:`Le travail de terrain est souvent difficile en hiver.`,m:`Fieldwork is often hard in winter.`,alt:[`Field work is often difficult in winter.`],
+  k:[{l:`<i>Fieldwork</i> : indénombrable, sans <i>the</i>`,re:`^field ?work is\\b`},{l:`<i>in winter</i>`,a:[`in winter`,`in the winter`]}]},
+ {fr:`Depuis combien de temps utilisez-vous cette station totale ?`,m:`How long have you used this total station?`,alt:[`How long have you been using this total station?`],
+  k:[{l:`<i>How long</i> (≠ <i>Since when</i>)`,re:`^how long\\b`},{l:`present perfect : <i>have you used / have you been using</i>`,re:`\\bhave you (been using|used)\\b`},{l:`<i>this total station</i>`,a:[`this total station`]}]},
+ {fr:`Pourquoi avez-vous choisi ce métier ?`,m:`Why did you choose this job?`,alt:[`Why did you choose this profession?`,`Why did you choose this career?`],
+  k:[{l:`<i>did</i> + sujet`,re:`^why did you\\b`},{l:`base verbale après <i>did</i> : <i>choose</i> (pas <i>chose</i>)`,re:`\\bdid you choose\\b`}]},
+ {fr:`Qui a relevé ce terrain ?`,m:`Who surveyed this plot of land?`,alt:[`Who surveyed this land?`,`Who surveyed this site?`],
+  k:[{l:`question sur le sujet : pas de <i>did</i>`,re:`^who surveyed\\b`},{l:`<i>this plot / land / site</i>`,re:`\\bthis (plot|land|site)\\b`}]},
+ {fr:`Combien de points avez-vous mesurés ?`,m:`How many points did you measure?`,alt:[`How many points have you measured?`],
+  k:[{l:`<i>How many</i> + pluriel`,re:`^how many points\\b`},{l:`<i>did you measure / have you measured</i>`,re:`\\b(did you measure|have you measured)\\b`}]},
+ {fr:`Est-ce que votre entreprise a un drone ?`,m:`Does your company have a drone?`,alt:[`Does your firm have a drone?`],
+  k:[{l:`<i>Does</i> + sujet`,re:`^does your (company|firm)\\b`},{l:`<i>have</i> après <i>does</i> (pas <i>has</i>)`,re:`\\b(company|firm) have\\b`},{l:`<i>a drone</i>`,a:[`a drone`]}]},
+ {fr:`Je me demande pourquoi le récepteur GNSS ne fonctionne pas.`,m:`I wonder why the GNSS receiver doesn't work.`,alt:[`I wonder why the GNSS receiver isn't working.`],
+  k:[{l:`<i>I wonder why</i>`,re:`^i wonder why\\b`},{l:`question indirecte : <i>the GNSS receiver</i> + verbe, sans inversion`,re:`\\bwhy the (gnss|gps) receiver (doesn't|does not|isn't|is not)\\b`}]},
+ {fr:`À quelle fréquence allez-vous sur les chantiers ?`,m:`How often do you go to building sites?`,alt:[`How often do you go to construction sites?`,`How often do you go on site?`],
+  k:[{l:`<i>How often</i>`,re:`^how often\\b`},{l:`<i>do you</i> + base verbale`,re:`\\bdo you go\\b`}]},
+ {fr:`Pouvez-vous me dire où se trouve la limite de propriété ?`,m:`Can you tell me where the boundary is?`,alt:[`Could you tell me where the property line is?`],
+  k:[{l:`<i>Can / Could you tell me</i>`,re:`^(can|could) you tell me\\b`},{l:`question indirecte : <i>where the boundary is</i> (pas d'inversion)`,re:`\\bwhere the (boundary|property line|property boundary) is\\b`}]},
+ {fr:`Quel est votre plus grand point faible ?`,m:`What is your greatest weakness?`,alt:[`What's your biggest weakness?`],
+  k:[{l:`<i>What is your</i>`,re:`^what('s| is) your\\b`},{l:`<i>greatest / biggest weakness</i>`,re:`\\b(greatest|biggest|main) weakness\\b`}]},
+ {fr:`Avez-vous déjà utilisé un scanner laser ?`,m:`Have you ever used a laser scanner?`,alt:[],
+  k:[{l:`<i>Have you ever</i> (expérience)`,re:`^have you (ever|already)\\b`},{l:`participe passé : <i>used</i>`,a:[`used`]},{l:`ordre anglais : <i>a laser scanner</i>`,a:[`a laser scanner`]}]},
+ {fr:`La parcelle a été relevée hier.`,m:`The plot was surveyed yesterday.`,alt:[`The plot of land was surveyed yesterday.`],
+  k:[{l:`<i>yesterday</i> → prétérit : <i>was surveyed</i> (pas <i>has been</i>)`,a:[`was surveyed`]},{l:`<i>The plot (of land)</i>`,a:[`the plot`]}]},
+ {fr:`Les mesures sont vérifiées chaque soir.`,m:`The measurements are checked every evening.`,alt:[`Measurements are checked every evening.`],
+  k:[{l:`passif présent : <i>are checked</i>`,re:`\\bare (checked|verified)\\b`},{l:`<i>every evening</i>`,a:[`every evening`,`every night`]}]},
+ {fr:`Des milliers de points ont été mesurés par le scanner.`,m:`Thousands of points have been measured by the scanner.`,alt:[`Thousands of points were measured by the scanner.`],
+  k:[{l:`<i>Thousands of points</i>`,re:`^thousands of points\\b`},{l:`passif : <i>have been / were measured</i>`,re:`\\b(have been|were) measured\\b`},{l:`agent : <i>by the scanner</i>`,re:`\\bby the (laser )?scanner\\b`}]},
+ {fr:`La maquette 3D est en train d'être modifiée.`,m:`The 3D model is being modified.`,alt:[`The 3D model is being updated.`,`The 3D model is being changed.`],
+  k:[{l:`<i>The 3D model</i>`,a:[`the 3d model`]},{l:`<i>is being</i> + participe passé`,re:`\\bis being (modified|updated|changed)\\b`}]},
+ {fr:`De nouveaux apprentis seront embauchés l'an prochain.`,m:`New apprentices will be hired next year.`,alt:[`New apprentices will be recruited next year.`],
+  k:[{l:`futur passif : <i>will be hired / recruited</i>`,re:`\\bwill be (hired|recruited|employed|taken on)\\b`},{l:`<i>next year</i>, sans <i>the</i>`,re:`\\bnext year\\b`,not:`the next year`}]},
+ {fr:`Les drones sont interdits au-dessus de cette zone.`,m:`Drones are banned over this area.`,alt:[`Drones are forbidden above this area.`],
+  k:[{l:`généralité : <i>Drones</i>, sans <i>the</i>`,re:`^drones\\b`},{l:`passif : <i>are banned / forbidden</i>`,re:`\\bare (banned|forbidden|prohibited)\\b`},{l:`<i>over / above this area</i>`,re:`\\b(over|above) this (area|zone)\\b`}]},
+ {fr:`Le bâtiment a été modélisé par un bureau d'études.`,m:`The building was modelled by a design office.`,alt:[`The building has been modeled by an engineering firm.`],
+  k:[{l:`passif : <i>was / has been modelled</i>`,re:`\\b(was|has been) modell?ed\\b`},{l:`agent introduit par <i>by</i>`,re:`\\bby an? (design office|engineering firm|engineering office|design firm)\\b`}]},
+ {fr:`Les instruments doivent être calibrés chaque mois.`,m:`Instruments must be calibrated every month.`,alt:[`The instruments have to be calibrated every month.`],
+  k:[{l:`modal + <i>be</i> + participe passé`,re:`\\b(must|have to|should) be calibrated\\b`},{l:`<i>every month</i>`,a:[`every month`]}]},
+ {fr:`On m'a proposé un poste dans un cabinet de géomètre.`,m:`I was offered a job in a surveying firm.`,alt:[`I was offered a position with a surveying company.`],
+  k:[{l:`<b>Défi</b> : le sujet du passif est la personne : <i>I was offered</i>`,re:`^i was offered\\b`},{l:`<i>a job / a position</i>`,re:`\\ba (job|position)\\b`},{l:`nom composé : <i>a surveying firm</i>`,re:`\\ba (surveying|surveyor's|surveyors') (firm|company|office)\\b`}]},
+ {fr:`Ce nuage de points a été créé avec un scanner laser.`,m:`This point cloud was created with a laser scanner.`,alt:[`This point cloud has been created with a laser scanner.`],
+  k:[{l:`nom composé : <i>This point cloud</i>`,re:`^this point cloud\\b`},{l:`passif : <i>was / has been created</i>`,re:`\\b(was|has been) (created|generated|produced|made)\\b`},{l:`<i>a laser scanner</i>`,a:[`a laser scanner`]}]}
+];
+const EE = {
+ subjects:[
+  {u:'Unit 1',q:`Can a surveyor work from home?`,pro:[`data processing, 3D modelling and drawing plans can be done remotely`,`working from home avoids long commutes to the office`,`cloud software lets the team share point clouds and models`],con:[`fieldwork is the heart of the job: you must go to the building site`,`clients and neighbours want to meet a real person on site`,`young surveyors learn faster with co-workers next to them`],w:`to work remotely · to commute · fieldwork · a building site · a 3D model · a co-worker`},
+  {u:'Unit 1',q:`Should companies respect the right to disconnect, even when building sites need answers fast?`,pro:[`everyone needs a work-life balance: emails at 11 p.m. cause stress`,`tired employees make mistakes, and measurement errors are costly`,`some companies ban emails at night and at weekends and stay productive`],con:[`a building site cannot always wait until Monday`,`a quick answer can avoid an expensive delay`,`self-employed surveyors decide their own hours`],w:`the right to disconnect · work-life balance · to ban · to unplug · an emergency · to hinder`},
+  {u:'Unit 2',q:`Should firms recruit apprentices on skills rather than on diplomas?`,pro:[`hands-on experience is an asset on a building site`,`apprenticeships give a chance to people from different backgrounds`,`transferable skills (teamwork, accuracy) matter as much as theory`],con:[`surveying requires maths and legal knowledge: a diploma proves it`,`a degree opens doors for career prospects`,`skills are harder to assess than diplomas`],w:`an apprenticeship · hands-on experience · transferable skills · a degree · to hire · an asset`},
+  {u:'Unit 3',q:`Will drones and laser scanners replace surveyors in the field?`,pro:[`drones are faster and safer in dangerous areas`,`laser scanners create millions of points in minutes`,`some measurements no longer need a person on site`],con:[`someone has to plan the survey and check the accuracy`,`boundaries have legal consequences: a drone cannot sign a document`,`the job is changing, not disappearing`],w:`a drone · a laser scanner · a point cloud · accuracy · a boundary · to survey`}
+ ],
+ model:{i:3,text:`Will drones and laser scanners replace surveyors in the field? These tools are spreading fast on building sites, and some people fear that surveyors will soon be jobless.
+
+On the one hand, drones are faster and safer. A plot of land that used to take a whole day to survey can now be scanned in an hour, and dangerous areas can be measured from a distance. What's more, laser scanners create point clouds with millions of points, which are then turned into accurate 3D models.
+
+On the other hand, these tools do not think. Someone has to plan the survey, check the accuracy of the data and explain the results to the client. Boundaries also have legal consequences: a drone cannot sign a document or talk to the neighbours.
+
+All in all, I am convinced that drones will not replace surveyors. They will change the job: surveyors will spend less time in the field and more time processing data. Both hands-on skills and digital skills will be needed.`}
+};
+
+const GROUPS = ['Unit 1 · 21st Century Workplaces','Unit 2 · Recruiting Talent','Unit 3 · Working in a Digital World', SEC.group];
+const VOC = VOC_TC.concat(VOC_SEC).map(([g,fr,en,alt,note],i)=>({i,g,fr,en,alt,note}));
+const TRAPS = TRAPS_TC.concat(TRAPS_SEC);
+const NTC = VOC_TC.length;
+
+/* ===================== OUTILS ===================== */
+const $ = s => document.querySelector(s);
+const el = h => { const d=document.createElement('div'); d.innerHTML=h.trim(); return d.firstElementChild; };
+const norm = s => (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/œ/g,'oe').replace(/[’‘`´]/g,"'").replace(/[-‐–—]/g,' ').replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
+const stripTo = s => s.replace(/^to /,'');
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const mk = (ok) => ok ? '<span class="v">✓</span>' : '<span class="x">✗</span>';
+function vocGrade(ans, w){
+  const a = norm(ans); if(!a) return {pts:0};
+  const cs=[w.en, ...w.alt].map(norm);
+  if(cs.includes(a)) return {pts:1};
+  for(const n of cs){
+    if(/^to /.test(n) && a===n.replace(/^to /,'')) return {pts:0.5, why:'to'};
+    if(/^(a|an|the) /.test(n) && a===n.replace(/^(a|an|the) /,'')) return {pts:0.5, why:'art'};
+  }
+  return {pts:0};
+}
+function vocOk(ans, w){ return vocGrade(ans,w).pts===1; }
+function trOk(ans, acc){ const a=norm(ans); return acc.some(x=>norm(x)===a); }
+function toast(t){ const d=$('#toast'); d.textContent=t; d.style.display='block'; clearTimeout(d._t); d._t=setTimeout(()=>d.style.display='none',3500); }
+
+/* ===================== SON ===================== */
+const TTS = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance!=='undefined';
+let VOICE = null, VOICES_N = 0;
+function pickVoice(){
+  if(!TTS) return;
+  const vs = speechSynthesis.getVoices(); VOICES_N = vs.length;
+  VOICE = vs.find(v=>/^en[-_]GB/i.test(v.lang)) || vs.find(v=>/^en/i.test(v.lang)) || null;
+  document.querySelectorAll('.status.snd').forEach(s=>s.innerHTML=soundStatus());
+}
+if(TTS){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function soundStatus(){
+  if(!TTS) return `🔇 Ton navigateur ne peut pas lire les mots à voix haute. <a href="#" onclick="openHelp('sound');return false">Pourquoi ?</a>`;
+  if(VOICE) return `🔊 Son disponible (voix : ${VOICE.name}). Appuie sur 🔊 à côté d'un mot pour l'entendre.`;
+  if(VOICES_N>0) return `🔇 Aucune voix anglaise trouvée sur cet appareil. <a href="#" onclick="openHelp('sound');return false">Comment en installer une ?</a>`;
+  return `🔊 Appuie sur 🔊 à côté d'un mot pour l'entendre. <a href="#" onclick="openHelp('sound');return false">Je n'entends rien ?</a>`;
+}
+function say(i){
+  if(!TTS){ openHelp('sound'); return; }
+  if(!VOICE) pickVoice();
+  if(!VOICE && VOICES_N>0){ toast('Aucune voix anglaise sur cet appareil : voir l’aide.'); openHelp('sound'); return; }
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(VOC[i].en);
+    if(VOICE){ u.voice = VOICE; u.lang = VOICE.lang; } else u.lang = 'en-GB';
+    u.rate = 0.9; speechSynthesis.speak(u);
+  }catch(e){ openHelp('sound'); }
+}
+const sayBtn = i => `<button class="say" title="Écouter" onclick="event.stopPropagation();say(${i})">🔊</button>`;
+
+/* ===================== AIDE ===================== */
+const HELP = {
+open:`<h3>Je n'arrive pas à ouvrir la page (ou les boutons ne réagissent pas)</h3><p style="background:#e8f1f8;border-left:4px solid #2E6F9E;padding:8px 10px;border-radius:6px"><b>✅ Le plus simple : ouvre le lien en ligne</b> dans le navigateur de ton téléphone ou de ton ordinateur :<br><a href="https://myteacherismagic.github.io/awa/bts/mgtmn/u1-3-test.html" target="_blank" rel="noopener" style="word-break:break-all">https://myteacherismagic.github.io/awa/bts/mgtmn/u1-3-test.html</a></p><p><b>Tu as reçu le fichier lui-même ?</b> Alors :</p>
+<ul>
+<li><b>Sur smartphone, évite l'aperçu de l'appli Pronote ou ENT.</b> Il affiche souvent la page mais bloque les boutons et le son. Il faut l'ouvrir dans un vrai navigateur.</li>
+<li><b>iPhone :</b> ouvre l'ENT ou Pronote <b>dans Safari</b> (et non dans l'appli), puis touche le fichier : il s'ouvre dans un onglet Safari. L'aperçu de l'appli <i>Fichiers</i> affiche la page mais ne fait pas fonctionner les boutons.</li>
+<li><b>Android :</b> télécharge le fichier, puis dans l'appli <i>Fichiers</i>, fais un appui long sur le fichier → <i>Ouvrir avec</i> → <b>Chrome</b> (ou Firefox).</li>
+<li><b>En dernier recours, et c'est la solution la plus sûre : ton ordinateur</b> (PC ou Mac). Télécharge le fichier et double-clique dessus : il s'ouvre dans Chrome, Edge, Firefox ou Safari.</li>
+</ul>`,
+sound:`<h3>Je n'entends rien</h3>
+<p>Le son ne vient pas d'internet : c'est <b>la voix de synthèse de ton appareil</b> qui lit le mot. Il faut donc qu'une <b>voix anglaise</b> y soit installée.</p>
+<ul>
+<li><b>Vérifie d'abord le volume.</b> Sur iPhone, <b>désactive le mode silencieux</b> : il coupe aussi cette voix.</li>
+<li><b>iPhone / iPad :</b> Réglages → Accessibilité → Contenu énoncé → Voix → Anglais : télécharge une voix.</li>
+<li><b>Android :</b> Paramètres → cherche « Synthèse vocale » → moteur Google → Installer les données vocales → English (UK ou US).</li>
+<li><b>Windows :</b> Paramètres → Heure et langue → Voix (ou Langue et région) → ajoute une voix English (United Kingdom).</li>
+<li><b>Mac :</b> Réglages Système → Accessibilité → Contenu énoncé → Voix du système → Gérer les voix → English.</li>
+<li>Sur ordinateur, <b>Chrome et Edge</b> proposent souvent déjà des voix anglaises : c'est le plus simple.</li>
+<li>Si la page est ouverte dans l'aperçu d'une appli (Pronote, ENT, Fichiers), le son est souvent bloqué : ouvre-la dans un navigateur (voir « Je n'arrive pas à ouvrir la page »).</li>
+</ul>
+<p class="small">Les chemins des menus peuvent varier selon le modèle. Et si rien ne marche, ce n'est pas grave : tout le reste de la page fonctionne. Lis les mots à voix haute toi-même !</p>`
+};
+function openHelp(k){
+  $('#modalIn').innerHTML = HELP[k] + `<div class="row"><button class="btn" onclick="openHelp('${k==='sound'?'open':'sound'}')">${k==='sound'?'Je n’arrive pas à ouvrir la page':'Je n’entends rien'}</button><button class="btn n" onclick="closeHelp()">Fermer</button></div>`;
+  $('#modal').classList.add('on');
+}
+function closeHelp(){ $('#modal').classList.remove('on'); }
+$('#modal').addEventListener('click', e=>{ if(e.target.id==='modal') closeHelp(); });
+const helpBtns = `<div class="helpbtns"><button class="btn" onclick="openHelp('sound')">🔇 Je n'entends rien, pourquoi ?</button><button class="btn" onclick="openHelp('open')">📵 Je n'arrive pas à ouvrir la page, pourquoi ?</button></div>`;
+
+/* ===================== ONGLETS ===================== */
+const TABS = [['intro','Mode d’emploi'], ...G.map(g=>[g.id,g.t]), ['voc','Vocabulaire'], ['theme','Thème'], ['ee','Expression écrite']];
+const T = $('#tabs'), M = $('#main');
+TABS.forEach(([id,label])=>{ const b=el(`<button data-id="${id}">${label}</button>`); b.onclick=()=>show(id); T.appendChild(b); });
+function show(id){
+  [...T.children].forEach(b=>b.classList.toggle('on', b.dataset.id===id));
+  M.innerHTML='';
+  if(TTS) speechSynthesis.cancel();
+  if(id==='intro') intro(); else if(id==='voc') vocab(); else if(id==='theme') theme(); else if(id==='ee') essay(); else grammar(G.find(g=>g.id===id));
+  window.scrollTo(0,0);
+}
+
+function intro(){
+  M.appendChild(el(`<section><h2>Comment s'entraîner</h2>
+  <div class="box"><p>Cette page couvre les <b>Units 1 à 3</b> du manuel : <i>21st Century Workplaces</i>, <i>Recruiting Talent</i> et <i>Working in a Digital World</i>. Elle est préparée pour le <b>BTS MGTMN</b>. Le test comporte <b>quatre parties, chacune notée sur 20</b> :</p>
+  <p>• <b>Grammaire</b> : les articles, poser des questions, la voix passive ;</p>
+  <p>• <b>Vocabulaire</b> : 20 expressions à traduire du <b>français vers l'anglais</b>, choisies parmi les ${NTC} mots des Units 1 à 3 ;</p>
+  <p>• <b>Thème</b> : des phrases courtes à traduire en anglais, liées à ta spécialité ;</p>
+  <p>• <b>Expression écrite</b> : un sujet d'argumentation, <b>150 mots minimum</b>.</p></div>
+  <div class="good"><b>Tu n'as pas vu tous les documents en classe ?</b> Pas de panique : cette page t'explique tout, et tu peux recommencer autant de fois que tu veux. Les mots de la banque « ${SEC.group} » ne sont pas interrogés en vocabulaire, mais ils servent dans le thème et l'expression écrite.</div>
+  <h3>Méthode</h3>
+  <p>1. Pour chaque point de grammaire, lis la règle et surtout la rubrique <b>« Ceci plutôt que cela »</b> : elle explique pourquoi une forme fonctionne et pas l'autre.</p>
+  <p>2. Fais les <b>QCM</b> : chaque réponse, juste ou fausse, est expliquée. Puis les <b>transformations</b> : écris ta phrase, vérifie, compare avec le modèle.</p>
+  <p>3. En <b>vocabulaire</b>, avance à ton rythme : <b>Découvrir</b> (tu lis et tu écoutes), <b>Mémoriser</b> (cartes à retourner), puis, si tu veux, un <b>QCM</b> plein de pièges, et enfin le <b>test blanc</b>, le seul moment où tu écris.</p>
+  <p>4. Entraîne-toi au <b>thème</b> : traduis, vérifie les points clés, puis regarde le modèle.</p>
+  <p>5. Termine par l'<b>expression écrite</b> : la méthode, les connecteurs, des sujets d'entraînement, une copie modèle et un compteur de mots.</p>
+  <h3>Un problème ?</h3>
+  <p class="small">La page fonctionne sans connexion internet, de préférence dans un navigateur (Safari, Chrome, Edge, Firefox).</p>
+  ${helpBtns}</section>`));
+}
+
+/* ===================== GRAMMAIRE ===================== */
+function grammar(g){
+  const s = el(`<section><h2>${g.t}</h2></section>`);
+  if(g.obs){ const o = el(`<div><h3>Observe</h3><div class="box"><p class="ex" style="font-size:1.05rem">${g.obs.ex}</p><p class="small"><i>${g.obs.fr}</i></p><p><b>${g.obs.q}</b></p><div class="row"><button class="btn p">Voir la réponse</button></div><div class="fb"></div></div></div>`);
+    o.querySelector('.btn').onclick = function(){ o.querySelector('.fb').innerHTML = `<p>${g.obs.a}</p>`; this.style.display='none'; }; s.appendChild(o); }
+  s.appendChild(el(`<h3>La règle</h3>`)); s.appendChild(el(`<div class="box">${g.rule}</div>`)); s.appendChild(el(`<h3>Ceci plutôt que cela</h3>`));
+  g.vs.forEach(([y,n,w,f])=> s.appendChild(el(`<div class="vs"><div class="y"><span class="v">✓</span> <span class="ex">${y}</span></div>${f?`<div class="tr">${f}</div>`:''}<div class="n"><span class="x">✗</span> <i>${n}</i></div><div class="why">${w}</div></div>`)));
+  g.dist.forEach(d=> s.appendChild(el(`<div class="dist">${d}</div>`)));
+  if(g.good) s.appendChild(el(`<div class="good">${g.good}</div>`));
+  if(g.warn) s.appendChild(el(`<div class="warn">${g.warn}</div>`));
+  s.appendChild(el(`<h3>QCM</h3>`));
+  g.mcq.forEach((m,k)=>{
+    const it = el(`<div class="item"><div class="q">${k+1}. ${m.q}</div><div class="opts"></div><div class="fb"></div></div>`);
+    const O = it.querySelector('.opts'), F = it.querySelector('.fb');
+    m.o.forEach((o,j)=>{ const b=el(`<button>${o}</button>`); b.onclick=()=>{
+      [...O.children].forEach((x,i)=>{ x.classList.remove('good','bad'); if(i===m.a) x.classList.add('good'); });
+      if(j!==m.a) b.classList.add('bad');
+      F.innerHTML = `<div class="verdict ${j===m.a?'y':'n'}">${j===m.a?'✓ Bien vu !':'✗ Pas tout à fait.'}</div><p>${m.e[j]}</p>${j!==m.a?`<p><b>Bonne réponse :</b> ${m.o[m.a]} — ${m.e[m.a]}</p>`:''}`;
+    }; O.appendChild(b); });
+    s.appendChild(it);
+  });
+  s.appendChild(el(`<h3>Transformations</h3>`));
+  if(g.ex) s.appendChild(el(`<div class="good"><b>Exemple résolu</b> · <span class="small">${g.ex.i}</span><br>${g.ex.p} → <span class="ex">${g.ex.a}</span><br><span class="small">${g.ex.e}</span></div>`));
+  g.tr.forEach((t,k)=>{
+    const it = el(`<div class="item"><div class="small">${t.i}</div><div class="q">${k+1}. ${t.p}</div><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="row"><button class="btn p">Vérifier</button><button class="btn">Voir le modèle</button></div><div class="fb"></div></div>`);
+    const inp = it.querySelector('input'), [bv,bm] = it.querySelectorAll('.btn'), F = it.querySelector('.fb');
+    const model = () => `<p><b>Modèle :</b> <span class="ex">${t.m||t.acc[0]}</span></p><p><b>Pourquoi ?</b> ${t.e}</p>`;
+    bv.onclick = ()=>{ const ok = trOk(inp.value, t.acc); F.innerHTML = `<div class="verdict ${ok?'y':'n'}">${ok?'✓ Correct !':'✗ Pas encore.'}</div><p><b>Pourquoi ?</b> ${t.e}</p>${ok?'':`<p class="small">Corrige ta phrase avec cette explication, puis vérifie à nouveau, ou clique sur « Voir le modèle ».</p>`}`; };
+    bm.onclick = ()=>{ F.innerHTML = model(); };
+    inp.addEventListener('keydown', e=>{ if(e.key==='Enter') bv.onclick(); });
+    s.appendChild(it);
+  });
+  M.appendChild(s);
+}
+
+/* ===================== VOCABULAIRE ===================== */
+let VSTEP = 'disc';
+function vocab(){
+  const s = el(`<section><h2>Vocabulaire</h2>
+  <p class="small">Avance à ton rythme. Tu n'écris qu'à la dernière étape.</p>
+  <div class="steps">
+    <button data-s="disc">1 · Découvrir</button><button data-s="cards">2 · Mémoriser</button>
+    <button data-s="qcm">3 · QCM (facultatif)</button><button data-s="test">4 · Test blanc</button>
+  </div>
+  <div class="status snd">${soundStatus()}</div>
+  <div id="vbody"></div></section>`);
+  s.querySelectorAll('.steps button').forEach(b=> b.onclick=()=>vstep(b.dataset.s));
+  M.appendChild(s); vstep(VSTEP);
+}
+function vstep(st){
+  VSTEP = st;
+  document.querySelectorAll('.steps button').forEach(b=>b.classList.toggle('on', b.dataset.s===st));
+  const B = $('#vbody'); B.innerHTML='';
+  if(TTS) speechSynthesis.cancel();
+  ({disc:vDisc, cards:vCards, qcm:vQcm, test:vTest})[st](B);
+}
+const choicePanel = (txt) => `<div class="choice"><p><b>${txt}</b></p><div class="row">
+  <button class="btn g" onclick="vstep('test')">Je me sens au point → test blanc</button>
+  <button class="btn p" onclick="vstep('qcm')">Je préfère une étape intermédiaire → QCM d'abord</button></div></div>`;
+
+function vDisc(B){
+  B.appendChild(el(`<p>Lis la liste tranquillement, écoute la prononciation, repère les petites notes. <b>Rien à écrire.</b></p>`));
+  GROUPS.forEach((gn,gi)=>{
+    const words = VOC.filter(w=>w.g===gi);
+    const tb = el(`<table class="t voc"><tr><th>Français</th><th>Anglais</th></tr></table>`);
+    words.forEach(w=> tb.appendChild(el(`<table><tr><td class="fr">${w.fr}</td><td><span class="en">${w.en}</span>${sayBtn(w.i)}${w.note?`<div class="note">${w.note}</div>`:''}</td></tr></table>`).querySelector('tr')));
+    B.appendChild(el(`<h3>${gn} (${words.length} mots)</h3>`)); B.appendChild(tb);
+  });
+  B.appendChild(el(`<div class="row"><button class="btn n" onclick="vstep('cards')">Étape suivante : mémoriser avec les cartes →</button></div>`));
+}
+
+let DECK=null;
+let AUTO=true; try{ AUTO = localStorage.getItem('u13mgtmn_autoplay')!=='off'; }catch(e){}
+function autoBtn(){ return TTS ? `<button class="btn" id="autoT">${AUTO?'🔊 Lecture auto : activée':'🔇 Lecture auto : coupée'}</button>` : ''; }
+function bindAuto(){ const b=$('#autoT'); if(!b) return; b.onclick=()=>{ AUTO=!AUTO; try{localStorage.setItem('u13mgtmn_autoplay',AUTO?'on':'off');}catch(e){} if(!AUTO && TTS) speechSynthesis.cancel(); b.textContent=AUTO?'🔊 Lecture auto : activée':'🔇 Lecture auto : coupée'; }; }
+function vCards(B){
+  const sel = el(`<div><p>Une carte = un mot en français. <b>Touche la carte</b> pour voir l'anglais, puis dis honnêtement si tu le savais. Les cartes « À revoir » repassent jusqu'à ce que le paquet soit vide.</p>
+  <div class="row" style="margin-bottom:8px">${autoBtn()}</div><label class="small">Paquet : <select id="deckSel" style="font-size:1rem;padding:4px"><option value="all">Tous les mots (${VOC.length})</option>${GROUPS.map((g,i)=>`<option value="${i}">${g}</option>`).join('')}</select></label></div>`);
+  B.appendChild(sel); bindAuto();
+  const area = el(`<div id="cardArea"></div>`); B.appendChild(area);
+  B.appendChild(el(choicePanel(`Quand tu veux, choisis la suite :`)));
+  const start = ()=>{ const v=$('#deckSel').value; const list = VOC.filter(w=>v==='all'||w.g==+v); DECK={queue:shuffle(list.map(w=>w.i)), total:list.length, known:0, flipped:false}; drawCard(); };
+  $('#deckSel').onchange = start; start();
+}
+function drawCard(){
+  const A = $('#cardArea'); if(!A) return;
+  const d = DECK, pct = Math.round(100*d.known/d.total);
+  if(!d.queue.length){
+    A.innerHTML = `<div class="prog"><div style="width:100%"></div></div><div class="card back"><div class="big">🎉 Bravo !</div><div class="hint">Tu as vu tout le paquet (${d.total} mots).</div></div><div class="row"><button class="btn" id="again">Recommencer ce paquet</button></div>`;
+    $('#again').onclick = ()=>$('#deckSel').onchange();
+    return;
+  }
+  const w = VOC[d.queue[0]];
+  A.innerHTML = `<div class="small">Sus : <b>${d.known}</b> / ${d.total} · reste à voir : ${d.queue.length}</div><div class="prog"><div style="width:${pct}%"></div></div>
+  <div class="card${d.flipped?' back':''}" id="card">${d.flipped
+    ? `<div class="small">${w.fr}</div><div class="big">${w.en}</div><div>${sayBtn(w.i)}</div>${w.note?`<div class="hint">${w.note}</div>`:''}`
+    : `<div class="big">${w.fr}</div><div class="hint">Touche la carte pour voir l'anglais</div>`}</div>
+  <div class="row">${d.flipped
+    ? `<button class="btn g" id="kn">✓ Je savais</button><button class="btn r" id="rv">↻ À revoir</button>`
+    : `<button class="btn p" id="fl">Retourner la carte</button>`}</div>`;
+  const flip = ()=>{ if(!d.flipped){ d.flipped=true; drawCard(); if(TTS && VOICE && AUTO) say(w.i); } };
+  $('#card').onclick = flip;
+  if($('#fl')) $('#fl').onclick = flip;
+  if($('#kn')) $('#kn').onclick = ()=>{ d.queue.shift(); d.known++; d.flipped=false; drawCard(); };
+  if($('#rv')) $('#rv').onclick = ()=>{ d.queue.push(d.queue.shift()); d.flipped=false; drawCard(); };
+}
+
+let QZ=null;
+function vQcm(B){
+  B.appendChild(el(`<p>15 mots tirés au hasard : choisis la bonne traduction. Attention, chaque mot cache <b>deux pièges</b> (calque du français, faux ami, forme proche). <b>Toujours rien à écrire.</b></p>`));
+  const area = el(`<div id="qArea"></div>`); B.appendChild(area);
+  const picks = shuffle(VOC).slice(0,15);
+  QZ = {items:picks.map(w=>({w, opts:shuffle([{t:w.en,ok:true},...TRAPS[w.i].map(([t,e])=>({t,e,ok:false}))])})), k:0, score:0, answered:false};
+  drawQ();
+}
+function drawQ(){
+  const A = $('#qArea'); if(!A) return; const z = QZ;
+  if(z.k>=z.items.length){
+    A.innerHTML = `<div class="box"><p class="score">Score : ${z.score} / ${z.items.length}</p><p>${z.score>=12?'Très bien : tu es prêt(e) pour le test blanc.':z.score>=8?'C’est en bonne voie. Repasse un peu les cartes, ou tente le test blanc.':'Repasse par les cartes avant le test blanc : tu progresseras vite.'}</p></div>
+    <div class="row"><button class="btn g" onclick="vstep('test')">Passer au test blanc →</button><button class="btn" onclick="vstep('qcm')">Refaire un QCM</button><button class="btn" onclick="vstep('cards')">Revoir les cartes</button></div>`;
+    return;
+  }
+  const it = z.items[z.k];
+  A.innerHTML = `<div class="small">Question ${z.k+1} / ${z.items.length} · score : ${z.score}</div><div class="prog"><div style="width:${Math.round(100*z.k/z.items.length)}%"></div></div>
+  <div class="item"><div class="q">${it.w.fr}</div><div class="opts" id="qo"></div><div class="fb" id="qf"></div></div>`;
+  const O = $('#qo');
+  it.opts.forEach(o=>{ const b = el(`<button>${o.t}</button>`); b.onclick=()=>{
+    if(z.answered) return; z.answered=true; if(o.ok) z.score++;
+    [...O.children].forEach((x,j)=>{ if(it.opts[j].ok) x.classList.add('good'); });
+    if(!o.ok) b.classList.add('bad');
+    const others = it.opts.filter(x=>!x.ok && x!==o).map(x=>`<li><span class="x">✗</span> <i>${x.t}</i> : ${x.e}</li>`).join('');
+    const head = o.ok ? `<div class="verdict y">✓ Bien vu !</div>` : `<div class="verdict n">✗ C'est le piège !</div><p><i>${o.t}</i> : ${o.e}</p>`;
+    $('#qf').innerHTML = `${head}<p><b>Bonne réponse :</b> <span class="ex">${it.w.en}</span> ${sayBtn(it.w.i)}${it.w.note?` — <span class="small">${it.w.note}</span>`:''}</p><p class="small"><b>${o.ok?'Les deux pièges :':'L’autre piège :'}</b></p><ul class="keys">${others}</ul><div class="row"><button class="btn n" id="qn">Suivant →</button></div>`;
+    $('#qn').onclick = ()=>{ z.k++; z.answered=false; drawQ(); };
+  }; O.appendChild(b); });
+}
+
+function vTest(B){
+  const picks = shuffle(VOC.filter(w=>w.g<3)).slice(0,20);
+  B.appendChild(el(`<div class="box"><p><b>Test blanc :</b> 20 expressions tirées au hasard parmi les ${NTC} mots des Units 1 à 3, comme le jour du test (la banque de spécialité n'est pas interrogée). Écris la traduction anglaise, puis clique sur <b>Corriger</b>.</p><p class="small">N'oublie pas <i>to</i> devant les verbes, ni l'article (<i>a, an, the</i>) quand il y en a un : comme au test, un oubli coûte un demi-point (⚠ Presque).</p></div>`));
+  const form = el(`<div></div>`);
+  picks.forEach((w,k)=>{
+    form.appendChild(el(`<div class="item"><div class="q">${k+1}. ${w.fr}</div><input type="text" data-i="${w.i}" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="fb"></div></div>`));
+  });
+  B.appendChild(form);
+  const res = el(`<div></div>`);
+  const row = el(`<div class="row"><button class="btn p" id="corr">Corriger</button><button class="btn" id="redo">Nouveau tirage</button></div>`);
+  B.appendChild(row); B.appendChild(res);
+  $('#corr').onclick = ()=>{
+    let sc=0;
+    form.querySelectorAll('.item').forEach(it=>{
+      const inp = it.querySelector('input'), w = VOC[+inp.dataset.i], g = vocGrade(inp.value, w); sc += g.pts;
+      const safe = inp.value.replace(/</g,'&lt;');
+      it.querySelector('.fb').innerHTML = g.pts===1 ? `${mk(true)} <span class="ex">${w.en}</span> ${sayBtn(w.i)}`
+        : g.pts===0.5 ? `<span class="warnm">⚠ Presque (0,5 / 1)</span> ${safe} → <span class="ex">${w.en}</span> ${sayBtn(w.i)}<div class="small">${g.why==='to'?'Il manque <b>to</b> devant le verbe : au test, tu perdrais un demi-point.':'Il manque l’<b>article</b> : au test, tu perdrais un demi-point.'}</div>`
+        : `${mk(false)} ${inp.value?`<s>${safe}</s> → `:''}<span class="ex">${w.en}</span> ${sayBtn(w.i)}${w.note?`<div class="small">${w.note}</div>`:''}`;
+    });
+    res.innerHTML = `<div class="box"><p class="score">Score : ${String(sc).replace('.',',')} / 20</p><p>${sc>=16?'Excellent !':sc>=12?'Bien : revois les mots en rouge.':'Repasse par les cartes, puis retente un tirage.'}</p></div>`;
+    res.scrollIntoView({behavior:'smooth', block:'center'});
+  };
+  $('#redo').onclick = ()=>vstep('test');
+}
+
+/* ===================== THÈME ===================== */
+function theme(){
+  const s = el(`<section><h2>Thème</h2><p>Traduis chaque phrase en anglais. <b>Vérifier</b> contrôle les points clés ; <b>Voir le modèle</b> affiche une traduction possible. D'autres traductions peuvent être justes !</p>
+  <h3>Les pièges du thème</h3></section>`);
+  THEME_TRAPS.forEach(([y,n,w,f])=> s.appendChild(el(`<div class="vs"><div class="y"><span class="v">✓</span> <span class="ex">${y}</span></div>${f?`<div class="tr">${f}</div>`:''}<div class="n"><span class="x">✗</span> <i>${n}</i></div><div class="why">${w}</div></div>`)));
+  s.appendChild(el(`<div class="warn"><b>⚠ Défi</b> : « On m'a proposé un poste » → le sujet du passif est la personne : <span class="ex">I was offered a job.</span></div>`));
+  s.appendChild(el(`<h3>Phrases à traduire</h3>`));
+  s.appendChild(el(`<div class="box"><p>Il y a <b>${THEME.length} phrases</b>. Elles changent d'ordre à chaque fois : n'apprends pas les réponses par cœur, entraîne-toi à reconnaître les pièges.</p>
+  <div class="row"><label class="small">Afficher : <select id="thN" style="font-size:1rem;padding:4px"><option value="10">10 phrases au hasard</option><option value="all">les ${THEME.length} phrases</option></select></label>
+  <button class="btn p" id="thMix">🔀 Nouveau tirage</button></div></div>`));
+  const list = el(`<div></div>`); s.appendChild(list);
+  M.appendChild(s);
+  const draw = ()=>{
+    list.innerHTML='';
+    const v = $('#thN').value, picks = shuffle(THEME).slice(0, v==='all'?THEME.length:10);
+    picks.forEach((t,k)=>{
+      const it = el(`<div class="item"><div class="q">${k+1}. ${t.fr}</div><textarea autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><div class="row"><button class="btn p">Vérifier</button><button class="btn">Voir le modèle</button></div><div class="fb"></div></div>`);
+      const ta = it.querySelector('textarea'), [bv,bm] = it.querySelectorAll('.btn'), F = it.querySelector('.fb');
+      const model = ()=> `<p><b>Modèle :</b> <span class="ex">${t.m}</span></p>${t.alt.length?`<p class="small">Aussi accepté : ${t.alt.map(a=>`<i>${a}</i>`).join(' · ')}</p>`:''}${t.tip?`<p>${t.tip}</p>`:''}`;
+      bv.onclick = ()=>{
+        const a = norm(ta.value); if(!a){ F.innerHTML = `<p class="small">Écris d'abord ta traduction.</p>`; return; }
+        const pad = ` ${a} `; let n=0;
+        const lis = t.k.map(key=>{
+          let ok = key.a ? key.a.some(x=>pad.includes(` ${norm(x)} `)) : new RegExp(key.re).test(a);
+          if(ok && key.not && a.includes(key.not)) ok=false;
+          if(ok) n++; return `<li>${mk(ok)} ${key.l}</li>`;
+        }).join('');
+        F.innerHTML = `<p><b>Points clés : ${n} / ${t.k.length}</b></p><ul class="keys">${lis}</ul>${n===t.k.length?'<p class="verdict y">✓ Tous les points clés y sont. Compare quand même avec le modèle.</p>':'<p class="small">Corrige ce qui est en rouge, puis vérifie à nouveau, ou regarde le modèle.</p>'}`;
+      };
+      bm.onclick = ()=>{ F.innerHTML = (F.querySelector('.keys')? F.innerHTML : '') + model(); };
+      list.appendChild(it);
+    });
+  };
+  $('#thN').onchange = draw; $('#thMix').onclick = ()=>{ draw(); list.scrollIntoView({behavior:'smooth'}); };
+  draw();
+}
+
+show('intro');
+</script>
+<!-- awa-share v1 -->
+<style>
+#awa-share-btn{position:fixed;right:12px;bottom:12px;z-index:9999;background:#2E6F9E;color:#fff;border:0;border-radius:999px;padding:9px 14px;font:600 14px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer}
+#awa-share-btn:active{background:#16324F}
+#awa-share-toast{position:fixed;left:50%;bottom:62px;transform:translateX(-50%);z-index:9999;background:#2E7D4F;color:#fff;padding:8px 14px;border-radius:8px;font:14px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;display:none;max-width:90%;text-align:center;word-break:break-all}
+body{padding-bottom:64px}
+@media print{#awa-share-btn,#awa-share-toast{display:none!important}}
+</style>
+<button id="awa-share-btn" type="button">🔗 Partager</button>
+<div id="awa-share-toast"></div>
+<script>
+(function(){
+  var URL_ONLINE="https://myteacherismagic.github.io/awa/bts/mgtmn/u1-3-test.html";
+  var btn=document.getElementById('awa-share-btn'),toast=document.getElementById('awa-share-toast');
+  function say(m){toast.textContent=m;toast.style.display='block';clearTimeout(say.t);say.t=setTimeout(function(){toast.style.display='none'},3000)}
+  function fallback(){
+    var t=document.createElement('textarea');t.value=URL_ONLINE;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';
+    document.body.appendChild(t);t.select();
+    var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+    document.body.removeChild(t);
+    say(ok?'✓ Lien copié : colle-le où tu veux':URL_ONLINE);
+  }
+  function copy(){
+    if(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext){
+      navigator.clipboard.writeText(URL_ONLINE).then(function(){say('✓ Lien copié : colle-le où tu veux')},fallback);
+    } else fallback();
+  }
+  btn.addEventListener('click',function(){
+    if(navigator.share){navigator.share({title:document.title,url:URL_ONLINE}).catch(function(e){if(e&&e.name!=='AbortError')copy();});}
+    else copy();
+  });
+})();
+</script>
+</body>
+</html>
