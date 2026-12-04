@@ -266,7 +266,7 @@ function say(t){
   if(!ttsOK){$('m-sound').classList.remove('hidden');return;}
   const vs=speechSynthesis.getVoices();
   if(!voice && vs.length){$('m-sound').classList.remove('hidden');return;}
-  speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t.replace(/\bsb\b/g,'somebody').replace(/\bsth\b/g,'something')); u.lang='en-GB'; if(voice)u.voice=voice; u.rate=0.9; speechSynthesis.speak(u);
+  speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t.replace(/\bsb\b/g,'somebody').replace(/\bsth\b/g,'something').replace(/[\u2190-\u21FF\u2B00-\u2BFF\u27A0-\u27BF]/g,' ').replace(/\s+/g,' ').trim()); u.lang='en-GB'; if(voice)u.voice=voice; u.rate=0.9; speechSynthesis.speak(u);
 }
 document.addEventListener('click',e=>{const s=e.target.closest('.say'); if(s){e.preventDefault();e.stopPropagation();say(s.dataset.t);}});
 let autoRead=true; try{autoRead=localStorage.getItem('u11ft_autoread')!=='off';}catch(e){}
