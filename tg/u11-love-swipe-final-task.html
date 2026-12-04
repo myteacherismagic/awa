@@ -63,6 +63,7 @@ input.t:focus,textarea.t:focus{outline:none;border-color:var(--teal)}
 .keys{padding-left:0}
 footer{text-align:center;font-size:13px;color:var(--muted);padding:18px 16px 26px}
 @media (max-width:520px){header h1{font-size:20px}.flash{font-size:20px}}
+.nuc{color:var(--teal);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}/* nuc v1 */
 </style>
 </head>
 <body>
@@ -150,7 +151,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:18px 16px 26p
 </section>
 
 <section id="phrases" class="hidden">
-  <div class="card"><h2>Useful phrases</h2><p>Des phrases prêtes à l'emploi, classées par situation. Clique sur 🔊 pour les écouter, puis répète-les à voix haute.</p><div id="phr"></div></div>
+  <div class="card"><h2>Useful phrases</h2><p>Des phrases prêtes à l'emploi, classées par situation. Clique sur 🔊 pour les écouter, puis répète-les à voix haute.</p><p class="status">Le mot <u class="nuc"><b>souligné</b></u> porte l'accent principal : appuie dessus en répétant. La voix de synthèse le marque peu, à toi d'exagérer !</p><div id="phr"></div></div>
 </section>
 
 <section id="grammar" class="hidden">
@@ -379,15 +380,15 @@ $('btCheck').onclick=()=>{let s=0;bt.forEach((it,i)=>{const r=checkV(it,$('bt'+i
 
 /* ================= PHRASES ================= */
 const PH=[
- ["Asking, accepting, turning down",[["Would you like to dance?","Tu veux danser ?"],["Do you fancy going out sometime?","Ça te dirait qu'on sorte un de ces jours ?"],["I'd love to!","Avec plaisir !"],["I'm flattered, but I'm not interested.","C'est flatteur, mais ça ne m'intéresse pas."],["Thanks, but no thanks.","Merci, mais non merci."]]],
- ["Checking consent",[["Is this OK with you?","Ça te va ?"],["Are you comfortable with this?","Tu es à l'aise avec ça ?"],["No worries, I'll take no for an answer.","Pas de souci, j'accepte ton refus."],["Tell me if I cross the line.","Dis-moi si je dépasse les bornes."]]],
- ["Calling someone out",[["Dude, you can't say that anymore!","Mec, on ne peut plus dire ça !"],["That's not OK.","Ce n'est pas acceptable."],["That would be frowned upon today.","Ce serait mal vu aujourd'hui."],["Read the room!","Sens un peu l'ambiance !"]]],
- ["The time traveller is shocked",[["No way!","Pas possible !"],["You've got to be kidding me!","Tu te moques de moi !"],["What on earth is that?","Mais qu'est-ce que c'est que ça ?"],["Seriously?!","Sérieusement ?!"]]],
- ["Explaining 2026",[["It's an app that lets you meet people.","C'est une appli qui permet de rencontrer des gens."],["You just swipe right if you like someone.","Tu swipes à droite si quelqu'un te plaît."],["Everything you post stays online forever.","Tout ce que tu postes reste en ligne pour toujours."],["Don't ghost her, it's rude.","Ne la ghoste pas, c'est impoli."]]],
- ["1994 strikes back",[["At least we used to talk face to face.","Au moins, on se parlait en face."],["Back in my day, what happened at a party stayed at the party.","À mon époque, ce qui se passait en soirée restait en soirée."],["We didn't need an app to chat someone up.","On n'avait pas besoin d'une appli pour aborder quelqu'un."],["You're all staring at your phones!","Vous avez tous le nez sur votre téléphone !"],["Nobody filmed you behind your back.","Personne ne te filmait dans ton dos."]]],
- ["It was just a joke!",[["It was just a joke!","C'était juste pour rire !"],["Hold on, are you serious?","Attends, tu es sérieux ?"],["We used to say that to be funny, not because we meant it.","On disait ça pour rire, pas parce qu'on le pensait."],["Back then, nobody would have said that on TV.","À l'époque, personne n'aurait dit ça à la télé."]]],
+ ["Asking, accepting, turning down",[["Would you like to *dance*?","Tu veux danser ?"],["Do you fancy going out *sometime*?","Ça te dirait qu'on sorte un de ces jours ?"],["I'd love to!","Avec plaisir !"],["I'm *flattered*, but I'm not *interested*.","C'est flatteur, mais ça ne m'intéresse pas."],["Thanks, but *no* thanks.","Merci, mais non merci."]]],
+ ["Checking consent",[["Is this *OK* with you?","Ça te va ?"],["Are you *comfortable* with this?","Tu es à l'aise avec ça ?"],["No *worries*, I'll take *no* for an answer.","Pas de souci, j'accepte ton refus."],["Tell me if I cross the *line*.","Dis-moi si je dépasse les bornes."]]],
+ ["Calling someone out",[["Dude, you *can't* say that anymore!","Mec, on ne peut plus dire ça !"],["That's not OK.","Ce n'est pas acceptable."],["That would be *frowned* upon today.","Ce serait mal vu aujourd'hui."],["Read the room!","Sens un peu l'ambiance !"]]],
+ ["The time traveller is shocked",[["No way!","Pas possible !"],["You've got to be *kidding* me!","Tu te moques de moi !"],["What on *earth* is that?","Mais qu'est-ce que c'est que ça ?"],["Seriously?!","Sérieusement ?!"]]],
+ ["Explaining 2026",[["It's an *app* that lets you *meet* people.","C'est une appli qui permet de rencontrer des gens."],["You just swipe *right* if you *like* someone.","Tu swipes à droite si quelqu'un te plaît."],["Everything you post stays online *forever*.","Tout ce que tu postes reste en ligne pour toujours."],["Don't *ghost* her, it's *rude*.","Ne la ghoste pas, c'est impoli."]]],
+ ["1994 strikes back",[["At *least* we used to talk *face* to face.","Au moins, on se parlait en face."],["Back in *my* day, what happened at a party *stayed* at the party.","À mon époque, ce qui se passait en soirée restait en soirée."],["We didn't *need* an app to chat someone up.","On n'avait pas besoin d'une appli pour aborder quelqu'un."],["You're all staring at your *phones*!","Vous avez tous le nez sur votre téléphone !"],["*Nobody* filmed you behind your back.","Personne ne te filmait dans ton dos."]]],
+ ["It was just a joke!",[["It was just a *joke*!","C'était juste pour rire !"],["Hold *on*, are you *serious*?","Attends, tu es sérieux ?"],["We used to say that to be *funny*, not because we *meant* it.","On disait ça pour rire, pas parce qu'on le pensait."],["Back *then*, *nobody* would have said that on TV.","À l'époque, personne n'aurait dit ça à la télé."]]],
 ];
-$('phr').innerHTML=PH.map(g=>`<h3>${esc(g[0])}</h3><div class="tablewrap"><table>${g[1].map(p=>`<tr><td><b>${esc(p[0])}</b> ${sayBtn(p[0])}<span class="tr">${esc(p[1])}</span></td></tr>`).join('')}</table></div>`).join('');
+$('phr').innerHTML=PH.map(g=>`<h3>${esc(g[0])}</h3><div class="tablewrap"><table>${g[1].map(p=>`<tr><td><b>${esc(p[0]).replace(/\*([^*]+)\*/g,'<u class="nuc">$1</u>')}</b> ${sayBtn(p[0].replace(/\*/g,''))}<span class="tr">${esc(p[1])}</span></td></tr>`).join('')}</table></div>`).join('');
 
 /* ================= GRAMMAR ================= */
 const PAIRS=[

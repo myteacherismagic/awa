@@ -63,6 +63,7 @@ input.t:focus,textarea.t:focus{outline:none;border-color:var(--teal)}
 .keys{padding-left:0}
 footer{text-align:center;font-size:13px;color:var(--muted);padding:18px 16px 26px}
 @media (max-width:520px){header h1{font-size:20px}.flash{font-size:20px}}
+.nuc{color:var(--teal);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}/* nuc v1 */
 </style>
 </head>
 <body>
@@ -176,7 +177,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:18px 16px 26p
 </section>
 
 <section id="phrases" class="hidden">
-  <div class="card"><h2>Useful phrases</h2><p>Des phrases prêtes à l'emploi, classées par situation. Clique sur 🔊 pour les écouter, puis répète-les à voix haute.</p><div id="phr"></div></div>
+  <div class="card"><h2>Useful phrases</h2><p>Des phrases prêtes à l'emploi, classées par situation. Clique sur 🔊 pour les écouter, puis répète-les à voix haute.</p><p class="status">Le mot <u class="nuc"><b>souligné</b></u> porte l'accent principal : appuie dessus en répétant. La voix de synthèse le marque peu, à toi d'exagérer !</p><div id="phr"></div></div>
 </section>
 
 <section id="grammar" class="hidden">
@@ -435,17 +436,17 @@ $('btCheck').onclick=()=>{let s=0;bt.forEach((it,i)=>{const r=checkV(it,$('bt'+i
 
 /* ================= PHRASES ================= */
 const PH=[
- ["Detectives: questioning",[["Nobody leaves the house!","Personne ne quitte la maison !"],["Where were you at midnight?","Où étais-tu à minuit ?"],["What did you do after the cake?","Qu'as-tu fait après le gâteau ?"],["How long have you known the victim?","Depuis combien de temps connais-tu la victime ?"],["Who can confirm that?","Qui peut le confirmer ?"]]],
- ["Suspects: alibis and denials",[["I was in the garden the whole time.","J'étais dans le jardin tout le temps."],["I've never seen this phone before!","Je n'ai jamais vu ce téléphone !"],["I didn't do it, I swear!","Ce n'est pas moi, je le jure !"],["Ask her, she was with me.","Demandez-lui, elle était avec moi."],["I had nothing to do with it.","Je n'ai rien à voir avec ça."]]],
- ["Accusing someone",[["It must have been him!","Ça a dû être lui !"],["She had a motive: she was jealous.","Elle avait un mobile : elle était jalouse."],["You were seen near the pantry!","On t'a vu près du cellier !"],["Why did you lie to us?","Pourquoi nous as-tu menti ?"],["If you hadn't sneaked out, you wouldn't be a suspect.","Si tu ne t'étais pas éclipsé, tu ne serais pas suspect."]]],
- ["Flashbacks",[["Two weeks earlier…","Deux semaines plus tôt…"],["Let's go back to 11.30.","Revenons à 23 h 30."],["That's not what happened!","Ce n'est pas ce qui s'est passé !"],["Tell us what really happened.","Dis-nous ce qui s'est vraiment passé."]]],
- ["The victim",[["I know your secret.","Je connais ton secret."],["If you tell anyone, I'll post the photo.","Si tu le dis à quelqu'un, je publie la photo."],["You owe me money.","Tu me dois de l'argent."],["Voice note, 11.48 pm: meet me in the pantry.","Message vocal, 23 h 48 : rejoins-moi dans le cellier."]]],
- ["The tech expert",[["According to the location data…","D'après les données de localisation…"],["The doorbell camera filmed someone at 11.52.","La caméra de la sonnette a filmé quelqu'un à 23 h 52."],["Facial recognition has identified a guest.","La reconnaissance faciale a identifié un invité."],["This photo was deleted at 12.04.","Cette photo a été supprimée à 0 h 04."],["The victim's smartwatch stopped at midnight.","La montre connectée de la victime s'est arrêtée à minuit."]]],
- ["The privacy lawyer objects",[["Objection! That's an invasion of privacy.","Objection ! C'est une atteinte à la vie privée."],["Do you have a warrant?","Avez-vous un mandat ?"],["This is an unreasonable search.","C'est une fouille abusive."],["Data can be wrong: remember Jorge Molina!","Les données peuvent se tromper : souvenez-vous de Jorge Molina !"],["My client has nothing to hide, but he has rights.","Mon client n'a rien à cacher, mais il a des droits."]]],
- ["The final deduction",[["Elementary, my dear Watson.","Élémentaire, mon cher Watson."],["The data told us where. Logic tells us who.","Les données nous ont dit où. La logique nous dit qui."],["Everything points to one person.","Tout désigne une seule personne."],["He can't have done it: he was singing.","Ça ne peut pas être lui : il chantait."],["The culprit is… you!","Le coupable, c'est… toi !"]]],
- ["The jury",[["We think the culprit is… because…","Nous pensons que le coupable est… parce que…"],["It can't have been her, since…","Ça ne peut pas être elle, puisque…"],["The clue that gave it away was…","L'indice qui l'a trahi, c'était…"]]],
+ ["Detectives: questioning",[["Nobody leaves the *house*!","Personne ne quitte la maison !"],["Where were you at *midnight*?","Où étais-tu à minuit ?"],["What did you do after the *cake*?","Qu'as-tu fait après le gâteau ?"],["How long have you *known* the victim?","Depuis combien de temps connais-tu la victime ?"],["Who can *confirm* that?","Qui peut le confirmer ?"]]],
+ ["Suspects: alibis and denials",[["I was in the *garden* the whole time.","J'étais dans le jardin tout le temps."],["I've *never* seen this phone before!","Je n'ai jamais vu ce téléphone !"],["I *didn't* do it, I *swear*!","Ce n'est pas moi, je le jure !"],["*Ask* her, she was with *me*.","Demandez-lui, elle était avec moi."],["I had *nothing* to do with it.","Je n'ai rien à voir avec ça."]]],
+ ["Accusing someone",[["It must have been *him*!","Ça a dû être lui !"],["She had a *motive*: she was *jealous*.","Elle avait un mobile : elle était jalouse."],["You were seen near the *pantry*!","On t'a vu près du cellier !"],["Why did you *lie* to us?","Pourquoi nous as-tu menti ?"],["If you hadn't *sneaked* out, you wouldn't be a *suspect*.","Si tu ne t'étais pas éclipsé, tu ne serais pas suspect."]]],
+ ["Flashbacks",[["Two weeks *earlier*…","Deux semaines plus tôt…"],["Let's go back to *11.30*.","Revenons à 23 h 30."],["That's *not* what happened!","Ce n'est pas ce qui s'est passé !"],["Tell us what *really* happened.","Dis-nous ce qui s'est vraiment passé."]]],
+ ["The victim",[["I know your *secret*.","Je connais ton secret."],["If you tell *anyone*, I'll post the *photo*.","Si tu le dis à quelqu'un, je publie la photo."],["You owe me *money*.","Tu me dois de l'argent."],["Voice note, 11.48 pm: meet me in the *pantry*.","Message vocal, 23 h 48 : rejoins-moi dans le cellier."]]],
+ ["The tech expert",[["According to the *location* data…","D'après les données de localisation…"],["The doorbell camera filmed *someone* at 11.52.","La caméra de la sonnette a filmé quelqu'un à 23 h 52."],["Facial recognition has *identified* a guest.","La reconnaissance faciale a identifié un invité."],["This photo was *deleted* at 12.04.","Cette photo a été supprimée à 0 h 04."],["The victim's smartwatch *stopped* at midnight.","La montre connectée de la victime s'est arrêtée à minuit."]]],
+ ["The privacy lawyer objects",[["Objection! That's an invasion of *privacy*.","Objection ! C'est une atteinte à la vie privée."],["Do you have a *warrant*?","Avez-vous un mandat ?"],["This is an *unreasonable* search.","C'est une fouille abusive."],["Data can be *wrong*: remember Jorge *Molina*!","Les données peuvent se tromper : souvenez-vous de Jorge Molina !"],["My client has *nothing* to hide, but he has *rights*.","Mon client n'a rien à cacher, mais il a des droits."]]],
+ ["The final deduction",[["*Elementary*, my dear Watson.","Élémentaire, mon cher Watson."],["The data told us *where*. Logic tells us *who*.","Les données nous ont dit où. La logique nous dit qui."],["Everything points to *one* person.","Tout désigne une seule personne."],["He *can't* have done it: he was *singing*.","Ça ne peut pas être lui : il chantait."],["The culprit is… *you*!","Le coupable, c'est… toi !"]]],
+ ["The jury",[["We think the *culprit* is… because…","Nous pensons que le coupable est… parce que…"],["It *can't* have been her, since…","Ça ne peut pas être elle, puisque…"],["The clue that gave it *away* was…","L'indice qui l'a trahi, c'était…"]]],
 ];
-$('phr').innerHTML=PH.map(g=>`<h3>${esc(g[0])}</h3><div class="tablewrap"><table>${g[1].map(p=>`<tr><td><b>${esc(p[0])}</b> ${sayBtn(p[0])}<span class="tr">${esc(p[1])}</span></td></tr>`).join('')}</table></div>`).join('');
+$('phr').innerHTML=PH.map(g=>`<h3>${esc(g[0])}</h3><div class="tablewrap"><table>${g[1].map(p=>`<tr><td><b>${esc(p[0]).replace(/\*([^*]+)\*/g,'<u class="nuc">$1</u>')}</b> ${sayBtn(p[0].replace(/\*/g,''))}<span class="tr">${esc(p[1])}</span></td></tr>`).join('')}</table></div>`).join('');
 
 /* ================= GRAMMAR ================= */
 const PAIRS=[
