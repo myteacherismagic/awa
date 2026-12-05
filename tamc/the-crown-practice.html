@@ -57,6 +57,10 @@ th{background:var(--navy);color:#fff}
 .fr{font-size:.82rem;font-style:italic;color:#4a5a4f;margin-top:3px}
 .warn{background:var(--kobg);border-left:4px solid var(--red);padding:6px 10px;border-radius:4px}
 .hidden{display:none}
+.tok{display:inline-block;padding:2px 4px;border-radius:4px;cursor:pointer;border-bottom:1px dashed #9aa}
+.tok:hover{background:#E8F0F7}
+.tok.bad{background:var(--kobg);color:var(--red);font-weight:700;text-decoration:line-through}
+.tok.miss{background:#eee;text-decoration:underline wavy #999}
 @media (max-width:640px){.vs{grid-template-columns:1fr}header h1{font-size:1.3rem}}
 .choice{background:var(--alt);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:14px 0}
 .pts{list-style:none;padding-left:4px;margin:4px 0}
@@ -117,11 +121,13 @@ const G = [
   <p><b class="k">with + nom + -ing</b> = une circonstance (« alors que, avec »). <span class="ex">With the crowd cheering, the royals appeared.</span></p>
   <p><b class="k">having + participe passé</b> = une action antérieure (pour aller plus loin). <span class="ex">Having lost his mother, William hated the cameras.</span></p>
   <p>⚠ Le sujet sous-entendu de la participiale doit être le sujet de la principale, juste après la virgule.</p>`,
-  vs:[['Feeling humiliated, Philip refuses to kneel.','Felt humiliated, Philip refuses to kneel.','Philip ressent lui-même : sens actif, donc -ing. Le participe passé voudrait dire que quelqu\'un « ressent » Philip.'],
+  vs:[['With the crowd cheering, the royal family appeared.','While the crowd was cheering, the royal family appeared.','Phrase correcte, mais ce n\'est pas une participle clause : was est conjugué. Supprime l\'auxiliaire et garde le sujet avec with. Et attention : the crowd = la foule ; the crown = la couronne.'],
+      ['Feeling humiliated, Philip refuses to kneel.','Felt humiliated, Philip refuses to kneel.','Philip ressent lui-même : sens actif, donc -ing. Le participe passé voudrait dire que quelqu\'un « ressent » Philip.'],
       ['Dressed in lace, Kate looks like a princess.','Dressing in lace, Kate looks like a princess.','Kate n\'est pas en train de s\'habiller : elle est habillée (résultat, sens passif), donc participe passé.'],
       ['Watching the ceremony, viewers could not see the anointing.','Watching the ceremony, the anointing could not be seen.','Le sujet après la virgule doit être celui qui regarde. L\'onction ne regarde rien !'],
       ['With the crowd cheering, the royals appeared.','With the crowd cheered, the royals appeared.','La foule acclame (elle fait l\'action) : with + nom + -ing.']],
-  mcq:[{q:'___ by millions of viewers, the coronation became a TV event.',o:['Watching','Watched','Having watched'],a:1,e:['Le couronnement ne regarde pas : il est regardé (sens passif).','Juste : le couronnement est regardé, sens passif, donc participe passé.','Having watched voudrait dire que le couronnement a regardé quelque chose avant.']},
+  mcq:[{q:'The crowd was cheering. The Queen appeared on the balcony. Which answer uses a participle clause?',o:['While the crowd was cheering, the Queen appeared on the balcony.','With the crowd cheering, the Queen appeared on the balcony.','While cheering, the Queen appeared on the balcony.'],a:1,e:['Phrase correcte, mais was est conjugué : ce n\'est pas une participle clause.','Juste : plus de verbe conjugué, et with garde le sujet (the crowd).','Participle clause, mais son sujet devient la reine : c\'est elle qui acclamerait !']},
+       {q:'___ by millions of viewers, the coronation became a TV event.',o:['Watching','Watched','Having watched'],a:1,e:['Le couronnement ne regarde pas : il est regardé (sens passif).','Juste : le couronnement est regardé, sens passif, donc participe passé.','Having watched voudrait dire que le couronnement a regardé quelque chose avant.']},
        {q:'___ the ceremony on TV, many families felt closer to the Queen.',o:['Watched','Watching','To watch'],a:1,e:['Les familles regardent elles-mêmes : sens actif, pas de participe passé.','Juste : les familles font l\'action de regarder, en même temps qu\'elles se sentent plus proches.','L\'infinitif exprime un but (« pour regarder »), ce n\'est pas le sens ici.']},
        {q:'___ his mother six months earlier, William hated the cameras.',o:['Losing','Lost','Having lost'],a:2,e:['Losing exprime une action simultanée ; or la perte est antérieure.','Lost est passif : William n\'a pas été perdu.','Juste : having + participe passé marque l\'antériorité (il avait perdu sa mère avant).']},
        {q:'Which sentence is correct?',o:['Standing on the balcony, the crowd cheered the royals.','Standing on the balcony, the royals waved to the crowd.'],a:1,e:['Faux : la foule n\'est pas sur le balcon. Le sujet après la virgule doit être celui qui est debout.','Juste : ce sont bien les royals qui sont sur le balcon.']}],
@@ -152,7 +158,8 @@ const G = [
   <p>Pas d'auxiliaire ? On ajoute <b>do / does / did</b>. <span class="ex">TV brought → Not only did TV bring…</span></p>
   <p class="warn">⚠ <b>À distinguer : avec be, pas de did.</b> C'est be lui-même qui passe devant le sujet. <span class="v">✓</span> <span class="ex">Not only was the coronation watched…</span> <span class="x">✗</span> <span class="ex">Not only did the coronation be watched…</span></p>
   <p>Avec <b>Only after / Only when</b>, l'inversion se fait dans la <b>principale</b>, pas dans la subordonnée.</p>`,
-  vs:[['Never before had a coronation been televised.','Never before a coronation had been televised.','Après Never before, l\'auxiliaire (had) passe devant le sujet.'],
+  vs:[['Hardly had Philip entered when the argument started.','Hardly had Philip entered that the argument started.','Calque de « à peine… que » : hardly va avec when, jamais avec that.'],
+      ['Never before had a coronation been televised.','Never before a coronation had been televised.','Après Never before, l\'auxiliaire (had) passe devant le sujet.'],
       ['Not only did TV bring the ceremony home, but…','Not only TV brought the ceremony home, but…','Pas d\'auxiliaire au prétérit simple : on ajoute did, puis la base verbale.'],
       ['Not only was the Queen crowned, but…','Not only did the Queen be crowned, but…','Avec be, pas de did : c\'est be qui s\'inverse.'],
       ['Only when the Queen agreed did the committee accept.','Only when did the Queen agree the committee accepted.','L\'inversion porte sur la principale (the committee accept), pas sur la subordonnée.'],
@@ -161,7 +168,8 @@ const G = [
        {q:'Only after the ceremony ___ the cameras.',o:['the BBC switched off','did the BBC switch off','did the BBC switched off'],a:1,e:['Il manque l\'inversion après Only after.','Juste : did + sujet + base verbale.','Après did, la base verbale : switch, pas switched.']},
        {q:'No sooner had the Queen left the Abbey ___ the crowd began to cheer.',o:['when','than','that'],a:1,e:['When va avec Hardly, pas avec No sooner.','Juste : No sooner… than.','That ne s\'emploie pas dans cette structure.']},
        {q:'Choose the correct sentence.',o:['Rarely we see such pageantry today.','Rarely do we see such pageantry today.','Rarely see we such pageantry today.'],a:1,e:['Il manque l\'inversion après Rarely.','Juste : présent simple, donc do + sujet + base verbale.','On n\'inverse jamais le verbe lexical en anglais moderne.']}],
-  tr:[{q:'People little knew that the anointing was hidden. (Little)',m:['Little did people know that the anointing was hidden.'],e:'Prétérit simple sans auxiliaire : Little did + sujet + base verbale (know).'},
+  tr:[{q:'The Queen had just appeared on the balcony when the crowd started cheering. (Hardly)',m:['Hardly had the Queen appeared on the balcony when the crowd started cheering.','Hardly had the Queen appeared on the balcony when the crowd began cheering.','Hardly had the Queen appeared on the balcony when the crowd began to cheer.'],e:'Had just… when a le même sens que hardly… when. Just disparaît, hardly passe en tête, had passe devant le sujet, et when reste.'},
+      {q:'People little knew that the anointing was hidden. (Little)',m:['Little did people know that the anointing was hidden.'],e:'Prétérit simple sans auxiliaire : Little did + sujet + base verbale (know).'},
       {q:'The Queen accepted the cameras only after Philip insisted. (Only after)',m:['Only after Philip insisted did the Queen accept the cameras.','Only after Philip had insisted did the Queen accept the cameras.'],e:'L\'inversion se fait dans la principale : did the Queen accept.'},
       {q:'A British coronation had never attracted so many viewers. (Never)',m:['Never had a British coronation attracted so many viewers.'],e:'Had est déjà là : il passe simplement devant le sujet.'},
       {q:'The Queen had hardly left the Abbey when the crowd began to cheer. (Hardly)',m:['Hardly had the Queen left the Abbey when the crowd began to cheer.'],e:'Hardly… when : had passe devant le sujet. Attention, hardly va avec when, et no sooner avec than.'},
@@ -187,8 +195,9 @@ const G = [
       {q:'William: "I won\'t pose for the photographers." (refuse)',m:['William refused to pose for the photographers.'],e:'Refuse to + base verbale : le futur disparaît, l\'infinitif suffit.'}]},
 { id:'p5', t:'5. Comparing figures',
   rule:`<p><b class="k">Fractions</b> : half (of) the population, a third of, two thirds of, a quarter of. Pour nuancer : <b>just over</b> (un peu plus de), <b>just under</b>, <b>nearly</b>, <b>roughly</b> (environ), <b>more than</b>. Jamais d'article devant : <i>✗ the half of</i>.</p>
+  <p><b class="k">Choisir la bonne nuance</b> : calcule d'abord le pourcentage, puis compare-le à la fraction. <b>Just under / nearly / almost / less than</b> a third = <b>en dessous</b> du tiers ; <b>just over / more than</b> = <b>au-dessus</b> ; <b>roughly / about</b> = environ, sans préciser le sens. On peut aussi dire <b>fewer than one in three people</b> ou <b>about 30 per cent</b>. <span class="ex">20.4 / 68.3 ≈ 30 % → just under a third (pas « more than a third »).</span></p>
   <p><b class="k">Multiples</b> : <b>twice / three times as many</b> + pluriel + <b>as</b> ; <b>twice as much</b> + indénombrable + <b>as</b>. Verbes : to double, to triple, to quadruple.</p>
-  <p><b class="k">Renforcer un comparatif</b> : <b>far / much</b> bigger ; <b>by far</b> the largest.</p>
+  <p><b class="k">Renforcer un comparatif</b> : <b>far / much</b> bigger ; <b>by far</b> the largest. <b>Way</b> bigger existe aussi, mais c'est familier (oral, messages) : à l'écrit, préfère <b>far / much</b>.</p>
   <p class="warn">⚠ <b>À distinguer : very ne renforce jamais un comparatif.</b> Very va devant un adjectif simple (<i>very large</i>), far / much devant un comparatif (<i>far larger</i>). <span class="x">✗</span> <i>a very larger audience</i></p>
   <p><b class="k">fewer</b> + pluriel / <b>less</b> + indénombrable. En français, « moins de » dans les deux cas.</p>`,
   vs:[['Twice as many people watched…','Two times more people watched…','La structure idiomatique est twice / three times as many… as.'],
@@ -201,6 +210,10 @@ const G = [
        {q:'In 2023, there were ___ viewers than in 1981, and ___ interest in the ceremony.',o:['less / fewer','fewer / less','fewer / fewer'],a:1,e:['Inversé : viewers est dénombrable, interest ne l\'est pas.','Juste : fewer + dénombrable (viewers), less + indénombrable (interest).','Interest est indénombrable : less.']},
        {q:'The 1997 world audience was ___ the 1981 one.',o:['three times as big as','three times as big than','three times so big as'],a:0,e:['Juste : as… as.','As… than n\'existe pas.','So… as est vieilli et ne s\'emploie pas avec un multiple.']}],
   tr:[{q:'TV licences: 763,000 in 1951, 3.2 million in 1954. Write a sentence with a verb.',m:['The number of TV licences more than quadrupled between 1951 and 1954.','The number of TV licences quadrupled between 1951 and 1954.'],e:'3,2 millions / 763 000 ≈ 4,2 : le nombre a plus que quadruplé.'},
+      {q:'(1981: 39 million viewers; UK population: 56.3 million) Complete: ________ the population watched the royal wedding.',m:['Just over two thirds of the population watched the royal wedding.','More than two thirds of the population watched the royal wedding.','Slightly more than two thirds of the population watched the royal wedding.','Roughly two thirds of the population watched the royal wedding.','About two thirds of the population watched the royal wedding.','Nearly 70 per cent of the population watched the royal wedding.','Almost 70 per cent of the population watched the royal wedding.','About 70 per cent of the population watched the royal wedding.'],e:'39 / 56,3 ≈ 69 % : un peu <b>plus</b> des deux tiers (66,7 %). Just over / more than two thirds, ou nearly 70 per cent. ✗ almost two thirds (on est au-dessus, pas en dessous). ✗ the two thirds of (pas d\'article).'},
+      {q:'(UK viewers: 39 million for the 1981 royal wedding; 20.4 million for the 2023 coronation) Write one sentence with as many… as.',m:['Almost twice as many people watched the 1981 wedding as the 2023 coronation.','Nearly twice as many people watched the 1981 wedding as the 2023 coronation.','Almost twice as many people watched the 1981 royal wedding as the 2023 coronation.','Nearly twice as many people watched the 1981 royal wedding as the 2023 coronation.','Almost twice as many viewers watched the 1981 wedding as the 2023 coronation.','Nearly twice as many viewers watched the 1981 wedding as the 2023 coronation.'],e:'39 / 20,4 ≈ 1,9 : presque deux fois plus, donc almost / nearly twice. Multiple + as many + pluriel + as ; le second as introduit l\'autre événement. ✗ two times more people.'},
+      {q:'Correct the sentence if necessary: In 1953, less families owned a TV set than in 1981, so many people watched the coronation at their neighbours\'.',m:['In 1953, fewer families owned a TV set than in 1981, so many people watched the coronation at their neighbours\'.'],e:'Families est dénombrable : fewer. Le reste est juste : ne change rien d\'autre.'},
+      {q:'Correct the sentence if necessary: In 2023, the coronation drew far fewer viewers than the 1981 wedding.',m:['In 2023, the coronation drew far fewer viewers than the 1981 wedding.'],e:'Aucune faute : fewer + viewers (dénombrable), et far renforce le comparatif. « If necessary » veut dire qu\'il n\'y a pas toujours quelque chose à corriger.'},
       {q:'(1953: 27 million; 1981: 39 million; 1997: 31 million; 2023: 20.4 million) Write a sentence with by far.',m:['The 1981 wedding attracted by far the largest audience.','The 1981 wedding drew by far the largest audience.'],e:'By far se place devant le superlatif : by far the largest.'}]}
 ];
 
@@ -253,20 +266,27 @@ function vocOk(input,row){ const x = strip(norm(input)); return accepted(row).so
 const TH_RULE = `<p>Le thème, c'est traduire <b>du français vers l'anglais</b>. Le piège : calquer la structure française. Voici les réflexes à avoir.</p>
 <p><b class="k">« en + participe présent »</b> : si c'est un <b>moyen</b> (« en faisant cela, on obtient… ») → <b>by + V-ing</b>. Si c'est <b>simultané</b> (« en regardant… ») → <b>V-ing</b> seul ou <b>while + V-ing</b>.</p>
 <p><b class="k">« plus… plus… »</b> → <b>the more… the more…</b> ; avec un adjectif : <b>the</b> + comparatif + sujet + verbe. <span class="ex">The more sumptuous the ceremony was, the more…</span></p>
-<p><b class="k">un infinitif sujet</b> (« Lever le voile aurait… ») → <b>V-ing sujet</b> : <span class="ex">Pulling away the veil would have…</span></p>
+<p><b class="k">un infinitif sujet</b> (« Lever le voile aurait… ») → de préférence un <b>V-ing sujet</b>, plus naturel : <span class="ex">Lifting the veil would have…</span> L'infinitif sujet (<i>To lift the veil would have…</i>) n'est pas faux, il est seulement plus soutenu.</p>
 <p><b class="k">« craindre que… ne + subjonctif »</b> → <b>fear (that) + would</b> : ni « ne », ni subjonctif en anglais.</p>
 <p><b class="k">« reprocher qqch à qqn »</b> → <b>blame sb for sth</b> : l'ordre des compléments s'inverse.</p>
 <p><b class="k">« accuser qqn d'avoir fait »</b> → <b>accuse sb of doing</b> (ou <b>of having done</b>).</p>
 <p><b class="k">« Jamais auparavant… »</b> en tête de phrase → <b>Never before + inversion</b>.</p>
 <p><b class="k">le discours rapporté au passé</b> → concordance des temps : <span class="ex">Philip argued that the monarchy was / had to…</span></p>
 <p><b class="k">« ne… que »</b> → <b>only</b> ou <b>nothing but</b> : <span class="ex">It was nothing but smoke and mirrors.</span></p>
-<p><b class="k">one's</b> dans une expression devient le bon possessif : <span class="ex">put his best foot forward</span>.</p>`;
+<p><b class="k">one's</b>, tel que tu l'apprends dans tes listes de vocabulaire, se remplace par le bon possessif, à la bonne personne et au bon temps : <span class="ex">The committee put its best foot forward. Philip puts his… They put their…</span></p>`;
 const TH_VS = [
  ['By accepting the cameras, the Queen…','In accepting the cameras, the Queen…','« En acceptant » exprime le moyen : by + V-ing.'],
  ['The more famous he became, the more…','More he became famous, more…','Plus… plus : the more… the more, avec the devant chaque comparatif.'],
- ['Showing the anointing would have destroyed…','To show the anointing would have destroyed…','En sujet, l\'anglais préfère le gérondif (V-ing) à l\'infinitif.'],
+ ['To put its best foot forward, the committee…','To put one\'s best foot forward, the committee…','One\'s se remplace toujours par le possessif du sujet : le comité → its.'],
  ['The committee feared the cameras would…','The committee feared that the cameras do not…','Pas de « ne » explétif ni de subjonctif : fear (that) + would.'],
  ['Charles blamed William for his attitude.','Charles blamed his attitude to William.','Blame sb for sth : la personne d\'abord, puis for + la chose.']
+];
+const TH_VS2 = [
+  ['William was hounded by the paparazzi.','William was hounded by the paparazzis.','Paparazzi est déjà un pluriel (un paparazzo, des paparazzi).'],
+  ['Millions of Britons (British people) watched.','Millions of British watched.','The British désigne le peuple entier et ne se compte pas. Pour compter : Britons ou British people. The British Isles = terme géographique qui inclut l\'Irlande.'],
+  ['The foreign guests arrived.','The strange guests arrived. / The foreigner guests arrived.','Foreign = adjectif (étranger) ; a foreigner = nom (un étranger) ; strange = bizarre ; a stranger = un inconnu.'],
+  ['The monarchy was out of step with the people.','The monarchy overstepped the people.','Out of step with = en décalage avec. Overstep the mark = dépasser les bornes.'],
+  ['27 million Britons tuned in to the coronation.','27 million Britons tuned into watch the coronation.','Tune in to + nom (préposition) ; tune in to watch (infinitif de but). Deux to différents.']
 ];
 const TH_EX = [
  {q:"En regardant la cérémonie à la télévision, des millions de familles se sont senties plus proches de la reine.", m:["Watching the ceremony on TV, millions of families felt closer to the Queen.","While watching the ceremony on TV, millions of families felt closer to the Queen."], k:[["^(while )?watching","Simultanéité : V-ing seul (ou while + V-ing), pas by."],["felt closer to","Prétérit (action datée) et closer to."]], e:"« En regardant » exprime ici la simultanéité, pas le moyen : V-ing, pas by."},
@@ -304,7 +324,7 @@ const TH_EX = [
  {q:"La monarchie de 1953 était-elle en décalage avec le peuple ? Philip le pensait.", m:["Was the 1953 monarchy out of step with the people? Philip thought so."], k:[["out of step with the people","out of step with."],["thought so","« le pensait » = thought so (pas thought it)."]], e:"« Je le pense » = I think so. Jamais « I think it »."},
  {q:"Le faste du couronnement fascina le monde entier.", m:["The pageantry of the coronation fascinated the whole world.","The coronation's pageantry fascinated the whole world."], k:[["pageantry","le faste = pageantry."],["the whole world","le monde entier = the whole world."]], e:"Pageantry est indénombrable. Le monde entier = the whole world."}
 ];
-const FR = {"Feeling humiliated, Philip refuses to kneel.": "Se sentant humilié, Philip refuse de s'agenouiller.", "Dressed in lace, Kate looks like a princess.": "Vêtue de dentelle, Kate ressemble à une princesse.", "Watching the ceremony, viewers could not see the anointing.": "En regardant la cérémonie, les téléspectateurs ne pouvaient pas voir l'onction.", "With the crowd cheering, the royals appeared.": "Sous les acclamations de la foule, la famille royale apparut.", "Churchill can't have been against TV.": "Churchill ne peut pas avoir été contre la télévision.", "The cameras must have been concealed.": "Les caméras ont dû être dissimulées.", "He should have knelt. (reproche)": "Il aurait dû s'agenouiller.", "She might have cried.": "Il se peut qu'elle ait pleuré.", "Never before had a coronation been televised.": "Jamais auparavant un couronnement n'avait été télévisé.", "Not only did TV bring the ceremony home, but…": "Non seulement la télévision a fait entrer la cérémonie dans les foyers, mais…", "Not only was the Queen crowned, but…": "Non seulement la reine fut couronnée, mais…", "Only when the Queen agreed did the committee accept.": "Ce n'est que lorsque la reine donna son accord que le comité accepta.", "Hardly had she left when the crowd cheered.": "À peine était-elle partie que la foule l'acclama.", "The committee objected to televising the anointing.": "Le comité s'opposa à ce que l'onction soit télévisée.", "Philip refused to kneel.": "Philip refusa de s'agenouiller.", "Philip accused her of enjoying power.": "Philip l'accusa d'aimer le pouvoir.", "He asked whether she would agree.": "Il demanda si elle accepterait.", "Churchill warned the Queen that…": "Churchill avertit la reine que…", "Twice as many people watched…": "Deux fois plus de gens ont regardé…", "There were fewer viewers in 2023.": "Il y avait moins de téléspectateurs en 2023.", "A far bigger audience.": "Un public bien plus nombreux.", "Half the population watched.": "La moitié de la population a regardé.", "Three times as big as…": "Trois fois plus grand que…", "By accepting the cameras, the Queen…": "En acceptant les caméras, la reine…", "The more famous he became, the more…": "Plus il devenait célèbre, plus…", "Showing the anointing would have destroyed…": "Montrer l'onction aurait détruit…", "The committee feared the cameras would…": "Le comité craignait que les caméras ne…", "Charles blamed William for his attitude.": "Charles reprocha à William son attitude."};
+const FR = {"With the crowd cheering, the royal family appeared.": "Sous les acclamations de la foule, la famille royale apparut.", "Hardly had Philip entered when the argument started.": "À peine Philip était-il entré que la dispute commença.", "To put its best foot forward, the committee…": "Pour faire bonne figure, le comité…", "William was hounded by the paparazzi.": "William était traqué par les paparazzis.", "Millions of Britons (British people) watched.": "Des millions de Britanniques ont regardé.", "The foreign guests arrived.": "Les invités étrangers sont arrivés.", "The monarchy was out of step with the people.": "La monarchie était en décalage avec le peuple.", "27 million Britons tuned in to the coronation.": "27 millions de Britanniques ont regardé le couronnement.", "Feeling humiliated, Philip refuses to kneel.": "Se sentant humilié, Philip refuse de s'agenouiller.", "Dressed in lace, Kate looks like a princess.": "Vêtue de dentelle, Kate ressemble à une princesse.", "Watching the ceremony, viewers could not see the anointing.": "En regardant la cérémonie, les téléspectateurs ne pouvaient pas voir l'onction.", "With the crowd cheering, the royals appeared.": "Sous les acclamations de la foule, la famille royale apparut.", "Churchill can't have been against TV.": "Churchill ne peut pas avoir été contre la télévision.", "The cameras must have been concealed.": "Les caméras ont dû être dissimulées.", "He should have knelt. (reproche)": "Il aurait dû s'agenouiller.", "She might have cried.": "Il se peut qu'elle ait pleuré.", "Never before had a coronation been televised.": "Jamais auparavant un couronnement n'avait été télévisé.", "Not only did TV bring the ceremony home, but…": "Non seulement la télévision a fait entrer la cérémonie dans les foyers, mais…", "Not only was the Queen crowned, but…": "Non seulement la reine fut couronnée, mais…", "Only when the Queen agreed did the committee accept.": "Ce n'est que lorsque la reine donna son accord que le comité accepta.", "Hardly had she left when the crowd cheered.": "À peine était-elle partie que la foule l'acclama.", "The committee objected to televising the anointing.": "Le comité s'opposa à ce que l'onction soit télévisée.", "Philip refused to kneel.": "Philip refusa de s'agenouiller.", "Philip accused her of enjoying power.": "Philip l'accusa d'aimer le pouvoir.", "He asked whether she would agree.": "Il demanda si elle accepterait.", "Churchill warned the Queen that…": "Churchill avertit la reine que…", "Twice as many people watched…": "Deux fois plus de gens ont regardé…", "There were fewer viewers in 2023.": "Il y avait moins de téléspectateurs en 2023.", "A far bigger audience.": "Un public bien plus nombreux.", "Half the population watched.": "La moitié de la population a regardé.", "Three times as big as…": "Trois fois plus grand que…", "By accepting the cameras, the Queen…": "En acceptant les caméras, la reine…", "The more famous he became, the more…": "Plus il devenait célèbre, plus…", "Showing the anointing would have destroyed…": "Montrer l'onction aurait détruit…", "The committee feared the cameras would…": "Le comité craignait que les caméras ne…", "Charles blamed William for his attitude.": "Charles reprocha à William son attitude."};
 const frl = y => FR[y.replace(/\\'/g,"'")] ? `<div class="fr">${FR[y]}</div>` : '';
 /* ---------- render ---------- */
 const tabs = [['intro','Mode d\'emploi'], ...G.map(g=>[g.id,g.t]), ['voc','Vocabulaire'], ['theme','Thème']];
@@ -531,14 +551,65 @@ function closeHelp(){ document.getElementById('modal').classList.remove('show');
 
 let THMODE='10', THSET=null;
 const tnorm = s => s.toLowerCase().replace(/[’‘]/g,"'").normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,' ').trim();
+
+const CH = [
+ {t:"The committee wanted to put [[one's]] best foot forward for the state visit.", fix:"its", fr:"Le comité voulait faire bonne figure pour la visite d'État.", e:"<b>One's</b>, tel que tu l'apprends dans tes listes de vocabulaire, se remplace par le bon possessif, à la bonne personne : le comité → <b>its</b>."},
+ {t:"After his mother's death, William was hounded by the [[paparazzis]].", fix:"paparazzi", fr:"Après la mort de sa mère, William était traqué par les paparazzis.", e:"<b>Paparazzi</b> est déjà un pluriel (un <i>paparazzo</i>, des <i>paparazzi</i>) : pas de -s."},
+ {t:"In 1981, millions of [[British]] watched the royal wedding on TV.", fix:"Britons (British people)", fr:"En 1981, des millions de Britanniques ont regardé le mariage royal à la télévision.", e:"<b>The British</b> désigne le peuple entier et ne se compte pas. Pour compter : <b>Britons</b> ou <b>British people</b>."},
+ {t:"The Omani delegation and other [[foreigner]] guests attended the state banquet.", fix:"foreign", fr:"La délégation omanaise et d'autres invités étrangers ont assisté au dîner d'État.", e:"Devant un nom, il faut l'adjectif <b>foreign</b>. <i>A foreigner</i> est un nom (une personne), et <i>strange</i> veut dire « bizarre »."},
+ {t:"At St Andrews, William did not want to be stared at by [[foreigners]] in the street.", fix:"strangers", fr:"À St Andrews, William ne voulait pas être dévisagé par des inconnus dans la rue.", e:"<b>A stranger</b> = un inconnu (quelqu'un qu'on ne connaît pas, il peut être écossais). <i>A foreigner</i> = quelqu'un qui vient d'un autre pays."},
+ {t:"For Philip, a monarchy without television would be [[overstepping]] with the times.", fix:"out of step", fr:"Pour Philip, une monarchie sans télévision serait en décalage avec son époque.", e:"<b>Out of step with</b> = en décalage avec. <i>Overstep the mark</i> = dépasser les bornes : rien à voir."},
+ {t:"When Philip refused to kneel, the Queen felt he had overstepped the mark.", fix:null, fr:"Quand Philip refusa de s'agenouiller, la reine estima qu'il avait dépassé les bornes.", e:"Aucune erreur : <b>overstep the mark</b> = dépasser les bornes, au past perfect après <i>felt</i>."},
+ {t:"In 1953, millions of families tuned [[into]] watch the coronation live.", fix:"in to", fr:"En 1953, des millions de familles ont allumé leur poste pour regarder le couronnement en direct.", e:"<b>Tuned in to watch</b> : <i>tune in</i>, puis <i>to watch</i> (infinitif de but). <i>Into</i> en un mot est une préposition : impossible devant un verbe."},
+ {t:"Never before had a royal wedding drawn such a huge TV audience.", fix:null, fr:"Jamais auparavant un mariage royal n'avait attiré une telle audience.", e:"Aucune erreur : <b>Never before</b> en tête, puis l'inversion <b>had + sujet</b>."},
+ {t:"The more Willsmania grew, [[more]] William shied away from the cameras.", fix:"the more", fr:"Plus la Willsmania grandissait, plus William fuyait les caméras.", e:"« Plus… plus… » → <b>the more… the more…</b> : <i>the</i> devant chaque comparatif."},
+ {t:"The committee feared that close-ups [[will]] reveal too much of the ceremony.", fix:"would", fr:"Le comité craignait que les gros plans n'en montrent trop.", e:"<b>Fear (that) + would</b> : ni subjonctif, ni « ne » explétif. Au passé, <i>will</i> devient <i>would</i>."},
+ {t:"Many locals blamed their problems [[to]] the refugees.", fix:"on", fr:"Beaucoup d'habitants reprochaient leurs problèmes aux réfugiés.", e:"<b>Blame sth on sb</b> ou <b>blame sb for sth</b>. Jamais <i>blame sth to sb</i> : c'est un calque de « reprocher à »."},
+ {t:"The Queen accused Philip [[to]] be selfish.", fix:"of being", fr:"La reine accusa Philip d'être égoïste.", e:"<b>Accuse sb of + V-ing</b> : <i>of</i>, puis un gérondif."},
+ {t:"For Edward, the ritual was nothing [[than]] smoke and mirrors.", fix:"but", fr:"Pour Edward, le rituel n'était que de la poudre aux yeux.", e:"« Ne… que » → <b>nothing but</b> (ou <b>only</b>). <i>Nothing than</i> n'existe pas."},
+ {t:"Hounded by the paparazzi, the young prince felt like public property.", fix:null, fr:"Traqué par les paparazzis, le jeune prince avait l'impression d'appartenir au public.", e:"Aucune erreur : <b>paparazzi</b> est bien au pluriel, et le participe passé <i>hounded</i> renvoie au prince, sujet de la principale."}
+];
+let CHSET=[], CHI=0, CHSCORE=0;
+function chasseStart(){ CHSET = shuffle(CH); CHI=0; CHSCORE=0; chasseRender(); }
+function chasseRender(){
+  const box=document.getElementById('chbox'); if(!box) return; box.innerHTML='';
+  if(CHI>=CHSET.length){
+    box.appendChild(el(`<div class="item"><p><b>Score : ${CHSCORE} / ${CHSET.length}</b></p><p class="small">Les pièges ratés sont dans « 📒 Revoir tous les pièges », en bas de l'onglet. Passe maintenant aux phrases à traduire.</p><div class="row"><button class="btn alt">🔀 Recommencer</button></div></div>`));
+    box.querySelector('button').onclick=chasseStart; return; }
+  const c=CHSET[CHI];
+  const parts=c.t.split(/(\[\[.*?\]\])/).filter(x=>x!=='');
+  let html='';
+  parts.forEach(p=>{
+    if(p.startsWith('[[')){ html+=`<span class="tok" data-bad="1">${p.slice(2,-2)}</span> `; }
+    else p.trim().split(/\s+/).forEach(w=>{ html+=`<span class="tok">${w}</span> `; });
+  });
+  const it=el(`<div class="item"><p class="small">Phrase ${CHI+1} / ${CHSET.length} · Score : ${CHSCORE}</p><div class="q" style="font-weight:400;line-height:2">${html}</div><div class="row"><button class="btn alt" id="chok">✓ Pas d'erreur</button></div><div class="fb"></div></div>`);
+  box.appendChild(it);
+  const F=it.querySelector('.fb'); let done=false;
+  const correct = c.fix===null ? c.t : c.t.replace(/\[\[(.*?)\]\]/, `<b class="v">${c.fix}</b>`);
+  const finish=(ok,msg)=>{ if(done) return; done=true; if(ok) CHSCORE++;
+    it.querySelectorAll('.tok').forEach(t=>{ t.style.cursor='default'; if(t.dataset.bad) t.classList.add('bad'); });
+    F.innerHTML=`<div class="verdict ${ok?'y':'n'}">${msg}</div>`+
+      (c.fix===null?'':`<p><span class="x">✗</span> ${c.t.match(/\[\[(.*?)\]\]/)[1]} → <span class="v">✓</span> <b>${c.fix}</b></p>`)+
+      `<p><span class="v">✓</span> ${correct.replace(/\[\[|\]\]/g,'')}<br><span class="small"><i>${c.fr}</i></span></p><p><b>Pourquoi ?</b> ${c.e}</p><div class="row"><button class="btn">Suivant →</button></div>`;
+    F.classList.add('show'); F.querySelector('button').onclick=()=>{ CHI++; chasseRender(); }; };
+  it.querySelectorAll('.tok').forEach(t=> t.onclick=()=>{
+    if(done) return;
+    if(t.dataset.bad) finish(true,'Bien vu !');
+    else { t.classList.add('miss'); finish(false, c.fix===null ? 'Non : cette phrase était juste.' : 'Ce n\'est pas ce mot-là.'); }
+  });
+  it.querySelector('#chok').onclick=()=> finish(c.fix===null, c.fix===null ? 'Exact : aucune erreur.' : 'Il y avait une erreur.');
+}
 function themeTab(){
-  const s = el(`<section><h2>Thème : traduire en anglais</h2><h3>Les pièges du thème</h3><div class="box">${TH_RULE}</div><h3>Ceci plutôt que cela</h3></section>`);
-  TH_VS.forEach(([y,n,w])=> s.appendChild(el(`<div class="vs"><div class="y"><span class="v">✓</span> ${y}${frl(y)}</div><div class="n"><span class="x">✗</span> ${n}</div><div class="why">${w}</div></div>`)));
-  s.appendChild(el(`<h3>Entraînement</h3>`));
+  const s = el(`<section><h2>Thème : traduire en anglais</h2><h3>Spot the mistake</h3><p class="small">Touche le mot fautif, ou « ✓ Pas d'erreur » si la phrase est juste. L'explication s'affiche après ta réponse.</p><div id="chbox"></div><h3>Translate</h3></section>`);
   s.appendChild(el(`<div class="row" style="align-items:center"><label><input type="radio" name="thm" value="10" ${THMODE==='10'?'checked':''}> 10 phrases au hasard</label><label><input type="radio" name="thm" value="all" ${THMODE==='all'?'checked':''}> Toutes les phrases (${TH_EX.length})</label><button class="btn alt" id="thdraw">🔀 Nouveau tirage</button></div>`));
   s.appendChild(el(`<p class="small">Traduis, puis clique sur <b>Vérifier</b> : les points clés de la phrase sont contrôlés un par un. D'autres traductions peuvent être justes : compare aussi avec le modèle.</p>`));
   const box = el(`<div id="thbox"></div>`); s.appendChild(box);
+  const rec = el(`<details class="item" style="margin-top:24px"><summary style="cursor:pointer;font-weight:600">📒 Revoir tous les pièges</summary><div class="box">${TH_RULE}</div></details>`);
+  [...TH_VS2, ...TH_VS].forEach(([y,n,w])=> rec.appendChild(el(`<div class="vs"><div class="y"><span class="v">✓</span> ${y}${frl(y)}</div><div class="n"><span class="x">✗</span> ${n}</div><div class="why">${w}</div></div>`)));
+  s.appendChild(rec);
   M.appendChild(s);
+  chasseStart();
   const draw = ()=>{ const all = shuffle(TH_EX); THSET = THMODE==='10' ? all.slice(0,10) : all; renderTh(); };
   s.querySelectorAll('input[name=thm]').forEach(r=> r.onchange = ()=>{ THMODE = r.value; draw(); });
   s.querySelector('#thdraw').onclick = draw;
