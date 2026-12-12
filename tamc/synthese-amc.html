@@ -79,10 +79,10 @@ a{color:var(--teal)}
 <h2>Mode d'emploi</h2>
 <p>Hello {A}, {G}, {L}, {E}, {J} and {R} 👋 Cette page t'entraîne à la synthèse du bac, celle qui t'attend au devoir commun de janvier puis en juin. Chaque exercice tire <b>10 questions au hasard</b> dans une banque : clique sur <b>🔀 Nouveau tirage</b> pour en avoir d'autres. Ton meilleur score est gardé sur ton appareil.</p>
 <div class="box"><b>Ordre conseillé :</b> 1. La méthode (à lire) → 2. Know your documents → 3. Decode the prompt → 4. Pick the verb → 5. Linking words → 6. Refer to the documents → 7. Level up → 8. ⚡ C1 Life Hacks → 9. Self-test. Les onglets Pick the verb, Linking words et Level up ont deux niveaux : commence en B2, finis en C1. Come on, take it to C1.</div>
-<p class="small">Les résumés d'articles de cette page sont <b>fictifs</b> : ils servent à t'entraîner, ne les cite pas dans une copie.</p>
+<p class="small">Les résumés d'articles de cette page sont <b>fictifs</b> (sauf les dossiers des vrais sujets de bac, dans Decode the prompt) : ils servent à t'entraîner, ne les cite pas dans une copie.</p>
 <h3>Ton tableau de bord</h3>
 <table class="dash" id="dash"></table>
-<p><button class="btn alt" id="helpBtn">📵 Je n'arrive pas à ouvrir la page, pourquoi ?</button></p>
+<p><button class="btn alt" id="helpBtn">📵 Je n'arrive pas à ouvrir la page, pourquoi ?</button> <button class="btn alt" id="resetBtn">↺ Remettre mes scores à zéro</button></p>
 </section>
 
 <!-- ============ LA METHODE ============ -->
@@ -144,7 +144,7 @@ a{color:var(--teal)}
 <!-- ============ DECODE ============ -->
 <section class="tab" id="t-decode" data-label="Decode the prompt">
 <h2>Decode the prompt</h2>
-<p>Pour chaque consigne : repère le thème, choisis la meilleure problématique, puis le meilleur plan. <span class="small">3 consignes par tirage.</span></p>
+<p>Pour chaque consigne : repère le thème, choisis la meilleure problématique, puis le meilleur plan, et enfin la phrase qui présente le dossier dans l'introduction. <span class="small">3 consignes par tirage.</span></p>
 <div class="bar"><button class="btn" data-new="decode">🔀 Nouveau tirage</button><span class="score" id="sc-decode"></span></div>
 <div id="z-decode"></div>
 </section>
@@ -308,36 +308,35 @@ const LINK = [
 
 // Refer : tokens, k = index du passage fautif
 const REFER = [
-{t:["As shown in ","document a",", rents have soared since 2020."],k:1,e:"La lettre reste en majuscule : document A."},
-{t:["Doc A argues"," that the tour was a failure."],k:0,e:"L'abréviation « doc. A » ne s'emploie qu'entre parenthèses : Document A argues…"},
-{t:["The figures in ","the document B"," reveal a generational gap."],k:1,e:"Pas d'article devant une étiquette : document B."},
-{t:["Document 1"," denounces fast fashion."],k:0,e:"Au bac, les documents sont désignés par des lettres : Document A."},
-{t:["The poll ","(Doc A)"," shows that most respondents agree."],k:1,e:"Entre parenthèses : (doc. A), avec un d minuscule et un point."},
-{t:["Document C ","talks about"," the cost of living."],k:1,e:"« talks about » relève de l'oral : deals with / is about."},
-{t:["The article ","discusses about"," the issue of housing."],k:1,e:"« discuss » se construit sans préposition : discusses the issue."},
-{t:["I think that"," the reform has failed."],k:0,e:"Pas d'opinion personnelle dans la synthèse. Modalise : The reform has arguably failed."},
-{t:["In conclusion",", all three documents agree that the Crown must adapt."],k:0,e:"Formule scolaire à éviter : Overall, / Thus,"},
-{t:["{G}'s report (document A) points out the problem, ","which is borne out by doc. B","."],k:1,e:"Hors parenthèses, on écrit le mot en entier : which is borne out by document B."},
-{t:["document B"," highlights the role of young voters."],k:0,e:"En début de phrase : Document B (majuscule)."},
-{t:["Documents A and c"," both denounce the policy."],k:0,e:"La lettre reste en majuscule : Documents A and C."},
-{t:["The first document"," is an article from The Times."],k:0,e:"On désigne le document par sa lettre : Document A is an article…"},
-{t:["Document B ","emphasises on"," the urgency of the situation."],k:1,e:"« emphasise » se construit sans « on »."},
-{t:["The cartoon (document C) ","says"," that politicians are hypocrites."],k:1,e:"Un dessin ne « dit » rien : satirises / mocks / portrays politicians as hypocrites."},
-{t:["Firstly, document A says… Secondly, document B says… Finally, document C says…"],k:0,e:"Plan document par document : c'est un résumé, pas une synthèse. Organise par idées."},
-{t:["The poll (document C) ","denounces"," the government's record."],k:1,e:"Un sondage mesure, il ne dénonce pas : reveals / indicates."},
-{t:["Document A ","criticises against"," the new law."],k:1,e:"« criticise » se construit directement : criticises the new law."},
-{t:["{R.}, 34, a veteran reporter, says the tour ","\"was a failure\" (doc. A, line 12)","."],k:1,e:"Convention de la classe : (doc. A, l. 12), avec l'abréviation « l. »."},
-{t:["Document B ","insists to"," say that the policy is fair."],k:1,e:"« insist on + V-ing » ou « insist that » : insists that the policy is fair."},
-{t:["As {J}, an environmental activist, puts it in ","Document A",", \"there is no planet B\"."],k:1,e:"Dans la phrase : document A, avec un d minuscule."},
-{t:["Document C ","is a poll that it shows"," a decline in support."],k:1,e:"Pronom en trop : Document C is a poll that shows…"},
-{t:["To sum up, I agree with document B because ","it is the most convincing","."],k:1,e:"Aucun jugement personnel sur les documents : la synthèse rend compte, elle ne tranche pas."},
-{t:["According to ","document A's",", tourism creates jobs."],k:1,e:"« According to document A, » : pas de génitif."},
-{t:["Document B, ","whom"," is an editorial, supports the ban."],k:1,e:"Pour une chose : which. Document B, which is an editorial…"},
-{t:["The figures in document C ","proves"," that the trend is real."],k:1,e:"Sujet pluriel (figures) → prove ; et « prove » est souvent trop fort : suggest / show."},
-{t:["{L}'s poll (","doc. c","), shows a sharp rise."],k:1,e:"La lettre reste en majuscule : (doc. C)."},
-{t:["Document A ","explains about"," the causes of the crisis."],k:1,e:"« explain » se construit sans « about »."},
-{t:["Thanks to ","document B",", we understand that the policy failed."],k:0,e:"« Thanks to » = grâce à : formule maladroite et personnelle (« we »). Mieux : Document B suggests that…"},
-{t:["The article (document A) ","talks of"," a \"perfect storm\"."],k:1,e:"Préférez un verbe précis : The article describes the tour as a \"perfect storm\"."}
+{t:["Since 2020,", " rents have soared,", " as shown in ", "document a."],k:3,e:"La lettre reste en majuscule : document A."},
+{t:["Doc A"," firmly argues"," that the royal tour"," was a failure."],k:0,e:"L'abréviation « doc. A » ne s'emploie qu'entre parenthèses : Document A argues…"},
+{t:["The document B", " reveals", " a generational gap", " among voters."],k:0,e:"Pas d'article devant une étiquette : document B."},
+{t:["Document 1"," denounces"," fast fashion"," in no uncertain terms."],k:0,e:"Au bac, les documents sont désignés par des lettres : Document A."},
+{t:["The poll", " (Doc A)", " shows that", " most respondents agree."],k:1,e:"Entre parenthèses : (doc. A), avec un d minuscule et un point."},
+{t:["Like document A,", " document C", " talks about", " the cost of living."],k:2,e:"« talks about » relève de l'oral : deals with / is about."},
+{t:["Published in 2024,", " the article", " discusses about", " the issue of housing."],k:2,e:"« discuss » se construit sans préposition : discusses the issue."},
+{t:["Overall,"," I think that"," the reform"," has failed."],k:1,e:"Pas d'opinion personnelle dans la synthèse. Modalise : The reform has arguably failed."},
+{t:["In conclusion",", all three documents"," agree that"," the Crown must adapt."],k:0,e:"Formule scolaire à éviter : Overall, / Thus,"},
+{t:["{G}'s report (document A)", " points out the problem,", " a view", " which is borne out by doc. B."],k:3,e:"Hors parenthèses, on écrit le mot en entier : which is borne out by document B."},
+{t:["document B"," highlights"," the role"," of young voters."],k:0,e:"En début de phrase : Document B (majuscule)."},
+{t:["Interestingly,"," documents A and c"," both denounce"," the policy."],k:1,e:"La lettre reste en majuscule : documents A and C."},
+{t:["The first document"," is an article"," published in"," The Times."],k:0,e:"On désigne le document par sa lettre : Document A is an article…"},
+{t:["Document B,", " in stark contrast,", " clearly", " emphasises on the urgency of the situation."],k:3,e:"« emphasise » se construit sans « on »."},
+{t:["The cartoon (document C)", " says that", " politicians", " are hypocrites."],k:1,e:"Un dessin ne « dit » rien : satirises / mocks / portrays politicians as hypocrites."},
+{t:["Published in March,", " the poll (document C)", " denounces", " the government's record."],k:2,e:"Un sondage mesure, il ne dénonce pas : reveals / indicates."},
+{t:["Unlike document B,", " document A", " strongly", " criticises against the new law."],k:3,e:"« criticise » se construit directement : criticises the new law."},
+{t:["{R.}, 34, a veteran reporter,", " says the tour", " was \"a failure\"", " (doc. A, line 12)."],k:3,e:"Convention de la classe : (doc. A, l. 12), avec l'abréviation « l. »."},
+{t:["Document B", " insists to say", " that the policy", " is fair."],k:1,e:"« insist on + V-ing » ou « insist that » : insists that the policy is fair."},
+{t:["As {J}, an environmental activist,", " puts it", " in Document A,", " \"there is no planet B\"."],k:2,e:"Dans la phrase : document A, avec un d minuscule."},
+{t:["Document C", " is a poll", " that it shows", " a decline in support."],k:2,e:"Pronom en trop : Document C is a poll that shows…"},
+{t:["I agree with document B", " because", " it is", " the most convincing."],k:0,e:"Aucun jugement personnel sur les documents : la synthèse rend compte, elle ne tranche pas."},
+{t:["Tourism creates jobs,", " according to", " document A's", ", which focuses on Spain."],k:2,e:"Pas de génitif : according to document A."},
+{t:["Document B,", " whom", " is an editorial,", " supports the ban."],k:1,e:"Pour une chose : which. Document B, which is an editorial…"},
+{t:["The figures", " in document C", " proves", " that the trend is real."],k:2,e:"Sujet pluriel (figures) → prove ; et « prove » est souvent trop fort : suggest / show."},
+{t:["A sharp rise", " is revealed by", " {L}'s poll", " (doc. c)."],k:3,e:"La lettre reste en majuscule : (doc. C)."},
+{t:["Document A", " explains about", " the causes", " of the crisis."],k:1,e:"« explain » se construit sans « about »."},
+{t:["Thanks to document B, we understand", " that the policy", " failed", " in rural areas."],k:0,e:"« Thanks to » = grâce à : formule maladroite et personnelle (« we »). Mieux : Document B suggests that…"},
+{t:["Ironically,", " the article (document A)", " talks of", " a \"perfect storm\"."],k:2,e:"Préférez un verbe précis : The article describes the tour as a \"perfect storm\"."}
 ];
 
 // Level up : f = phrase B1 ; o = [texte, 'c1'|'b2'|'ko', explication]
@@ -424,7 +423,8 @@ const SELF = [
 ["Une synthèse peut se contenter d'opposer « for » et « against ».",0,"Faux : Eduscol pointe les oppositions binaires ; on attend de la nuance."],
 ["« Documents A and C both suggest… » respecte la convention.",1,"Oui : D majuscule en début de phrase, lettres en majuscule."],
 ["Un dessin de presse peut « mock » ou « satirise ».",1,"Oui : ce sont les verbes de la satire."],
-["Il vaut mieux écrire « I think that… » pour montrer son esprit critique.",0,"Faux : pas d'opinion. Modalise : arguably, it could be argued that…"]
+["Il vaut mieux écrire « I think that… » pour montrer son esprit critique.",0,"Faux : pas d'opinion. Modalise : arguably, it could be argued that…"],
+["Un plan « Firstly, document A says… Secondly, document B says… Finally, document C says… » est acceptable s'il est bien rédigé.",0,"Faux : c'est un plan document par document, donc un résumé, pas une synthèse. Organise ta synthèse par idées, en croisant les documents dans chaque partie."]
 ];
 
 // Decode
@@ -470,6 +470,252 @@ const DECODE = [
  pr:[["Do social media strengthen or threaten democracy, and can they be regulated?",1,"Couvre les trois guidages."],["Do you use TikTok?",0,"Personnel."],["When was Facebook created?",0,"Factuel."]],
  pl:[["I. A threat: misinformation — II. A tool: mobilisation — III. The challenge of regulation",1,"Trois guidages, trois parties."],["I. Instagram — II. TikTok — III. X",0,"Plan par réseaux, sans problématique."],["I. Documents A and B — II. Document C",0,"Plan par documents."]]}
 ];
+// Decode d) : présentation du dossier (même ordre que DECODE ; les 3 premiers = vrais sujets de bac, sources vérifiées)
+const DOSS = [
+{
+"docs": [
+"Document A: article, The Independent (30 October 2021) — \"Sheffield named as UK's most sustainable city\"",
+"Document B: article, The Yorkshire Post (26 September 2022) — \"Labour pledges to make Sheffield the Steel City once again\"",
+"Document C: letter to the press by Martin Phipps, Green Party councillor, sheffieldgreenparty.org.uk (9 November 2021) — \"Sheffield – Europe's greenest city?\""
+],
+"o": [
+[
+"The dossier brings together a 2021 Independent article hailing Sheffield as the UK's most sustainable city (document A), a 2022 Yorkshire Post report on Labour's pledge to revive the \"Steel City\" (document B) and a letter in which Green Party councillor Martin Phipps weighs up the city's green credentials (document C).",
+1,
+"Une seule phrase : nature, source, date et angle de chaque document, sans résumer leur contenu."
+],
+[
+"Document A is an article from The Independent, document B is an article from The Yorkshire Post and document C is a letter.",
+"b2",
+"Correct, mais c'est un catalogue : on ne voit ni l'angle de chaque document ni ce qui les relie."
+],
+[
+"This dossier is composed of two articles of newspapers and a letter of a politician who talks about Sheffield.",
+0,
+"Calques (« is composed of », « articles of newspapers », « of a politician »), « talks about » (oral), et aucune source n'est nommée."
+]
+]
+},
+{
+"docs": [
+"Document A: article, The Irish Times (12 April 2016) — \"Ireland is finally recognising the potential of its diaspora\"",
+"Document B: article, IrishCentral (July 2020) — \"Ireland has become an 'unlikely diplomatic superpower,' says The Economist\"",
+"Document C: chart, Central Statistics Office, Ireland (31 August 2021) — population and migration estimates"
+],
+"o": [
+[
+"The documents under study consist of a 2016 Irish Times article on Ireland's belated recognition of its diaspora (document A), a 2020 IrishCentral piece relaying The Economist's view of Ireland as an \"unlikely diplomatic superpower\" (document B) and a 2021 Central Statistics Office chart of population and migration estimates (document C).",
+1,
+"« consist of » + la nature précise de chaque document (article, piece, chart) et son angle."
+],
+[
+"Document A is an article from The Irish Times, document B is an article from a website and document C is a chart.",
+"b2",
+"Juste, mais plat : « an article from a website » ne nomme pas la source, et rien n'indique l'angle."
+],
+[
+"Document A and B are articles of irish newspapers and the document C is a statistic of the CSO which shows that Ireland is very attractive.",
+0,
+"« Documents A and B » (pluriel), « Irish » (majuscule), « articles of », « the document C », « a statistic » (→ a chart), et une interprétation dès l'intro."
+]
+]
+},
+{
+"docs": [
+"Document A: article, The Guardian (30 November 2021) — \"Barbados parts way with the Queen and becomes world's newest republic\"",
+"Document B: article, The New York Times (11 September 2022) — \"With Queen gone, former colonies find a moment to rethink lasting ties\"",
+"Document C: map, The Council on Foreign Relations (9 September 2022) — countries where King Charles III is head of state"
+],
+"o": [
+[
+"Bringing together a Guardian report on Barbados becoming a republic (document A), a New York Times article on former colonies rethinking their ties after the Queen's death (document B) and a Council on Foreign Relations map of the countries where Charles III is head of state (document C), the dossier examines how Commonwealth countries are reassessing their links with the Crown.",
+1,
+"Participe en tête (« Bringing together… ») : les trois documents et le fil qui les relie tiennent en une phrase."
+],
+[
+"Document A is an article from The Guardian, document B is an article from The New York Times and document C is a map.",
+"b2",
+"Correct, mais catalogue : aucun angle, aucun lien entre les documents."
+],
+[
+"The first document is an article of The Guardian about Barbados, who left the Queen, the second is an article of the New York Times and the third is a card.",
+0,
+"Les documents se désignent par leur lettre ; « of » (→ from / in) ; « who » pour un pays ; « left the Queen » simpliste ; « card » (faux ami → map)."
+]
+]
+},
+{
+"docs": [
+"Document A: news report, The Guardian (2025) — English schools going phone-free",
+"Document B: survey, Pew Research Center (2024) — teachers' and parents' views on phone bans",
+"Document C: opinion piece by {E}, 17, Teen Vogue (2025)"
+],
+"o": [
+[
+"The documents under study consist of a Guardian report on English schools going phone-free (document A), a Pew Research Center survey of teachers and parents (document B) and an opinion piece in which {E}, a seventeen-year-old student, defends pupils' right to their phones (document C).",
+1,
+"Une phrase : nature, source et angle de chaque document, sans résumer le contenu."
+],
+[
+"Document A is an article from The Guardian. Document B is a survey and document C is an opinion piece by {E}.",
+"b2",
+"Correct, mais catalogue : on ne voit pas en quoi les documents diffèrent."
+],
+[
+"This dossier is composed of a press article of The Guardian, a sondage of Pew and the document C, who is the opinion of {E}.",
+0,
+"Calques (« is composed of », « article of », « sondage »), « the document C », « who » pour une chose."
+]
+]
+},
+{
+"docs": [
+"Document A: article, The Sydney Morning Herald (2023) — the Voice referendum",
+"Document B: photograph, Reuters (2024) — an Invasion Day march in Melbourne",
+"Document C: speech by Senator {A} (2024)",
+"Document D: bar chart, Parliamentary Library (2022) — Indigenous MPs since 1971"
+],
+"o": [
+[
+"Spanning press coverage of the 2023 Voice referendum (document A), a Reuters photograph of an Invasion Day march (document B), a speech by Senator {A} (document C) and a chart tracking Indigenous representation in Parliament (document D), the dossier explores how Indigenous Australians seek recognition.",
+1,
+"Le participe en tête (« Spanning… ») réunit les quatre documents en une phrase."
+],
+[
+"There are four documents: an article, a photo, a speech and a chart about Indigenous Australians.",
+"b2",
+"Aucune source, aucun angle : on ne sait rien des documents."
+],
+[
+"Document A is an article who talks about the referendum, the document B is a picture of a manifestation, Doc C is a discourse of {A} and document D is a graphic.",
+0,
+"« who », « talks about », « the document B », faux amis (manifestation → protest, discourse → speech, graphic → chart), « Doc C » hors parenthèses."
+]
+]
+},
+{
+"docs": [
+"Document A: investigative report, BBC News (2025) — textile waste in Ghana",
+"Document B: line graph, UN Environment Programme (2024) — global clothing production, 2000–2024",
+"Document C: op-ed by designer {L}, Vogue Business (2025)"
+],
+"o": [
+[
+"The dossier brings together a BBC investigation into textile waste in Ghana (document A), UN data charting the boom in clothing production since 2000 (document B) and an op-ed in which designer {L} champions second-hand fashion (document C).",
+1,
+"« brings together » et des noms précis (investigation, data, op-ed)."
+],
+[
+"The documents are a BBC report from 2025, a graph from 2024 and an article written by {L} in 2025.",
+"b2",
+"Descriptif ; « article » est trop vague pour une tribune (op-ed)."
+],
+[
+"The document A is a reportage of the BBC, document B shows that the production has doubled and in document C {L} says it's bad.",
+0,
+"« The document A », « reportage » (faux ami), « of the BBC », résumé du contenu dès l'intro, « says it's bad » (registre oral)."
+]
+]
+},
+{
+"docs": [
+"Document A: feature article, The New York Times (2024) — young adults priced out of home ownership",
+"Document B: bar chart, Pew Research Center (2023) — under-30s who expect to be better off than their parents",
+"Document C: cartoon by {J}, The New Yorker (2024)"
+],
+"o": [
+[
+"Combining a New York Times feature on young adults priced out of home ownership (document A), a Pew Research Center chart on generational optimism (document B) and a cartoon by {J} published in The New Yorker (document C), the dossier sheds light on how young Americans relate to the American Dream.",
+1,
+"Participe en tête + « sheds light on » : le dossier est présenté avec son fil conducteur."
+],
+[
+"Document A is an article from the New York Times, document B is a chart and document C is a cartoon.",
+"b2",
+"Catalogue sans angle."
+],
+[
+"In this dossier, we will study an article of the New York Times, a diagram of Pew and a caricature of {J} which criticizes the American Dream.",
+0,
+"« we will study » (scolaire et personnel), « of » partout, « diagram » (→ bar chart), « caricature » (→ cartoon), interprétation prématurée."
+]
+]
+},
+{
+"docs": [
+"Document A: editorial, The Guardian (2023) — calls for a slimmed-down monarchy",
+"Document B: poll, YouGov (2024) — support for the monarchy by age group",
+"Document C: interview, BBC News (2022) — {G}, a Jamaican campaigner for a republic"
+],
+"o": [
+[
+"The documents under study consist of a 2023 Guardian editorial calling for a slimmed-down monarchy (document A), a YouGov poll breaking down support for the Crown by age (document B) and a BBC interview with {G}, a Jamaican campaigner for a republic (document C).",
+1,
+"La formule « consist of », avec l'angle de chaque document."
+],
+[
+"Document A is an editorial, document B is a poll and document C is an interview with {G}.",
+"b2",
+"Juste, mais plat."
+],
+[
+"The first document is an article of The Guardian, the second one a survey of YouGov, and the third an interview where {G} says she hates the King.",
+0,
+"Les documents se désignent par leur lettre ; « of » partout ; résumé caricatural qui frôle le contresens."
+]
+]
+},
+{
+"docs": [
+"Document A: news report, The Independent (2023) — activists disrupt a major sporting event",
+"Document B: photograph, AFP (2024) — protesters glued to a motorway",
+"Document C: poll, YouGov (2023) — public support for disruptive protest"
+],
+"o": [
+[
+"The dossier combines a report in The Independent on activists disrupting a major sporting event (document A), an AFP photograph of protesters glued to a motorway (document B) and a YouGov poll measuring public support for disruptive protest (document C).",
+1,
+"Une phrase, trois natures différentes (report, photograph, poll) bien identifiées."
+],
+[
+"The three documents deal with climate activists: an article, a photo and a poll.",
+"b2",
+"« deal with » est bien, mais aucune source n'est donnée."
+],
+[
+"Document A relates an action of militants, document B is a photo who shows them on the road and document C is a sondage.",
+0,
+"« militants » (faux ami → activists), « relates », « who » pour une chose, « sondage »."
+]
+]
+},
+{
+"docs": [
+"Document A: article, The Atlantic (2024) — disinformation during an election campaign",
+"Document B: infographic, Ofcom (2025) — where young people get their news",
+"Document C: speech by an EU Commissioner (2024) — defending the Digital Services Act"
+],
+"o": [
+[
+"The dossier offers three contrasting perspectives: an Atlantic article on disinformation during an election campaign (document A), an Ofcom infographic on young people's news habits (document B) and a speech in which an EU Commissioner defends the Digital Services Act (document C).",
+1,
+"Les deux-points annoncent ce qui relie les documents (contrasting perspectives), puis les énumèrent."
+],
+[
+"Document A is an article, document B is an infographic from Ofcom and document C is a speech.",
+"b2",
+"Catalogue : une seule source nommée, aucun angle."
+],
+[
+"Document A, B and C talk about social networks: the first is an article of The Atlantic, the second an infography and the third a discours.",
+0,
+"« Documents A, B and C » (pluriel), « talk about », « article of », « infography » (→ infographic), « discours » (→ speech)."
+]
+]
+}
+];
+DECODE.forEach((it,i)=>{it.dd=DOSS[i];});
+
 
 
 // Natures de documents : [nature EN, FR, ce qu'il faut regarder, verbes, phrase modèle, piège]
@@ -569,9 +815,14 @@ function drawSelf(){const z=$("#z-self");z.innerHTML="";const items=shuffle(SELF
       ex.innerHTML=(good?'<div class="ok">✓ Exact.</div>':'<div class="ko">✗ Non.</div>')+"<div>"+esc(it[2])+"</div>";ex.style.display="block";
       state.self.done++;if(good)state.self.ok++;scoreLine("self");};tf.appendChild(b);});
     d.appendChild(tf);d.appendChild(ex);z.appendChild(d);});}
-function drawDecode(){const z=$("#z-decode");z.innerHTML="";const items=shuffle(DECODE).slice(0,3);state.decode={ok:0,done:0,n:items.length*3};scoreLine("decode");
+function drawDecode(){const z=$("#z-decode");z.innerHTML="";const items=shuffle(DECODE).slice(0,3);state.decode={ok:0,done:0,n:items.length*4};scoreLine("decode");
   items.forEach((it,i)=>{const h=document.createElement("div");h.className="item";h.innerHTML=`<div><span class="num">Consigne ${i+1}</span><span class="small">(${it.src})</span></div><div class="sum">${esc(it.p)}</div>`;z.appendChild(h);
-    mcq(h,"decode","<b>a) Quel est le thème X ?</b>",it.x);mcq(h,"decode","<b>b) Quelle est la meilleure problématique ?</b>",it.pr);mcq(h,"decode","<b>c) Quel est le meilleur plan ?</b>",it.pl);});}
+    mcq(h,"decode","<b>a) Quel est le thème X ?</b>",it.x);mcq(h,"decode","<b>b) Quelle est la meilleure problématique ?</b>",it.pr);mcq(h,"decode","<b>c) Quel est le meilleur plan ?</b>",it.pl);
+    const dd=it.dd;const dq=mcq(h,"decode",`<div class="sum"><b>Le dossier :</b><ul style="margin:4px 0 4px 18px;padding:0">${dd.docs.map(x=>"<li>"+esc(x)+"</li>").join("")}</ul></div><b>d) Quelle phrase présente le mieux le dossier dans l'introduction ?</b>`,dd.o);
+    const c1=dd.o.find(o=>o[1]===1);const w=document.createElement("div");w.style.marginTop="8px";
+    w.innerHTML=`<div class="small">✍️ À toi : écris ta propre phrase de présentation (sans copier), puis compare.</div><textarea></textarea><button class="btn alt" style="margin-top:6px">Voir le modèle</button><div class="good" style="display:none"></div>`;
+    w.querySelector("button").onclick=()=>{const g=w.querySelector(".good");g.style.display="block";g.innerHTML="<b>Modèle :</b> <i>"+esc(c1[0])+"</i>";};
+    dq.appendChild(w);});}
 
 
 </script>
@@ -594,6 +845,9 @@ function drawDecode(){const z=$("#z-decode");z.innerHTML="";const items=shuffle(
   $("#shareBtn").onclick=async()=>{try{if(navigator.share){await navigator.share({title:document.title,url:URL_ONLINE});return;}}catch(e){if(e&&e.name==="AbortError")return;}
     try{await navigator.clipboard.writeText(URL_ONLINE);toast("✓ Lien copié");}catch(e){const ta=document.createElement("textarea");ta.value=URL_ONLINE;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("✓ Lien copié");}catch(_){toast(URL_ONLINE);}ta.remove();}};
   $("#helpBtn").onclick=()=>$("#helpModal").classList.add("on");
+  (function(){const rb=$("#resetBtn");let armed=false,tm=null;rb.onclick=()=>{
+    if(!armed){armed=true;rb.textContent="Sûr ? Clique encore pour tout effacer";tm=setTimeout(()=>{armed=false;rb.textContent="↺ Remettre mes scores à zéro";},4000);return;}
+    clearTimeout(tm);armed=false;for(const k in NAMES){try{localStorage.removeItem("synthamc_"+k);}catch(e){}}renderDash();rb.textContent="↺ Remettre mes scores à zéro";toast("✓ Scores remis à zéro");};})();
   $("#helpClose").onclick=()=>$("#helpModal").classList.remove("on");
   $("#helpModal").onclick=e=>{if(e.target.id==="helpModal")$("#helpModal").classList.remove("on");};
 })();
