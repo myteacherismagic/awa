@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TAMC – Synthèse : take it to C1</title>
+<style>
+:root{--navy:#16324F;--teal:#2E6F9E;--red:#A83232;--green:#2E7D4F;--light:#F4F6F7;--pink:#C2185B}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--light);color:#1c2733;line-height:1.5}
+header{background:var(--navy);color:#fff;padding:16px}
+header .row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+header h1{margin:0;font-size:1.3rem}
+header p{margin:4px 0 0;opacity:.85;font-size:.9rem}
+.sharebtn{background:#fff;color:var(--navy);border:0;border-radius:999px;padding:7px 14px;font-weight:700;cursor:pointer;font-size:.9rem}
+nav.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px;background:#fff;border-bottom:1px solid #dde4e9;position:sticky;top:0;z-index:5}
+nav.tabs button{border:1px solid #cfd8df;background:#fff;color:var(--navy);border-radius:999px;padding:6px 11px;font-size:.85rem;cursor:pointer;font-weight:600}
+nav.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+nav.tabs button.hack{border-color:var(--pink);color:var(--pink)}
+nav.tabs button.hack.on{background:var(--pink);color:#fff}
+main{max-width:820px;margin:0 auto;padding:16px}
+section.tab{display:none}section.tab.on{display:block}
+h2{color:var(--navy);font-size:1.2rem;border-bottom:2px solid var(--teal);padding-bottom:4px;margin:6px 0 12px}
+h3{color:var(--teal);font-size:1rem;margin:14px 0 6px}
+.hack h2,.hack h3{color:var(--pink)}.hack h2{border-color:var(--pink)}
+.box{background:#e8f1f8;border-left:4px solid var(--teal);padding:10px 12px;border-radius:6px;margin:10px 0}
+.warn{background:#fdecec;border:1px solid var(--red);border-left:4px solid var(--red);padding:10px 12px;border-radius:6px;margin:10px 0}
+.good{background:#eaf5ee;border-left:4px solid var(--green);padding:10px 12px;border-radius:6px;margin:10px 0}
+.ko{color:var(--red);font-weight:700}.ok{color:var(--green);font-weight:700}
+.strike{color:var(--red);text-decoration:line-through}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.92rem;background:#fff}
+th,td{border:1px solid #d5dde3;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#dce6f0;color:var(--navy)}
+.hack th{background:#fde3f1;color:#8a004b}
+details{background:#fff;border:1px solid #dde4e9;border-radius:8px;margin:8px 0;padding:0 12px}
+details summary{cursor:pointer;font-weight:700;color:var(--navy);padding:10px 0}
+details[open] summary{border-bottom:1px solid #eef2f5;margin-bottom:8px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 12px}
+.btn{border:0;background:var(--teal);color:#fff;border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer;font-size:.9rem}
+.btn.alt{background:#fff;color:var(--teal);border:1px solid var(--teal)}
+.btn.sel{background:var(--navy);color:#fff;border-color:var(--navy)}
+.item{background:#fff;border:1px solid #dde4e9;border-radius:10px;padding:12px;margin:10px 0}
+.item .num{font-weight:700;color:var(--teal);margin-right:4px}
+.sum{background:#f7f9fb;border-left:3px solid #b8c4ce;padding:8px 10px;font-size:.93rem;margin:6px 0 8px;border-radius:4px}
+.sum .tag{display:inline-block;font-size:.72rem;background:#eef2f5;color:#556;padding:1px 6px;border-radius:999px;margin-bottom:3px}
+.opts{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.opt{text-align:left;border:1px solid #cfd8df;background:#fff;border-radius:8px;padding:8px 10px;cursor:pointer;font-size:.93rem;color:#1c2733}
+.opt:hover{border-color:var(--teal)}
+.opt.right{border-color:var(--green);background:#eaf5ee}
+.opt.wrong{border-color:var(--red);background:#fdecec}
+.opt[disabled]{cursor:default}
+.expl{font-size:.87rem;margin-top:8px;border-top:1px dashed #d5dde3;padding-top:6px}
+.expl div{margin:3px 0}
+.tok{display:inline;border:0;background:none;padding:2px 1px;margin:0;font:inherit;color:inherit;cursor:pointer;border-bottom:2px dotted #9fb3c4;line-height:1.9}
+.tok:hover{background:#eef4f9}
+.tok.hit{background:#eaf5ee;border-bottom-color:var(--green)}
+.tok.miss{background:#fdecec;border-bottom-color:var(--red)}
+.tf{display:flex;gap:8px;margin-top:6px}
+.score{font-weight:700;color:var(--navy)}
+.dash td:nth-child(2){font-weight:700}
+textarea{width:100%;min-height:64px;border:1px solid #cfd8df;border-radius:8px;padding:8px;font:inherit;font-size:.93rem}
+footer{text-align:center;font-size:.78rem;color:#667;padding:18px 16px 28px}
+.modal{display:none;position:fixed;inset:0;background:rgba(10,20,30,.55);z-index:20;padding:16px;overflow:auto}
+.modal.on{display:block}
+.modal .in{background:#fff;max-width:560px;margin:30px auto;border-radius:12px;padding:16px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:8px 14px;border-radius:999px;font-weight:700;display:none;z-index:30}
+.small{font-size:.85rem;color:#556}
+a{color:var(--teal)}
+@media (max-width:520px){header h1{font-size:1.1rem}nav.tabs button{font-size:.8rem;padding:5px 9px}}
+</style>
+</head>
+<body>
+<header><div class="row"><div><h1>Synthèse de dossier — take it to C1</h1><p>Terminale AMC · Méthodologie de la synthèse · entraînement</p></div><button class="sharebtn" id="shareBtn">🔗 Partager</button></div></header>
+<nav class="tabs" id="tabs"></nav>
+<main>
+
+<!-- ============ MODE D'EMPLOI ============ -->
+<section class="tab" id="t-home" data-label="Mode d'emploi">
+<h2>Mode d'emploi</h2>
+<p>Hello {A}, {G}, {L}, {E}, {J} and {R} 👋 Cette page t'entraîne à la synthèse du bac, celle qui t'attend au devoir commun de janvier puis en juin. Chaque exercice tire <b>10 questions au hasard</b> dans une banque : clique sur <b>🔀 Nouveau tirage</b> pour en avoir d'autres. Ton meilleur score est gardé sur ton appareil.</p>
+<div class="box"><b>Ordre conseillé :</b> 1. La méthode (à lire) → 2. Know your documents → 3. Decode the prompt → 4. Pick the verb → 5. Linking words → 6. Refer to the documents → 7. Level up → 8. ⚡ C1 Life Hacks → 9. Self-test. Les onglets Pick the verb, Linking words et Level up ont deux niveaux : commence en B2, finis en C1. Come on, take it to C1.</div>
+<p class="small">Les résumés d'articles de cette page sont <b>fictifs</b> : ils servent à t'entraîner, ne les cite pas dans une copie.</p>
+<h3>Ton tableau de bord</h3>
+<table class="dash" id="dash"></table>
+<p><button class="btn alt" id="helpBtn">📵 Je n'arrive pas à ouvrir la page, pourquoi ?</button></p>
+</section>
+
+<!-- ============ LA METHODE ============ -->
+<section class="tab" id="t-method" data-label="La méthode">
+<h2>La méthode en 6 volets</h2>
+<p class="small">La fiche complète t'a été distribuée (PDF). Ici, l'essentiel, à déplier.</p>
+<details><summary>1. L'épreuve en bref</summary>
+<ul><li><b>3 h 30</b> : synthèse en anglais (16 pts) puis traduction (4 pts). Dictionnaire unilingue autorisé.</li>
+<li><b>3 ou 4 documents A, B, C (D)</b> « non hiérarchisés », dont au moins un article de presse.</li>
+<li><b>≈ 500 mots</b> (tolérance ≈ 10 %). Écrire plus n'est pas valorisé.</li>
+<li><b>Pas d'opinion personnelle.</b> Tes connaissances, seulement si elles éclairent le dossier.</li>
+<li>Quatre critères de même poids : contenu, cohérence (<i>the right linking words will take you closer to C1</i>), correction, richesse de la langue.</li></ul></details>
+<details><summary>2. Décoder la consigne</summary>
+<p><i>Taking into account their specificities, say what the documents show about</i> <b>X</b>. <i>Pay particular attention to</i> <b>Y</b> <i>and</i> <b>Z</b>.</p>
+<ul><li><i>specificities</i> → nature, source, date, point de vue de chaque document.</li>
+<li><b>X</b> → le thème : ta problématique en sort.</li>
+<li><b>Y, Z</b> → les guidages : ils donnent souvent tes parties, sans être un plan imposé. Chacun doit être traité.</li></ul>
+<p>Nature et source, en trois temps : <b>① au brouillon</b> (tableau synoptique) ; <b>② dans l'intro</b> (une phrase qui présente le dossier) ; <b>③ dans le développement</b> (la nature sert à interpréter : <i>the poll merely measures opinion, whereas the editorial takes a stance</i>).</p></details>
+<details><summary>3. Structure et dosage</summary>
+<table><tr><th>Partie</th><th>Mots</th><th>Contenu</th></tr>
+<tr><td>Intro</td><td>80-100</td><td>Contexte, présentation du dossier, problématique, annonce du plan (recommandée)</td></tr>
+<tr><td>2 ou 3 parties</td><td>120-150 chacune</td><td>1 partie = 1 idée ; au moins 2 documents mis en relation par partie ; plan par idées, jamais par documents</td></tr>
+<tr><td>Conclusion</td><td>40-60</td><td>Réponse à la problématique ; pas de <i>In conclusion</i> (→ <i>Thus, / Overall,</i>) ; pas d'opinion</td></tr></table></details>
+<details><summary>4. Faire référence aux documents (convention de la classe)</summary>
+<table><tr><th>Où ?</th><th>Forme</th></tr>
+<tr><td>Début de phrase</td><td><b>Document A</b></td></tr><tr><td>Dans la phrase</td><td><b>document A</b></td></tr>
+<tr><td>Entre parenthèses seulement</td><td><b>(doc. A)</b> · citation : <b>(doc. A, l. 12)</b></td></tr></table>
+<p>La lettre reste <b>toujours en majuscule</b> : <span class="ko">✗</span> <span class="strike">document a</span> → <span class="ok">✓</span> document A. À proscrire : <span class="strike">Document 1</span>, <span class="strike">the document A</span>, <span class="strike">Doc A argues…</span></p></details>
+<details><summary>5. Du B1 au C1 : le verbe juste</summary>
+<table><tr><th>Niveau</th><th>Formulation</th></tr>
+<tr><td>B1</td><td><i>Document A says that the royal tour was a failure.</i></td></tr>
+<tr><td>B2</td><td><i>According to document A, the royal tour was widely criticised.</i></td></tr>
+<tr><td>B2+</td><td><i>The Guardian article (document A) argues that the royal tour backfired.</i></td></tr>
+<tr><td>C1</td><td><i>The Guardian article (document A) casts the royal tour as "a throwback to colonialism", a view nuanced by the poll in document C, which points to indifference rather than hostility.</i></td></tr></table>
+<div class="warn">⚠ <b>Le verbe est une interprétation.</b> <i>denounces</i> pour un document neutre = contresens. Au C1, on cherche le verbe <b>juste</b>, pas le plus compliqué.</div></details>
+<details><summary>6. Le panel de verbes (avec traduction)</summary>
+<p><b>Gradation :</b> <i>suggests</i> &lt; <i>points out</i> &lt; <i>claims</i> &lt; <i>argues</i> &lt; <i>insists</i> &lt; <i>denounces</i></p>
+<table><tr><th>Fonction</th><th>Verbes</th></tr>
+<tr><td>Thème</td><td><i>deals with / is about</i> (traite de) · <i>focuses on</i> (se concentre sur) · <i>sheds light on</i> (éclaire) · <i>depicts / portrays sb as</i> (représente, dépeint comme)</td></tr>
+<tr><td>Thèse</td><td><i>argues that</i> (soutient que) · <i>contends that</i> (affirme) · <i>claims that</i> (prétend que, avec un doute) · <i>points out that</i> (fait remarquer) · <i>highlights</i> (met en évidence)</td></tr>
+<tr><td>Défendre</td><td><i>advocates</i> (prône) · <i>champions</i> (défend) · <i>praises sb for</i> (salue qqn pour)</td></tr>
+<tr><td>Critiquer</td><td><i>denounces / condemns</i> (dénonce) · <i>criticises</i> (critique) · <i>challenges the idea that</i> (remet en cause) · <i>questions whether</i> (se demande si) · <i>mocks / satirises</i> (tourne en dérision) · <i>warns against</i> (met en garde contre)</td></tr>
+<tr><td>Nuancer</td><td><i>acknowledges / concedes that</i> (reconnaît, concède) · <i>qualifies</i> (nuance)</td></tr>
+<tr><td>Chiffres</td><td><i>reveals / shows / indicates that</i> (révèle, montre, indique) · <i>suggests that</i> (laisse penser) · <i>is borne out by</i> (est confirmé par)</td></tr></table>
+<p><b>Pièges :</b> <span class="strike">discuss about</span> · <span class="strike">explain about</span> · <span class="strike">emphasise on</span> · <span class="strike">criticise against</span> · <span class="strike">insist to</span> · <i>talks about</i> = oral → <i>is about / deals with</i>.</p></details>
+</section>
+
+
+<!-- ============ KNOW YOUR DOCUMENTS ============ -->
+<section class="tab" id="t-docs" data-label="Know your documents">
+<h2>Know your documents: une cartouche par nature</h2>
+<p>« <i>Taking into account their specificities</i> » : chaque nature de document se présente, se lit et se commente à sa façon. Voici tes cartouches.</p>
+<div id="docCards"></div>
+<h3>Quiz : la bonne phrase pour le bon document</h3>
+<div class="bar"><button class="btn" data-new="docs">🔀 Nouveau tirage</button><span class="score" id="sc-docs"></span></div>
+<div id="z-docs"></div>
+</section>
+
+<!-- ============ DECODE ============ -->
+<section class="tab" id="t-decode" data-label="Decode the prompt">
+<h2>Decode the prompt</h2>
+<p>Pour chaque consigne : repère le thème, choisis la meilleure problématique, puis le meilleur plan. <span class="small">3 consignes par tirage.</span></p>
+<div class="bar"><button class="btn" data-new="decode">🔀 Nouveau tirage</button><span class="score" id="sc-decode"></span></div>
+<div id="z-decode"></div>
+</section>
+
+<!-- ============ PICK THE VERB ============ -->
+<section class="tab" id="t-verb" data-label="Pick the verb">
+<h2>Pick the verb</h2>
+<p>Lis le résumé (fictif), puis choisis le verbe qui dit <b>exactement</b> ce que fait le document.</p>
+<div class="bar" data-levels="verb"></div>
+<div id="z-verb"></div>
+</section>
+
+<!-- ============ LINKING ============ -->
+<section class="tab" id="t-link" data-label="Linking words">
+<h2>Linking words</h2>
+<p>Choisis le mot de liaison juste. Attention : certains sont corrects ailleurs, mais pas ici.</p>
+<div class="bar" data-levels="link"></div>
+<div id="z-link"></div>
+</section>
+
+<!-- ============ REFER ============ -->
+<section class="tab" id="t-refer" data-label="Refer to the documents">
+<h2>Spot the mistake</h2>
+<p>Chaque phrase contient <b>une</b> erreur de méthode ou de convention. Touche le passage fautif.</p>
+<div class="bar"><button class="btn" data-new="refer">🔀 Nouveau tirage</button><span class="score" id="sc-refer"></span></div>
+<div id="z-refer"></div>
+</section>
+
+<!-- ============ LEVEL UP ============ -->
+<section class="tab" id="t-level" data-label="Level up">
+<h2>Level up: B1 → C1</h2>
+<p>Choisis la réécriture C1. Les deux autres sont soit seulement B2, soit fausses. Puis entraîne-toi à écrire la tienne.</p>
+<div class="bar" data-levels="level"></div>
+<div id="z-level"></div>
+</section>
+
+<!-- ============ C1 HACKS ============ -->
+<section class="tab hack" id="t-hack" data-label="⚡ C1 Life Hacks" data-cls="hack">
+<h2>⚡ C1 Life Hacks · Don't write… Write instead…</h2>
+<p>Au B2, on remplace les mots passe-partout. Au C1, on change la <b>structure</b> de la phrase. Huit structures qui font la différence dans une synthèse :</p>
+<table>
+<tr><th>Don't write (B2)</th><th>Write instead (C1)</th><th>Structure</th></tr>
+<tr><td>Document A says the tour failed and it also says it revived calls for reparations.</td><td><b>Not only does</b> document A present the tour as a failure, <b>but</b> it also links it to calls for reparations.</td><td>Inversion après <i>not only</i> (ne… pas seulement)</td></tr>
+<tr><td>Document B is important because it shows the role of young voters.</td><td><b>What</b> document B highlights <b>is</b> the role of young voters.</td><td>Phrase clivée (ce que… c'est…)</td></tr>
+<tr><td>The article was published in 2024. It argues that…</td><td><b>Published</b> in 2024, the article argues that…</td><td>Proposition participiale</td></tr>
+<tr><td>Many people think that the monarchy is outdated.</td><td>The monarchy <b>is widely believed to be</b> outdated. / It <b>is widely believed</b> that…</td><td>Passif des verbes d'opinion</td></tr>
+<tr><td>Two million people signed, and most of them were under 30.</td><td>Two million people signed, <b>most of whom</b> were under 30.</td><td>Relative avec quantifieur</td></tr>
+<tr><td>Even if the poll is small, it is revealing.</td><td><b>Small as</b> the poll may be, it is revealing. / <b>However small</b> the poll may be…</td><td>Concession antéposée</td></tr>
+<tr><td>When Britons are older, they like the Crown more.</td><td><b>The older</b> Britons are, <b>the more</b> attached to the Crown they remain.</td><td>Corrélatifs (plus… plus…)</td></tr>
+<tr><td>I think that the reform has failed.</td><td>The reform has <b>arguably</b> failed. / <b>It could be argued that</b>…</td><td>Modaliser sans donner son opinion</td></tr>
+</table>
+<div class="warn">⚠ <b>Le vrai piège C1 :</b> l'inversion n'a lieu qu'après une tournure négative ou restrictive placée en tête (<i>Not only, Never, Rarely, Little</i>). <span class="ko">✗</span> <span class="strike">Not only document A presents…</span> → <span class="ok">✓</span> Not only <b>does</b> document A present…</div>
+<div class="bar"><button class="btn" data-new="hack">🔀 Nouveau tirage</button><span class="score" id="sc-hack"></span></div>
+<div id="z-hack"></div>
+</section>
+
+<!-- ============ SELF-TEST ============ -->
+<section class="tab" id="t-self" data-label="Self-test">
+<h2>Self-test: true or false?</h2>
+<p>Vrai ou faux ? Chaque réponse est expliquée.</p>
+<div class="bar"><button class="btn" data-new="self">🔀 Nouveau tirage</button><span class="score" id="sc-self"></span></div>
+<div id="z-self"></div>
+</section>
+
+</main>
+<footer>© 2026 Ivan Puig-Otero. Tous droits réservés. · v1 – décembre 2026</footer>
+
+<div class="modal" id="helpModal"><div class="in">
+<h3>📵 Je n'arrive pas à ouvrir la page</h3>
+<p><b>Le plus simple : ouvre le lien en ligne</b> dans le navigateur de ton téléphone (Safari, Chrome…) :<br><a href="https://myteacherismagic.github.io/awa/tamc/synthese-amc.html">https://myteacherismagic.github.io/awa/tamc/synthese-amc.html</a></p>
+<p>Si tu as reçu le fichier : évite l'aperçu de l'appli Pronote, ENT ou Fichiers, qui affiche la page mais bloque les boutons.</p>
+<ul><li><b>iPhone :</b> ouvre l'ENT ou Pronote dans Safari (pas dans l'appli), puis touche le fichier.</li>
+<li><b>Android :</b> télécharge le fichier, puis dans Fichiers : appui long → Ouvrir avec → Chrome (ou Firefox).</li>
+<li><b>En dernier recours :</b> un ordinateur, double-clic sur le fichier.</li></ul>
+<p><button class="btn" id="helpClose">Fermer</button></p>
+</div></div>
+<div class="toast" id="toast">✓ Lien copié</div>
+
+<script>
+/* ==================== PRÉNOMS (à modifier chaque année) ====================
+   Prénoms seuls en ligne ; initiale du nom seulement pour le style « presse ». */
+const ROSTER = {
+  A:{f:"Abby",  i:"T."},
+  G:{f:"Angie", i:"N."},
+  L:{f:"Lina",  i:"L."},
+  E:{f:"Léana", i:"P."},
+  J:{f:"Jade",  i:"R."},
+  R:{f:"Rayan", i:"M."}
+};
+const URL_ONLINE = "https://myteacherismagic.github.io/awa/tamc/synthese-amc.html";
+function P(s){ return String(s).replace(/\{([AGLEJR])(\.)?\}/g,(m,k,dot)=>ROSTER[k].f+(dot?" "+ROSTER[k].i:"")); }
+
+/* ==================== BANQUES ==================== */
+// Pick the verb : {l:1|2, t:type de document, s:résumé, f:phrase à trous, o:[[réponse, juste?, explication],…]}
+const VERB = [
+{l:1,t:"Editorial",s:"An editorial in a London daily calls the new tax on fast fashion “long overdue” and urges ministers to go further.",f:"The editorial (document A) ___ the new tax.",o:[["welcomes",1,"« welcomes » = salue, accueille favorablement : l'éditorial trouve la taxe « long overdue »."],["denounces",0,"Contresens : l'éditorial est favorable à la taxe."],["talks about",0,"Oral et plat : ne dit rien du point de vue (favorable) de l'éditorial."]]},
+{l:1,t:"Government report",s:"A government report lists the number of electric cars sold each year since 2015, without any comment.",f:"The report (document B) ___ that sales of electric cars have tripled.",o:[["shows",1,"Un rapport chiffré sans commentaire « montre » : verbe neutre, juste."],["denounces",0,"Un tableau de chiffres sans commentaire ne dénonce rien : contresens."],["claims",0,"« claims » met en doute la source : rien ne justifie ce doute ici."]]},
+{l:1,t:"Column",s:"Columnist {E} warns that letting AI mark exams could ruin students' trust in their teachers (and she is not a fan of robots grading her synthesis).",f:"{E}'s column ___ AI marking.",o:[["warns against",1,"« warn against + nom » = mettre en garde contre."],["advocates",0,"Contresens : « advocate » = prôner. {E} est contre."],["criticises against",0,"Construction fautive : « criticise » se construit directement, sans préposition."]]},
+{l:1,t:"Cartoon",s:"A cartoon shows a polar bear selling ice cubes to tourists in front of a melting glacier.",f:"The cartoon (document C) ___ the commercialisation of climate change.",o:[["satirises",1,"« satirise » = tourner en dérision : c'est ce que fait un dessin de presse."],["advocates",0,"Le dessin ne prône pas la commercialisation : il s'en moque."],["says",0,"Un dessin ne « dit » rien, et « says » ne rend pas l'ironie."]]},
+{l:1,t:"Charity website",s:"A charity's website explains how food banks work and who can use them.",f:"The website ___ the way food banks operate.",o:[["describes",1,"Site informatif → verbe neutre : « describes »."],["condemns",0,"Rien n'est condamné : le site informe."],["discusses about",0,"« discuss » se construit sans préposition : discuss sth."]]},
+{l:1,t:"Speech",s:"In her speech, Senator {G} praises the volunteers who cleaned up the city's river, calling them “the real heroes of the summer”.",f:"Senator {G} ___ the volunteers for cleaning the river.",o:[["praises",1,"« praise sb for + V-ing » = saluer qqn pour."],["thanks to",0,"« thanks to » = grâce à. Ici il faudrait « thanks the volunteers for »."],["accuses",0,"Contresens total : elle les félicite."]]},
+{l:1,t:"News article",s:"An article reports that 40% of Canadian teenagers sleep less than seven hours a night, according to a national survey.",f:"The article (document A) ___ that many Canadian teenagers lack sleep.",o:[["reports",1,"L'article rapporte un fait chiffré : « reports » est juste."],["insists",0,"Trop fort : l'article ne martèle rien, il rapporte."],["denounces",0,"Aucune dénonciation dans un simple compte rendu de sondage."]]},
+{l:1,t:"Op-ed",s:"An op-ed argues that four-day working weeks boost productivity and should become the norm.",f:"The op-ed ___ a four-day working week.",o:[["advocates",1,"« advocate + nom » = prôner, défendre une mesure."],["questions",0,"Contresens : l'auteur est pour, il ne la met pas en doute."],["explains about",0,"« explain » se construit sans « about » : explain sth."]]},
+{l:1,t:"Blog post",s:"A blogger doubts that recycling plastic really helps the planet, pointing to very low recycling rates.",f:"The blogger ___ whether plastic recycling is effective.",o:[["questions",1,"« question whether » = se demander si, mettre en doute."],["proves",0,"Trop fort : un blog ne « prouve » pas, il argumente."],["supports",0,"Contresens : le blogueur doute, il ne soutient pas."]]},
+{l:1,t:"Photograph",s:"A photograph shows a crowded beach in Brighton during a record heatwave.",f:"The photograph ___ a crowded beach in Brighton.",o:[["depicts",1,"« depict » = représenter : le verbe des images."],["argues",0,"Une photo n'argumente pas."],["talks about",0,"Une photo ne « parle » pas, et « talks about » relève de l'oral."]]},
+{l:1,t:"Interview",s:"A union leader admits that strikes inconvenience commuters, but says they are the only way to be heard.",f:"The union leader ___ that strikes inconvenience commuters.",o:[["acknowledges",1,"« acknowledge » = reconnaître un point défavorable à sa cause : c'est une concession."],["denies",0,"Contresens : il l'admet, il ne le nie pas."],["claims",0,"« claims » laisserait entendre un doute sur ce qu'il dit : ici, il concède."]]},
+{l:1,t:"Interview",s:"Marine biologist {L} stresses that coral reefs could vanish by 2050 if nothing changes.",f:"{L} ___ the urgency of protecting coral reefs.",o:[["emphasises",1,"« emphasise sth » = souligner, insister sur."],["emphasises on",0,"Piège : « emphasise » se construit sans « on »."],["denies",0,"Contresens."]]},
+{l:1,t:"School newsletter",s:"A school newsletter announces a new phone ban and explains the rules.",f:"The newsletter (document B) ___ the new phone ban.",o:[["presents",1,"Document informatif → « presents », neutre."],["mocks",0,"Rien de satirique dans une circulaire."],["denounces",0,"Le lycée ne dénonce pas sa propre règle."]]},
+{l:1,t:"Investigation",s:"Reporter {R} accuses landlords of exploiting students with overpriced, mouldy rooms (he has visited twelve of them, and is still coughing).",f:"{R}'s article ___ landlords who exploit students.",o:[["denounces",1,"Ton accusateur et faits à l'appui : « denounces » est justifié."],["suggests",0,"Trop faible : le ton est clairement accusateur."],["praises",0,"Contresens."]]},
+{l:1,t:"Poll",s:"A poll conducted by {L} indicates that 62% of respondents support stricter rules on social media for under-16s.",f:"The poll (document C) ___ that most respondents support stricter rules.",o:[["indicates",1,"Un sondage « indique » : verbe neutre, adapté aux chiffres."],["argues",0,"Un sondage n'argumente pas : il mesure."],["insists",0,"Un sondage n'insiste pas : il ne fait que mesurer."]]},
+{l:2,t:"Interview",s:"A tech CEO states that social media is “completely harmless for teenagers”, ignoring several recent studies.",f:"The CEO ___ that social media is harmless.",o:[["claims",1,"« claims » = prétend : le doute est justifié, il ignore les études. C'est analyser la source."],["demonstrates",0,"Il ne démontre rien : aucune preuve n'est apportée."],["acknowledges",0,"« acknowledge » = concéder un point défavorable : contresens."]]},
+{l:2,t:"Essay",s:"An essay goes beyond describing rising rents and argues that the housing market itself is broken.",f:"The essay ___ the idea that the housing market works.",o:[["challenges",1,"« challenge the idea that » = remettre en cause une idée reçue."],["endorses",0,"« endorse » = approuver : contresens."],["mentions",0,"Bien trop faible pour un essai qui attaque une idée."]]},
+{l:2,t:"Research report",s:"A report suggests, with caution, that remote work may reduce emissions, but calls for more data.",f:"The report ___ that remote work may cut emissions.",o:[["tentatively suggests",1,"« tentatively » rend la prudence du rapport : c'est le degré de certitude qui fait le C1."],["insists",0,"Trop fort pour un rapport prudent qui demande plus de données."],["denies",0,"Contresens."]]},
+{l:2,t:"Radio interview",s:"A minister repeats three times in a single interview that the new border policy is “humane”.",f:"The minister ___ that the policy is humane.",o:[["insists",1,"Répéter trois fois, c'est « insister » : le verbe rend la répétition."],["suggests",0,"Trop faible pour une affirmation martelée."],["concedes",0,"« concede » = admettre à contrecœur : contresens."]]},
+{l:2,t:"Editorial",s:"An editorial grants that the Olympics boosted tourism, yet argues they left the city deep in debt.",f:"The editorial ___ that the Games boosted tourism, before pointing to the debt.",o:[["concedes",1,"« concede » = accorder un point avant de le dépasser : c'est le mouvement de l'éditorial."],["denounces",0,"On ne « dénonce » pas un effet positif."],["proves",0,"Un éditorial ne prouve pas : il argumente."]]},
+{l:2,t:"Cartoon",s:"A cartoon by {A} shows a politician planting a single tree while bulldozers flatten a forest behind him. (Yes, {A} drew the bulldozers first.)",f:"{A}'s cartoon ___ the government's environmental policy as mere window-dressing.",o:[["portrays",1,"« portray sth as » = présenter comme : il rend l'intention satirique."],["argues",0,"« argue » ne se construit pas avec « as » ; et un dessin n'argumente pas."],["reports",0,"Trop neutre pour une satire."]]},
+{l:2,t:"Long read",s:"A long read explores, without taking sides, why many young Americans distrust institutions.",f:"The article ___ young Americans' distrust of institutions.",o:[["examines",1,"Article analytique et neutre → « examines »."],["condemns",0,"L'article ne prend pas parti."],["advocates",0,"On ne « prône » pas une méfiance."]]},
+{l:2,t:"Book review",s:"A historian's review dismisses a novel's portrayal of colonial India as “naive and sanitised”.",f:"The reviewer ___ the novel's portrayal of colonial India.",o:[["dismisses",1,"« dismiss » = écarter avec mépris : rend « naive and sanitised »."],["acknowledges",0,"Contresens : le critique rejette, il ne reconnaît pas."],["highlights",0,"Trop neutre : ne rend pas le jugement négatif."]]},
+{l:2,t:"NGO report",s:"An NGO report links rising asthma rates to air pollution in deprived London boroughs.",f:"The report ___ rising asthma rates to air pollution.",o:[["links",1,"« link X to Y » = établir un lien : fidèle au rapport."],["proves",0,"Un lien n'est pas une preuve : le verbe en dit plus que le document."],["blames",0,"Construction fautive : on dit « blames X on Y » ou « blames Y for X »."]]},
+{l:2,t:"Column",s:"Columnist {E} suggests, half-jokingly, that the monarchy should be run like a reality show, with weekly evictions.",f:"{E}'s column ___ the monarchy's obsession with its image.",o:[["mocks",1,"« half-jokingly » : ton moqueur → « mocks »."],["endorses",0,"Contresens : elle ne l'approuve pas."],["reports",0,"Trop neutre pour un texte ironique."]]},
+{l:2,t:"Data and article",s:"A chart shows that renewables overtook coal in UK electricity in 2020; the government had predicted exactly that.",f:"The government's forecast is ___ by the figures in document C.",o:[["borne out",1,"« be borne out by » = être confirmé par (bear, bore, borne)."],["born out",0,"Orthographe : « born » = né. Le participe de « bear » ici est « borne »."],["bear out",0,"Il faut le participe passé après « is » : borne out."]]},
+{l:2,t:"Speech",s:"A senator calls the climate bill “a historic step”, while admitting that it “does not go far enough”.",f:"The senator ___ the bill, while conceding its limits.",o:[["hails",1,"« hail » = saluer avec enthousiasme : rend « a historic step »."],["denounces",0,"Contresens."],["questions whether",0,"Construction impossible ici (whether + proposition), et contresens."]]},
+{l:2,t:"Investigation",s:"Reporter {R} reveals leaked emails showing that a company hid pollution data for ten years. (He swears he found them in a recycling bin.)",f:"{R}'s investigation ___ that the company concealed pollution data.",o:[["reveals",1,"Preuves à l'appui (des e-mails) : « reveals »."],["suggests",0,"Trop faible : les e-mails sont des preuves."],["claims",0,"« claims » mettrait en doute une enquête documentée."]]},
+{l:2,t:"Opinion piece",s:"An opinion piece maintains that banning TikTok would set a dangerous precedent for free speech.",f:"The writer ___ that a ban could threaten free speech.",o:[["contends",1,"« contend that » = soutenir une thèse : registre soutenu."],["reports",0,"Trop neutre pour une thèse."],["concedes",0,"Il ne concède rien : il défend sa position."]]},
+{l:2,t:"Think-tank report",s:"A think tank funded by an oil company concludes that carbon taxes harm economic growth.",f:"The think tank ___ that carbon taxes harm growth.",o:[["claims",1,"Source intéressée : « claims » signale la distance critique. C'est ça, tenir compte des « specificities »."],["proves",0,"Rien n'est prouvé, et la source est partiale."],["acknowledges",0,"Il n'y a aucune concession."]]}
+];
+
+// Linking words
+const LINK = [
+{l:1,q:"The tour was meant to strengthen ties. ___, it seems to have accelerated calls for a republic.",o:[["However",1,"Opposition entre deux phrases : « However, » en tête."],["Moreover",0,"« Moreover » ajoute un argument : il n'y a pas d'opposition."],["Therefore",0,"« Therefore » marque une conséquence, pas une opposition."]]},
+{l:1,q:"___ the poll shows strong support, the article remains sceptical.",o:[["While",1,"« While » + proposition = alors que (opposition)."],["Despite",0,"« Despite » + nom ou V-ing, jamais + proposition."],["Because",0,"Cause, pas opposition."]]},
+{l:1,q:"___ its small sample, the survey offers a useful snapshot.",o:[["Despite",1,"« Despite » + nom (its small sample)."],["Although",0,"« Although » + proposition : although its sample is small."],["Even",0,"« Even » seul n'introduit pas une concession."]]},
+{l:1,q:"Document A highlights the cost of the project. ___, document B points to its environmental impact.",o:[["Furthermore",1,"Deux critiques qui s'additionnent : addition."],["However",0,"Pas d'opposition : les deux documents critiquent le projet."],["Therefore",0,"Pas de lien de conséquence."]]},
+{l:1,q:"Rents have soared; ___, many students now live with their parents.",o:[["as a result",1,"Conséquence : « as a result » = en conséquence."],["however",0,"Pas d'opposition."],["for instance",0,"Exemple, pas conséquence."]]},
+{l:1,q:"Document B, ___ document A, focuses on young voters.",o:[["unlike",1,"« unlike » + nom = contrairement à."],["whereas",0,"« whereas » + proposition complète."],["despite",0,"« despite » = malgré : contresens."]]},
+{l:1,q:"Document A supports the ban, ___ document C opposes it.",o:[["whereas",1,"« whereas » relie deux propositions opposées."],["unlike",0,"« unlike » + nom, pas + proposition."],["however",0,"« however » ne relie pas deux propositions avec une simple virgule."]]},
+{l:1,q:"Many cities, ___ Paris and London, have banned e-scooters.",o:[["such as",1,"« such as » = comme, tel(le)s que : introduit des exemples."],["like as",0,"N'existe pas en anglais."],["as for",0,"« as for » = quant à."]]},
+{l:1,q:"The project was cancelled ___ protests by local residents.",o:[["because of",1,"« because of » + nom."],["because",0,"« because » + proposition."],["due",0,"Il faut « due to »."]]},
+{l:1,q:"___, all three documents agree that the monarchy must adapt.",o:[["Overall",1,"« Overall, » : conclusion efficace et naturelle."],["In conclusion",0,"Correct, mais formule scolaire déconseillée dans notre méthode : préfère Overall / Thus."],["At last",0,"« At last » = enfin (après une longue attente)."]]},
+{l:1,q:"The government promised action. ___ emissions have kept rising.",o:[["Yet",1,"« Yet » = pourtant : opposition forte."],["So",0,"Conséquence : contresens."],["Besides",0,"Addition : contresens."]]},
+{l:1,q:"The figures are worrying; ___, they should be read with caution.",o:[["nevertheless",1,"« nevertheless » = néanmoins."],["consequently",0,"Conséquence : contresens."],["similarly",0,"Similitude : contresens."]]},
+{l:1,q:"Document A, ___ document B, warns against fast fashion.",o:[["like",1,"« like » + nom = comme."],["as",0,"« as » + proposition (as document B does)."],["alike",0,"« alike » = de la même façon, en fin de proposition."]]},
+{l:1,q:"___ young voters, older Britons remain loyal to the Crown.",o:[["Unlike",1,"« Unlike » + nom : comparaison de deux groupes."],["On the contrary",0,"« On the contrary » corrige ce qui précède, il ne compare pas deux groupes."],["Whereas",0,"« Whereas » + proposition."]]},
+{l:1,q:"The policy is expensive. ___, it is deeply unpopular.",o:[["What is more",1,"Addition d'un argument plus fort."],["On the contrary",0,"Pas de rectification."],["Thus",0,"Pas de conséquence."]]},
+{l:2,q:"The over-65s overwhelmingly support the monarchy; ___, the young are drifting away from it.",o:[["conversely",1,"« conversely » = inversement : même logique, sens opposé."],["on the contrary",0,"« on the contrary » rejette ce qui vient d'être dit (« Not at all. On the contrary… »)."],["likewise",0,"Similitude : contresens."]]},
+{l:2,q:"___, the reform has its flaws; yet it remains a step forward.",o:[["Admittedly",1,"« Admittedly…, yet… » = certes…, pourtant…"],["Obviously",0,"« Obviously » n'introduit pas une concession."],["Actually",0,"Faux ami : « actually » = en fait."]]},
+{l:2,q:"___ condemning the visit, document C simply records the crowd's reaction.",o:[["Far from",1,"« Far from + V-ing » = loin de…"],["Instead",0,"Il faudrait « Instead of condemning »."],["Rather",0,"Il faudrait « Rather than condemning »."]]},
+{l:2,q:"The minister's claims are ___ the figures in document B.",o:[["at odds with",1,"« at odds with » = en contradiction avec."],["opposed with",0,"On dit « opposed to »."],["in opposition of",0,"N'existe pas ; « in opposition to »."]]},
+{l:2,q:"___ costly the scheme may be, it has saved lives.",o:[["However",1,"« However + adjectif + sujet + may » = aussi… que soit."],["Although",0,"« Although » + proposition complète : although the scheme may be costly."],["Whatever",0,"« Whatever » + nom : whatever its cost."]]},
+{l:2,q:"Document B goes ___, calling for the abolition of the monarchy.",o:[["one step further",1,"« go one step further » = aller plus loin."],["more far",0,"Le comparatif de far est farther / further."],["furthermore",0,"« furthermore » est un connecteur d'addition, pas un complément."]]},
+{l:2,q:"The poll does not explain the trend, ___ document A suggests a cause.",o:[["whereas",1,"« whereas » + proposition."],["while that",0,"« while » ne prend pas « that »."],["where",0,"« where » = où : contresens."]]},
+{l:2,q:"This view is ___ by the testimony of a local elder.",o:[["echoed",1,"« be echoed by » = trouver un écho chez."],["echoed with",0,"Pas de « with » au passif ici."],["resonated",0,"« resonate » est intransitif : « resonates with »."]]},
+{l:2,q:"Not only ___ document A denounce the policy, but it also proposes an alternative.",o:[["does",1,"Inversion après « Not only » : auxiliaire do + sujet + base verbale."],["is",0,"L'auxiliaire de « denounce » au présent simple est « does »."],["did",0,"Le document s'exprime au présent : « does »."]]},
+{l:2,q:"___ the documents differ in tone, they converge on one point.",o:[["Although",1,"« Although » + proposition."],["Despite",0,"« Despite » + nom ou V-ing."],["However",0,"« However » n'introduit pas une subordonnée."]]},
+{l:2,q:"The figures, ___ are striking, come from a 2026 survey.",o:[["which",1,"Relative entre virgules (non déterminative) : « which », jamais « that »."],["that",0,"« that » est impossible entre virgules."],["what",0,"« what » = ce que : contresens."]]},
+{l:2,q:"Two million people signed the petition, most of ___ were under 30.",o:[["whom",1,"Après une préposition (of) : « whom »."],["them",0,"Deux propositions collées par une virgule : il faut un relatif."],["who",0,"Après « of » : « whom »."]]},
+{l:2,q:"Document C, ___, offers a more nuanced picture.",o:[["for its part",1,"« for its part » = pour sa part."],["on its side",0,"Calque de « de son côté »."],["in its turn",0,"« in turn » = à son tour (succession)."]]},
+{l:2,q:"The reform was meant to cut costs; ___, it has increased them.",o:[["instead",1,"« instead » = au lieu de cela."],["rather than",0,"« rather than » + nom ou V-ing, pas en tête de proposition."],["on the opposite",0,"Calque : on dit « on the contrary »."]]},
+{l:2,q:"___ young Britons' indifference, the Crown may well survive.",o:[["Notwithstanding",1,"« notwithstanding » + nom = en dépit de (registre soutenu)."],["Nevertheless",0,"Adverbe : ne se construit pas avec un nom."],["Even though",0,"« Even though » + proposition."]]}
+];
+
+// Refer : tokens, k = index du passage fautif
+const REFER = [
+{t:["As shown in ","document a",", rents have soared since 2020."],k:1,e:"La lettre reste en majuscule : document A."},
+{t:["Doc A argues"," that the tour was a failure."],k:0,e:"L'abréviation « doc. A » ne s'emploie qu'entre parenthèses : Document A argues…"},
+{t:["The figures in ","the document B"," reveal a generational gap."],k:1,e:"Pas d'article devant une étiquette : document B."},
+{t:["Document 1"," denounces fast fashion."],k:0,e:"Au bac, les documents sont désignés par des lettres : Document A."},
+{t:["The poll ","(Doc A)"," shows that most respondents agree."],k:1,e:"Entre parenthèses : (doc. A), avec un d minuscule et un point."},
+{t:["Document C ","talks about"," the cost of living."],k:1,e:"« talks about » relève de l'oral : deals with / is about."},
+{t:["The article ","discusses about"," the issue of housing."],k:1,e:"« discuss » se construit sans préposition : discusses the issue."},
+{t:["I think that"," the reform has failed."],k:0,e:"Pas d'opinion personnelle dans la synthèse. Modalise : The reform has arguably failed."},
+{t:["In conclusion",", all three documents agree that the Crown must adapt."],k:0,e:"Formule scolaire à éviter : Overall, / Thus,"},
+{t:["{R}'s report (document A) points out the problem, ","which is borne out by doc. B","."],k:1,e:"Hors parenthèses, on écrit le mot en entier : which is borne out by document B."},
+{t:["document B"," highlights the role of young voters."],k:0,e:"En début de phrase : Document B (majuscule)."},
+{t:["Documents A and c"," both denounce the policy."],k:0,e:"La lettre reste en majuscule : Documents A and C."},
+{t:["The first document"," is an article from The Times."],k:0,e:"On désigne le document par sa lettre : Document A is an article…"},
+{t:["Document B ","emphasises on"," the urgency of the situation."],k:1,e:"« emphasise » se construit sans « on »."},
+{t:["The cartoon (document C) ","says"," that politicians are hypocrites."],k:1,e:"Un dessin ne « dit » rien : satirises / mocks / portrays politicians as hypocrites."},
+{t:["Firstly, document A says… Secondly, document B says… Finally, document C says…"],k:0,e:"Plan document par document : c'est un résumé, pas une synthèse. Organise par idées."},
+{t:["The poll (document C) ","denounces"," the government's record."],k:1,e:"Un sondage mesure, il ne dénonce pas : reveals / indicates."},
+{t:["Document A ","criticises against"," the new law."],k:1,e:"« criticise » se construit directement : criticises the new law."},
+{t:["{R.}, 17, a reporter, says the tour ","\"was a failure\" (doc. A, line 12)","."],k:1,e:"Convention de la classe : (doc. A, l. 12), avec l'abréviation « l. »."},
+{t:["Document B ","insists to"," say that the policy is fair."],k:1,e:"« insist on + V-ing » ou « insist that » : insists that the policy is fair."},
+{t:["As {J}, an environmental activist, puts it in ","Document A",", \"there is no planet B\"."],k:1,e:"Dans la phrase : document A, avec un d minuscule."},
+{t:["Document C ","is a poll that it shows"," a decline in support."],k:1,e:"Pronom en trop : Document C is a poll that shows…"},
+{t:["To sum up, I agree with document B because ","it is the most convincing","."],k:1,e:"Aucun jugement personnel sur les documents : la synthèse rend compte, elle ne tranche pas."},
+{t:["According to ","document A's",", tourism creates jobs."],k:1,e:"« According to document A, » : pas de génitif."},
+{t:["Document B, ","whom"," is an editorial, supports the ban."],k:1,e:"Pour une chose : which. Document B, which is an editorial…"},
+{t:["The figures in document C ","proves"," that the trend is real."],k:1,e:"Sujet pluriel (figures) → prove ; et « prove » est souvent trop fort : suggest / show."},
+{t:["{L}'s poll (","doc. c","), shows a sharp rise."],k:1,e:"La lettre reste en majuscule : (doc. C)."},
+{t:["Document A ","explains about"," the causes of the crisis."],k:1,e:"« explain » se construit sans « about »."},
+{t:["Thanks to ","document B",", we understand that the policy failed."],k:0,e:"« Thanks to » = grâce à : formule maladroite et personnelle (« we »). Mieux : Document B suggests that…"},
+{t:["The article (document A) ","talks of"," a \"perfect storm\"."],k:1,e:"Préférez un verbe précis : The article describes the tour as a \"perfect storm\"."}
+];
+
+// Level up : f = phrase B1 ; o = [texte, 'c1'|'b2'|'ko', explication]
+const LEVEL = [
+{l:1,f:"Document A says that the tour was a failure.",o:[["The Guardian article (document A) argues that the royal tour backfired.","c1","Source nommée, verbe interprétatif (argues), lexique précis (backfired)."],["According to document A, the tour was criticised.","b2","Correct mais B2 : pas de source nommée, verbe passe-partout."],["Doc A denounces that the tour was a failure.","ko","Deux erreurs : « Doc A » hors parenthèses, et « denounce that » ne se dit pas (denounce + nom)."]]},
+{l:1,f:"Document B talks about young people and the monarchy.",o:[["The YouGov poll (document B) reveals that young Britons are drifting away from the monarchy.","c1","Source nommée, verbe adapté aux chiffres, idée formulée."],["Document B is about young people and the monarchy.","b2","Correct (is about), mais l'idée n'est pas formulée."],["Document B speaks about the youth and the monarchy.","ko","« speaks about » reste oral ; « the youth » pour « young people » est maladroit."]]},
+{l:1,f:"Document C shows a cartoon. It is funny and it criticises the politicians.",o:[["The cartoon (document C) mocks politicians who pay lip service to the environment.","c1","Verbe satirique précis, cible précise, une seule phrase."],["Document C is a cartoon which criticises politicians.","b2","Correct, mais vague : qui, pourquoi ?"],["Document C is a funny cartoon who criticise politicians.","ko","« who » pour une chose (which) et accord fautif (criticises)."]]},
+{l:1,f:"The article is from 2022. It says tourism is good for the economy.",o:[["Published in 2022, the article contends that tourism boosts the local economy.","c1","Participiale + verbe de thèse + lexique précis."],["The article, from 2022, says that tourism is good for the economy.","b2","Correct mais plat : says, good."],["Published on 2022, the article tells that tourism is good.","ko","« in 2022 » (année) et « tell » exige un COI : tell sb that."]]},
+{l:1,f:"Document A and document B say the same thing.",o:[["The concerns raised in document A are echoed by document B.","c1","Mise en relation précise : be echoed by."],["Document A and document B agree.","b2","Correct mais vague : sur quoi ?"],["Both document A and B says the same.","ko","Accord (say) et formulation : Documents A and B both say…"]]},
+{l:1,f:"I think the monarchy is old-fashioned.",o:[["The monarchy is widely seen as outdated, as the poll in document C suggests.","c1","Pas d'opinion : passif d'opinion + source."],["Many people think the monarchy is old-fashioned.","b2","Correct, mais « many people » est vague et sans source."],["In my opinion, the monarchy is old-fashioned.","ko","Opinion personnelle : hors sujet dans une synthèse."]]},
+{l:1,f:"Document C is a poll. Young people don't like the monarchy a lot.",o:[["The poll (document C) indicates that support for the monarchy drops sharply among the young.","c1","Verbe des chiffres + idée précise (drops sharply)."],["Document C is a poll which shows that young people are less interested in the monarchy.","b2","Correct, mais moins précis."],["The poll (document C) denounces the young people.","ko","Contresens : un sondage ne dénonce rien."]]},
+{l:1,f:"The photo shows the King. There are soldiers. It is in Kenya.",o:[["The photograph depicts the King inspecting a Kenyan guard of honour, a striking echo of the colonial era.","c1","Une phrase, verbe d'image, interprétation."],["The photograph shows the King with soldiers in Kenya.","b2","Correct mais descriptif."],["The photograph talks about the King in Kenya.","ko","Une photo ne « parle » pas."]]},
+{l:2,f:"Document A says the tour failed. Document C says young people are indifferent.",o:[["Document A casts the tour as a failure, a view qualified by document C, which points to indifference rather than hostility.","c1","Les documents dialoguent dans la même phrase : marque du C1."],["Document A says the tour failed, whereas document C says young people are indifferent.","b2","Mise en relation réussie, mais deux fois « says »."],["Document A, which says the tour failed, which document C says too.","ko","Phrase bancale : deux relatives sans verbe principal."]]},
+{l:2,f:"The senator shouted at the King. The elder said it was disrespectful.",o:[["While the senator heckled the King, the elder rebuked her, deeming her outburst disrespectful.","c1","Simultanéité et opposition (while), verbes précis (heckle, rebuke)."],["The senator shouted at the King but the elder said it was disrespectful.","b2","Correct mais plat."],["The senator shouted the King, whereas the elder told it was disrespectful.","ko","« shout at sb » ; « tell » exige un COI (said)."]]},
+{l:2,f:"Many people signed the petition. Most of them were young.",o:[["Two million people signed the petition, most of whom were under 30.","c1","Relative avec quantifieur (most of whom)."],["Many people signed the petition and most of them were young.","b2","Correct, mais juxtaposition simple."],["Many people signed the petition, most of who were young.","ko","Après une préposition : whom."]]},
+{l:2,f:"Even if the poll is small, it is interesting.",o:[["Limited as the poll may be, it is revealing.","c1","Concession antéposée (adj + as + sujet + may)."],["Although the poll is small, it is interesting.","b2","Correct, mais B2."],["Despite the poll is small, it is interesting.","ko","« despite » + nom : despite its small size."]]},
+{l:2,f:"The more people are old, the more they like the Crown.",o:[["The older Britons are, the more attached to the Crown they remain.","c1","Corrélatif bien construit : the older…, the more attached…"],["Older people like the Crown more than young people.","b2","Correct, mais simple comparatif."],["More the people are old, more they like the Crown.","ko","Calque du français : il faut « the » + comparatif."]]},
+{l:2,f:"Document B is important because it shows the role of the press.",o:[["What document B highlights is the role of the press in shaping public opinion.","c1","Pseudo-clivée : met l'idée en relief."],["Document B shows the important role of the press.","b2","Correct mais simple."],["What document B highlights, it is the role of the press.","ko","Calque de « ce que…, c'est… » : pas de « it »."]]},
+{l:2,f:"The company says it is green. In reality it pollutes a lot.",o:[["Far from being as green as it claims, the company, as {R}'s investigation reveals, concealed its emissions for years.","c1","Far from + V-ing, claims (distance critique), reveals (preuves)."],["The company says it is green, but in fact it pollutes a lot.","b2","Correct mais plat."],["The company pretends to be green but actually it pollutes a lot.","ko","« pretend » = faire semblant, pas « prétendre » ; ici l'idée serait « claims »."]]}
+];
+
+// C1 hacks (QCM)
+const HACK = [
+{q:"___ document A denounce the tour, but it also links it to calls for reparations.",o:[["Not only does",1,"Inversion après Not only : does + sujet + base verbale."],["Not only",0,"Il manque l'inversion : Not only does document A denounce…"],["Not only is",0,"Auxiliaire de « denounce » : do / does."]]},
+{q:"___ document B highlights is the role of the press.",o:[["What",1,"Pseudo-clivée : What… is…"],["That",0,"« That » n'introduit pas une pseudo-clivée."],["Which",0,"« Which » a besoin d'un antécédent."]]},
+{q:"___ in 2024, the article argues that the city has been transformed.",o:[["Published",1,"Participiale passive : l'article a été publié."],["Publishing",0,"Sens actif : l'article ne publie rien."],["Having published",0,"Sens actif : contresens."]]},
+{q:"The monarchy is widely ___ outdated.",o:[["believed to be",1,"Passif des verbes d'opinion : is believed to be."],["believed being",0,"Construction : believed to be."],["believing to be",0,"Il faut le passif : is believed to be."]]},
+{q:"Two million people signed, most of ___ were under 30.",o:[["whom",1,"Après « of » : whom."],["them",0,"Il faut un relatif, sinon deux propositions sont collées par une virgule."],["which",0,"Pour des personnes : whom."]]},
+{q:"___ the poll may be, it is revealing.",o:[["Small as",1,"Adjectif + as + sujet + may : aussi petit que soit…"],["As small",0,"Ordre inversé : Small as the poll may be."],["Although small as",0,"Mélange de deux structures."]]},
+{q:"The older Britons are, ___ attached to the Crown they remain.",o:[["the more",1,"Corrélatif : the + comparatif, the + comparatif."],["more",0,"Il manque « the »."],["the most",0,"Superlatif impossible dans un corrélatif."]]},
+{q:"The reform has ___ failed.",o:[["arguably",1,"« arguably » modalise sans donner son opinion."],["in my opinion",0,"Opinion personnelle : à proscrire."],["surely",0,"« surely » exprime la certitude de l'auteur, pas la nuance."]]},
+{q:"Never ___ a royal tour attracted so much criticism.",o:[["has",1,"Inversion après « Never » : has + sujet."],["a royal tour has",0,"Il faut l'inversion : Never has a royal tour…"],["did",0,"Avec « so much criticism… » au parfait : has."]]},
+{q:"Rarely ___ the Crown been so openly challenged.",o:[["has",1,"Inversion après Rarely."],["the Crown has",0,"Pas d'inversion : faux."],["is",0,"« been » appelle has."]]},
+{q:"___ the documents differ is in their tone, not their facts.",o:[["Where",1,"Pseudo-clivée de lieu (là où) : Where they differ is…"],["That",0,"Pas une clivée."],["Which",0,"Pas d'antécédent."]]},
+{q:"It is ___ that the tour accelerated calls for a republic.",o:[["widely argued",1,"Passif impersonnel des verbes d'opinion."],["widely arguing",0,"Il faut le participe passé."],["wide argued",0,"Adverbe : widely."]]},
+{q:"___ by the figures, the article's claim is hard to dispute.",o:[["Backed",1,"Participiale passive : étayée par les chiffres."],["Backing",0,"Sens actif : contresens."],["Being backing",0,"Construction impossible."]]},
+{q:"The petition was signed by thousands of students, ___ of whom had never voted.",o:[["many",1,"many of whom : beaucoup d'entre eux."],["much",0,"« much » pour l'indénombrable."],["lots",0,"Il faudrait « lots of whom », registre familier."]]},
+{q:"___ the report may be, it ignores the views of local residents.",o:[["However thorough",1,"However + adjectif + sujet + may."],["How thorough",0,"Interrogatif : contresens."],["Even thorough",0,"Construction impossible."]]},
+{q:"The more the government insisted, ___ the public became.",o:[["the more sceptical",1,"the more…, the more + adjectif."],["more sceptical",0,"Il manque « the »."],["the most sceptical",0,"Pas de superlatif."]]},
+{q:"___ that the tour backfired is now widely accepted.",o:[["The idea",1,"Nom + proposition en « that » : formulation nominale, très synthétique."],["What",0,"What that : impossible."],["It",0,"Il faudrait « It is now widely accepted that… »."]]},
+{q:"Not until 2021 ___ the first realm to become a republic in decades.",o:[["did Barbados become",1,"Inversion après « Not until »."],["Barbados became",0,"Pas d'inversion : faux après Not until en tête."],["Barbados did become",0,"Ordre : did + sujet + verbe."]]},
+{q:"Document C, ___ figures are striking, comes from a 2026 survey.",o:[["whose",1,"« whose » = dont le/les (possession)."],["which",0,"Il faut un possessif : whose figures."],["who's",0,"« who's » = who is."]]},
+{q:"___, the poll suggests indifference rather than hostility.",o:[["Interestingly",1,"Adverbe de commentaire : nuance sans opinion."],["I find interesting",0,"Opinion personnelle."],["It is interesting for me",0,"Personnel et calqué."]]},
+{q:"So divided ___ that no consensus emerges.",o:[["are the documents",1,"Inversion après « So + adjectif » en tête."],["the documents are",0,"Sans inversion, il faut « The documents are so divided that… »."],["do the documents",0,"Avec « be » : are the documents."]]},
+{q:"___ the visit was meant to celebrate the jubilee, it revived old grievances.",o:[["Although",1,"Concession + proposition."],["Despite",0,"+ nom ou V-ing."],["In spite",0,"« In spite of » + nom."]]},
+{q:"It was the Land Rover parade ___ most criticism.",o:[["that drew",1,"Clivée : It was X that…"],["who drew",0,"Pour une chose : that."],["what drew",0,"Pas de « what » dans une clivée en it."]]},
+{q:"___ few would dispute, the Commonwealth has changed since 1947.",o:[["As",1,"« As few would dispute » = comme peu le contesteraient."],["What",0,"Construction impossible ici."],["Which",0,"Pas d'antécédent."]]},
+{q:"The documents, ___, converge on one point.",o:[["different as they are",1,"Concession antéposée : aussi différents soient-ils."],["as different they are",0,"Ordre : different as they are."],["despite different",0,"Construction impossible."]]},
+{q:"___ to its critics, the monarchy is a costly relic.",o:[["According",1,"According to its critics : selon ses détracteurs (attribue l'opinion)."],["Following",0,"« Following » = à la suite de."],["As said",0,"Calque."]]},
+{q:"Little ___ that the tour would backfire.",o:[["did the royals expect",1,"Inversion après « Little » en tête."],["the royals expected",0,"Il faut l'inversion."],["expected the royals",0,"L'inversion passe par l'auxiliaire did."]]},
+{q:"The article, ___ tone is ironic, mocks the minister.",o:[["whose",1,"whose tone : dont le ton."],["which",0,"Possession : whose."],["that its",0,"Calque impossible."]]},
+{q:"___ the documents agree on is the need for reform.",o:[["What",1,"What… is… : ce sur quoi."],["That",0,"Pas une clivée."],["Which",0,"Pas d'antécédent."]]},
+{q:"The younger the respondents, ___ likely they are to support a republic.",o:[["the more",1,"the + comparatif, the more likely."],["more",0,"Il manque « the »."],["the most",0,"Pas de superlatif."]]}
+];
+
+// Self-test : [affirmation, vrai?, explication]
+const SELF = [
+["La synthèse doit faire environ 500 mots.",1,"Oui : environ 500, avec une tolérance d'environ 10 %."],
+["Écrire 800 mots montre au correcteur qu'on a beaucoup de choses à dire : c'est valorisé.",0,"Faux : au-delà de 500 mots, ce n'est pas valorisé. La synthèse est un exercice de concision."],
+["L'annonce du plan est obligatoire.",0,"Faux : recommandée, mais non obligatoire."],
+["On peut donner son opinion en conclusion.",0,"Faux : pas d'opinion personnelle dans la synthèse."],
+["Les guidages « Pay particular attention to… » doivent tous être traités.",1,"Oui : chacun doit être traité, même s'ils ne sont pas un plan imposé."],
+["Les guidages de la consigne constituent un plan obligatoire.",0,"Faux : ils guident souvent le plan, mais ne l'imposent pas."],
+["Un bon plan consacre une partie à chaque document.",0,"Faux : plan par idées, jamais par documents."],
+["Chaque partie doit mettre au moins deux documents en relation.",1,"Oui : c'est la définition même de la synthèse."],
+["On peut citer des connaissances personnelles si elles éclairent le dossier.",1,"Oui, brièvement, jamais comme une restitution de cours."],
+["« Document A says… » est une faute de grammaire.",0,"Faux : c'est correct, mais plat. Répété, il te maintient au B1-B2."],
+["« The document talks about… » convient très bien à l'écrit.",0,"Faux : registre oral. Préfère « is about / deals with »."],
+["Dans notre convention, « doc. A » s'emploie seulement entre parenthèses.",1,"Oui : dans la phrase, on écrit document A en entier."],
+["« document a » est accepté si on est cohérent.",0,"Faux : la lettre reste toujours en majuscule."],
+["Choisir un verbe fort comme « denounces » fait toujours gagner des points.",0,"Faux : s'il ne correspond pas au document, c'est un contresens."],
+["Un sondage « reveals » ou « indicates », mais il « n'argumente » pas.",1,"Oui : le verbe doit correspondre à la nature du document."],
+["« claims » est un synonyme neutre de « says ».",0,"Faux : « claims » laisse entendre un doute sur ce que dit la source."],
+["On peut commencer la conclusion par « Overall, » ou « Thus, ».",1,"Oui : c'est mieux que « In conclusion »."],
+["L'introduction doit présenter tous les documents en détail, un par un.",0,"Faux : une phrase suffit pour présenter le dossier."],
+["Il faut tenir compte de la nature et de la source de chaque document.",1,"Oui : c'est le sens de « taking into account their specificities »."],
+["Les documents du bac sont désignés par des chiffres : document 1, 2, 3.",0,"Faux : par des lettres A, B, C (D)."],
+["La note repose surtout sur la qualité de la langue.",0,"Faux : quatre critères de même poids, dont le contenu et la cohérence."],
+["Recopier une phrase entière du texte entre guillemets est une bonne façon de citer.",0,"Faux : citations courtes, intégrées à ta phrase, avec (doc. A, l. 12)."],
+["« Conversely » peut remplacer « However » partout.",0,"Faux : « conversely » = inversement, une relation réciproque."],
+["« Not only document A presents… » est correct.",0,"Faux : il faut l'inversion : Not only does document A present…"],
+["« It is widely believed that… » permet de nuancer sans donner son opinion.",1,"Oui : passif des verbes d'opinion, typiquement C1."],
+["La synthèse doit permettre à quelqu'un qui n'a pas le dossier d'en comprendre les enjeux.",1,"Oui : c'est son objectif."],
+["Une synthèse peut se contenter d'opposer « for » et « against ».",0,"Faux : Eduscol pointe les oppositions binaires ; on attend de la nuance."],
+["« Documents A and C both suggest… » respecte la convention.",1,"Oui : D majuscule en début de phrase, lettres en majuscule."],
+["Un dessin de presse peut « mock » ou « satirise ».",1,"Oui : ce sont les verbes de la satire."],
+["Il vaut mieux écrire « I think that… » pour montrer son esprit critique.",0,"Faux : pas d'opinion. Modalise : arguably, it could be argued that…"]
+];
+
+// Decode
+const DECODE = [
+{src:"bac 2024",p:"Taking into account their specificities and viewpoints, say what the documents show about the transformation of the city of Sheffield (UK). Pay particular attention to the successes and challenges, and how they impact the local and national political debates.",
+ x:[["the transformation of Sheffield",1,"C'est le thème X : « say what the documents show about… »."],["the national political debate",0,"C'est un guidage, pas le thème central."],["the viewpoints of the documents",0,"C'est la consigne de méthode (specificities and viewpoints)."]],
+ pr:[["To what extent has Sheffield's transformation been a success, and how does it shape political debate?",1,"Reprend le thème et les guidages, sans opinion."],["Do you like Sheffield?",0,"Question personnelle, hors méthode."],["What happened in Sheffield in 2024?",0,"Trop factuelle : ne problématise pas."]],
+ pl:[["I. A city transformed: visible successes — II. Lasting challenges — III. A transformation at the heart of political debate",1,"Un axe par guidage, plan par idées."],["I. Document A — II. Document B — III. Document C",0,"Plan document par document : interdit."],["I. Successes — II. My opinion on Sheffield",0,"Opinion personnelle, et un guidage oublié."]]},
+{src:"bac 2022",p:"Taking into account their specificities, explain what the documents say about the influence of Ireland worldwide. Pay particular attention to the Irish diaspora and recent migration movements, the evolution of Ireland's image, and the political strategies to reinforce Ireland's position on the international stage.",
+ x:[["the influence of Ireland worldwide",1,"Thème X."],["the Irish diaspora",0,"C'est le premier guidage."],["recent migration movements",0,"Partie d'un guidage."]],
+ pr:[["How does Ireland, a small nation, manage to exert global influence?",1,"Problématique qui recouvre le thème et les guidages."],["Is Ireland a beautiful country?",0,"Hors sujet."],["How many Irish people live abroad?",0,"Question de détail."]],
+ pl:[["I. A global diaspora — II. A changing image — III. Deliberate political strategies",1,"Trois guidages, trois parties."],["I. Ireland in the past — II. Ireland today",0,"Plan chronologique qui oublie les guidages."],["I. Documents A and B — II. Document C",0,"Plan par documents."]]},
+{src:"bac 2023",p:"Taking into account the specificities of the documents, say what they reveal about the evolution of the relations between Commonwealth members and the United Kingdom, focusing on their common legacy and the current political challenges.",
+ x:[["the evolution of relations between Commonwealth members and the UK",1,"Thème X."],["the common legacy",0,"Guidage."],["the current political challenges",0,"Guidage."]],
+ pr:[["Is a shared colonial legacy still enough to hold the Commonwealth together?",1,"Problématique fine, qui tient les deux guidages."],["Should the Commonwealth be abolished?",0,"Appelle une opinion."],["When was the Commonwealth created?",0,"Question factuelle."]],
+ pl:[["I. A common legacy, both binding and burdensome — II. Today's political challenges",1,"Un axe par guidage, avec nuance."],["I. Advantages — II. Disadvantages",0,"Binaire et sans lien avec les guidages."],["I. History of the British Empire — II. The Commonwealth today",0,"Risque de restitution de cours."]]},
+{src:"sujet fictif",p:"Taking into account their specificities, say what the documents show about the debate over smartphone bans in schools. Pay particular attention to the arguments of supporters and opponents, and to the role of parents.",
+ x:[["the debate over smartphone bans in schools",1,"Thème X."],["the role of parents",0,"Guidage."],["the arguments of opponents",0,"Partie d'un guidage."]],
+ pr:[["Why do smartphone bans in schools divide opinion, and who should decide?",1,"Couvre le débat et le rôle des parents."],["Are smartphones bad?",0,"Trop vague et binaire."],["Should my school ban phones?",0,"Personnel."]],
+ pl:[["I. Contrasting arguments for and against bans — II. Parents, caught between rules and practice",1,"Suit les guidages, en nuançant."],["I. Document A (for) — II. Document B (against)",0,"Plan par documents."],["I. History of smartphones — II. Conclusion",0,"Hors sujet."]]},
+{src:"sujet fictif",p:"Taking into account their specificities, say what the documents reveal about the place of Indigenous peoples in Australian society today. Pay particular attention to recognition, representation and protest.",
+ x:[["the place of Indigenous peoples in Australian society today",1,"Thème X."],["protest",0,"Guidage."],["Australian history",0,"Ni le thème ni un guidage."]],
+ pr:[["To what extent are Indigenous Australians recognised, and how do they make their voices heard?",1,"Reprend les trois guidages."],["Who discovered Australia?",0,"Hors sujet et contestable."],["Is Australia racist?",0,"Binaire, appelle une opinion."]],
+ pl:[["I. Recognition, still incomplete — II. Representation and its limits — III. Protest as a voice",1,"Trois guidages, trois parties."],["I. The 1999 referendum — II. My opinion",0,"Opinion personnelle."],["I. Documents A, B — II. Documents C, D",0,"Plan par documents."]]},
+{src:"sujet fictif",p:"Taking into account their specificities, say what the documents show about fast fashion. Pay particular attention to its environmental cost and to the responses of consumers and governments.",
+ x:[["fast fashion",1,"Thème X."],["the environmental cost",0,"Guidage."],["consumers",0,"Partie d'un guidage."]],
+ pr:[["Can consumers and governments curb the environmental cost of fast fashion?",1,"Problématique qui relie coût et réponses."],["Do you buy fast fashion?",0,"Personnel."],["What is fast fashion?",0,"Définitionnel."]],
+ pl:[["I. A heavy environmental cost — II. Consumer and government responses, and their limits",1,"Guidages suivis, avec nuance."],["I. Clothes — II. Shops — III. Prices",0,"Plan sans problématique."],["I. Document A — II. Document B — III. Document C",0,"Plan par documents."]]},
+{src:"sujet fictif",p:"Taking into account their specificities, say what the documents reveal about young Americans' attitudes towards the American Dream. Pay particular attention to economic obstacles and to new definitions of success.",
+ x:[["young Americans' attitudes towards the American Dream",1,"Thème X."],["economic obstacles",0,"Guidage."],["new definitions of success",0,"Guidage."]],
+ pr:[["Is the American Dream fading for the young, or simply being redefined?",1,"Problématique nuancée, qui tient les deux guidages."],["Is America a good country?",0,"Hors sujet."],["What is the American Dream?",0,"Définitionnel."]],
+ pl:[["I. A dream hampered by economic obstacles — II. A dream redefined rather than abandoned",1,"Progression et nuance."],["I. For — II. Against",0,"Binaire."],["I. 1950s — II. 2020s",0,"Chronologique, guidages oubliés."]]},
+{src:"sujet fictif",p:"Taking into account their specificities, say what the documents show about the future of the British monarchy. Pay particular attention to public opinion, generational differences and the realms.",
+ x:[["the future of the British monarchy",1,"Thème X."],["generational differences",0,"Guidage."],["the realms",0,"Guidage."]],
+ pr:[["Can the Crown secure its future when support is split along generational and national lines?",1,"Problématique qui intègre les trois guidages."],["Do you like King Charles?",0,"Personnel."],["How old is King Charles?",0,"Factuel."]],
+ pl:[["I. Public opinion, still supportive — II. A generational divide — III. Realms tempted to leave",1,"Un axe par guidage."],["I. The King — II. The Queen — III. William",0,"Plan par personnes, hors problématique."],["I. Document A — II. Document B",0,"Plan par documents."]]},
+{src:"sujet fictif",p:"Taking into account their specificities, say what the documents reveal about climate activism. Pay particular attention to its methods and to public reactions.",
+ x:[["climate activism",1,"Thème X."],["its methods",0,"Guidage."],["public reactions",0,"Guidage."]],
+ pr:[["Do radical methods serve or harm the climate cause in the eyes of the public?",1,"Relie méthodes et réactions."],["Is climate change real?",0,"Hors sujet."],["Who is Greta Thunberg?",0,"Factuel."]],
+ pl:[["I. Methods ranging from petitions to disruption — II. Public reactions, between support and backlash",1,"Suit les guidages, avec nuance."],["I. Good activists — II. Bad activists",0,"Binaire et jugement de valeur."],["I. {J}'s opinion — II. My opinion",0,"Opinions personnelles."]]},
+{src:"sujet fictif",p:"Taking into account their specificities, say what the documents show about the influence of social media on democracy. Pay particular attention to misinformation, mobilisation and regulation.",
+ x:[["the influence of social media on democracy",1,"Thème X."],["regulation",0,"Guidage."],["misinformation",0,"Guidage."]],
+ pr:[["Do social media strengthen or threaten democracy, and can they be regulated?",1,"Couvre les trois guidages."],["Do you use TikTok?",0,"Personnel."],["When was Facebook created?",0,"Factuel."]],
+ pl:[["I. A threat: misinformation — II. A tool: mobilisation — III. The challenge of regulation",1,"Trois guidages, trois parties."],["I. Instagram — II. TikTok — III. X",0,"Plan par réseaux, sans problématique."],["I. Documents A and B — II. Document C",0,"Plan par documents."]]}
+];
+
+
+// Natures de documents : [nature EN, FR, ce qu'il faut regarder, verbes, phrase modèle, piège]
+const DOCTYPES=[
+["News article / report","article d'information, reportage","Les faits, les chiffres, les personnes citées ; le journaliste rapporte, il ne donne pas son avis.","reports, states, quotes, reveals","The article (document A), published in The Times on 3 May 2026, reports that…","Ne pas écrire « the journalist thinks » : un article d'information rapporte, il n'argumente pas."],
+["Editorial","éditorial (position du journal, souvent non signé)","La ligne du journal ; le ton ; les mots qui jugent ; ce que l'éditorial demande.","argues, urges, calls for, warns against, welcomes","In its editorial (document B), The Guardian calls for…","Ne pas le confondre avec un article d'information : ici, c'est le journal qui prend position."],
+["Op-ed / opinion piece / column","tribune, chronique (signée)","Qui écrit (expert, militant, politique ?) et d'où il parle ; la thèse ; l'ironie éventuelle.","contends, maintains, advocates, challenges the idea that, mocks","In an op-ed (document A), {E}, a columnist, contends that…","L'opinion est celle de l'auteur, pas du journal : nomme l'auteur et sa fonction."],
+["Interview","interview, entretien","Qui parle, en quelle qualité, face à qui ; ce que la personne admet ou esquive.","states, admits, acknowledges, insists, denies","In an interview with the BBC (document C), the minister insists that…","Distinguer les questions du journaliste et les réponses de l'interviewé."],
+["Speech","discours","Qui parle, où, quand, devant quel public, à quelle occasion ; les promesses et les silences.","pledges, calls for, acknowledges, expresses (sorrow, regret), hails","In a speech delivered in Kingston in 2022 (document A), Prince William expresses his \"profound sorrow\" over slavery…","Un discours est une communication officielle : attention à ce qu'il ne dit pas."],
+["Satirical cartoon","dessin de presse satirique","Le dessinateur, le journal, la date ; la légende ; les symboles ; l'exagération ; la cible.","satirises, mocks, portrays sb as, pokes fun at, ridicules","{A}'s cartoon (document D) portrays the government as…","Ne pas se contenter de décrire : interpréter la cible et le message."],
+["Photograph","photographie","Le photographe, le contexte ; le cadrage ; premier plan / arrière-plan ; ce que l'image suggère.","depicts, captures, shows, features","The photograph (document B) depicts the King inspecting…","Une photo n'est jamais neutre : le cadrage est un choix."],
+["Chart / graph","graphique (courbe, histogramme, camembert)","Source, date, unité, période ; la tendance générale ; les écarts marquants.","shows, indicates, reveals a sharp rise / steady decline","The line graph (document C), drawn from ONS data, reveals a steady decline in…","Ne pas inventer de causes que le graphique ne donne pas."],
+["Poll / survey","sondage, enquête","Qui l'a commandé, la date, l'échantillon, la question posée.","indicates, suggests, reveals; according to the poll","According to a YouGov poll (document C) conducted in 2026, …","Un sondage mesure des opinions à un instant donné : « suggests », pas « proves »."],
+["Official report / think-tank study","rapport officiel, étude","L'auteur et son financement ; les recommandations ; la méthode.","concludes, recommends, finds that; claims (si la source est intéressée)","A report by an oil-funded think tank (document B) claims that…","Toujours regarder qui finance : c'est une « specificity »."],
+["Advert / poster / campaign","publicité, affiche, campagne","Le commanditaire, la cible, le slogan, l'image ; le but : persuader.","promotes, targets, urges, appeals to","The campaign poster (document D) urges young people to…","Une publicité ne « décrit » pas : elle cherche à convaincre ou à vendre."],
+["Social media post","publication sur les réseaux sociaux","L'auteur, sa notoriété, la date ; les réactions suscitées.","posted, sparked (a backlash), went viral","A post by the senator on X (document C), which sparked a backlash, …","Prudence : un post n'est pas une information vérifiée."]
+];
+const DOCQ=[
+{q:"Document A is a chart from the Office for National Statistics. Which opening fits best?",o:[["The line graph (document A), drawn from ONS data, reveals a steady decline in…",1,"Nature + source + verbe des données."],["Document A argues that the rate declined.",0,"Un graphique n'argumente pas."],["The ONS thinks that the rate declined.",0,"On ne prête pas d'opinion à une source statistique."]]},
+{q:"Document B is an unsigned editorial in The Guardian. Which opening fits best?",o:[["In its editorial (document B), The Guardian calls for…",1,"Éditorial = position du journal : « its editorial »."],["The journalist of document B reports that…",0,"Un éditorial n'est pas un compte rendu, et il n'est pas signé."],["Document B describes neutrally…",0,"Un éditorial n'est pas neutre."]]},
+{q:"Document C is a satirical cartoon. Which sentence shows you have understood its nature?",o:[["The cartoon (document C) portrays the minister as a puppet of big business.",1,"Interprétation de la satire : portray sb as."],["Document C shows a man with strings attached to his arms.",0,"Description seulement : où est le message ?"],["The cartoon (document C) proves that the minister is corrupt.",0,"Un dessin ne prouve rien."]]},
+{q:"Document D is a poll of 1,000 adults. Which verb is the most accurate?",o:[["suggests",1,"Un sondage suggère ou indique ; il ne prouve pas."],["proves",0,"Trop fort pour un sondage."],["denounces",0,"Un sondage ne dénonce rien."]]},
+{q:"Document A is a speech by the King. What must you mention?",o:[["Who speaks, where, when, before which audience",1,"C'est la « specificity » d'un discours."],["The font of the transcript",0,"Sans intérêt."],["Your opinion of the King",0,"Pas d'opinion dans une synthèse."]]},
+{q:"Document B is an op-ed by a climate activist. Which sentence is best?",o:[["In an op-ed (document B), climate activist {J} contends that…",1,"Nature + auteur et sa fonction + verbe de thèse."],["The newspaper thinks that…",0,"Une tribune exprime l'avis de son auteur, pas du journal."],["Document B reports neutrally that…",0,"Une tribune n'est pas neutre."]]},
+{q:"Document C is a think-tank report funded by a tobacco company. Which verb shows critical distance?",o:[["claims",1,"Source intéressée : « claims » marque la distance."],["demonstrates",0,"On ne valide pas une source partiale."],["acknowledges",0,"Il n'y a pas de concession."]]},
+{q:"Document D is a photograph. Which sentence is best?",o:[["The photograph (document D) captures the moment when the senator confronts the King.",1,"Verbe d'image + interprétation du moment."],["Document D says that the senator was angry.",0,"Une photo ne « dit » rien."],["Document D talks about a protest.",0,"Oral, et une photo ne parle pas."]]},
+{q:"Document A is an interview with a union leader. Which sentence is best?",o:[["In an interview with Sky News (document A), the union leader admits that strikes disrupt commuters.",1,"Nature + média + verbe de concession."],["The journalist of document A thinks that strikes are bad.",0,"Confusion entre l'interviewer et l'interviewé."],["Document A is a speech.",0,"Erreur de nature."]]},
+{q:"Document B is a campaign poster. Which verb fits?",o:[["urges",1,"Une affiche de campagne exhorte, persuade."],["reports",0,"Une affiche ne rapporte pas : elle cherche à convaincre."],["concludes",0,"Verbe de rapport ou d'étude."]]},
+{q:"Document C is a viral post on X by a senator. What caution should you show?",o:[["Present it as a reaction, not as verified information.",1,"Un post n'est pas une information vérifiée."],["Treat it as an official statement.",0,"Un post n'est pas un communiqué officiel."],["Ignore it: social media posts don't count.",0,"Il fait partie du dossier : il faut l'exploiter."]]},
+{q:"Document A is a news article quoting several witnesses. Which verb fits the journalist?",o:[["reports",1,"Un article d'information rapporte."],["advocates",0,"Le journaliste ne prône rien dans un article d'information."],["satirises",0,"Ce n'est pas un texte satirique."]]}
+];
+function drawDocCards(){const z=$("#docCards");z.innerHTML=DOCTYPES.map(d=>`<details><summary>${esc(d[0])} <span class="small">— ${esc(d[1])}</span></summary><div><b>À regarder :</b> ${esc(d[2])}</div><div><b>Verbes :</b> <i>${esc(d[3])}</i></div><div class="good"><b>Phrase modèle :</b> <i>${esc(d[4])}</i></div><div class="warn">⚠ ${esc(d[5])}</div></details>`).join("");}
+function drawDocs(){const z=$("#z-docs");z.innerHTML="";const items=shuffle(DOCQ).slice(0,10);state.docs={ok:0,done:0,n:items.length};scoreLine("docs");
+  items.forEach((it,i)=>mcq(z,"docs",`<div><span class="num">${i+1}.</span><b>${esc(it.q)}</b></div>`,it.o));}
+
+/* ==================== MOTEUR ==================== */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function esc(s){return P(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+const NAMES={docs:"Know your documents",decode:"Decode the prompt",verb:"Pick the verb",link:"Linking words",refer:"Refer to the documents",level:"Level up",hack:"C1 Life Hacks",self:"Self-test"};
+function best(key,score,total){const k="synthamc_"+key;const old=parseFloat(store(k)||"-1");const pct=score/total;if(pct>old)store(k,String(pct));renderDash();}
+function renderDash(){let h="<tr><th>Exercice</th><th>Meilleur score</th></tr>";for(const k in NAMES){const v=store("synthamc_"+k);h+=`<tr><td>${NAMES[k]}</td><td>${v===null||v===undefined?"—":Math.round(parseFloat(v)*100)+" %"}</td></tr>`;}$("#dash").innerHTML=h;}
+
+const state={};
+function scoreLine(key){const s=state[key];const el=$("#sc-"+key);if(el)el.textContent=`Score : ${s.ok} / ${s.done} (sur ${s.n})`;if(s.done===s.n)best(key,s.ok,s.n);}
+
+// Generic MCQ item
+function mcq(container,key,html,options,onDone){
+  const div=document.createElement("div");div.className="item";div.innerHTML=html;
+  const opts=document.createElement("div");opts.className="opts";
+  const expl=document.createElement("div");expl.className="expl";expl.style.display="none";
+  const sh=shuffle(options);
+  sh.forEach(o=>{const b=document.createElement("button");b.className="opt";b.innerHTML=esc(o[0]);b.onclick=()=>{
+    opts.querySelectorAll("button").forEach((x,i)=>{x.disabled=true;if(sh[i][1]===1||sh[i][1]==="c1")x.classList.add("right");});
+    const good=(o[1]===1||o[1]==="c1");if(!good)b.classList.add("wrong");
+    expl.innerHTML=(good?'<div class="ok">✓ Bien vu !</div>':'<div class="ko">✗ Pas tout à fait.</div>')+sh.map(x=>{const g=(x[1]===1||x[1]==="c1");const tag=x[1]==="b2"?" <span class='small'>(B2)</span>":"";return `<div><b class="${g?'ok':'ko'}">${g?'✓':'✗'}</b> <i>${esc(x[0])}</i>${tag} — ${esc(x[2])}</div>`;}).join("");
+    expl.style.display="block";state[key].done++;if(good)state[key].ok++;scoreLine(key);if(onDone)onDone(good);
+  };opts.appendChild(b);});
+  div.appendChild(opts);div.appendChild(expl);container.appendChild(div);return div;
+}
+function levelBar(key,draw){
+  const bar=$(`[data-levels="${key}"]`);state[key+"_lvl"]=state[key+"_lvl"]||0;
+  const labels=[["Tous niveaux",0],["B2",1],["C1",2]];
+  bar.innerHTML=labels.map(([t,v])=>`<button class="btn alt${state[key+"_lvl"]===v?' sel':''}" data-l="${v}">${t}</button>`).join("")+`<button class="btn" data-n="1">🔀 Nouveau tirage</button><span class="score" id="sc-${key}"></span>`;
+  bar.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{state[key+"_lvl"]=+b.dataset.l;levelBar(key,draw);draw();});
+  bar.querySelector("[data-n]").onclick=draw;
+}
+function pick(bank,key,n){const lv=state[key+"_lvl"]||0;const pool=lv?bank.filter(x=>x.l===lv):bank;return shuffle(pool).slice(0,Math.min(n,pool.length));}
+
+function drawVerb(){const z=$("#z-verb");z.innerHTML="";const items=pick(VERB,"verb",10);state.verb={ok:0,done:0,n:items.length};scoreLine("verb");
+  items.forEach((it,i)=>mcq(z,"verb",`<div><span class="num">${i+1}.</span><span class="small">Level ${it.l===1?"B2":"C1"}</span></div><div class="sum"><span class="tag">${esc(it.t)} · fictif</span><br>${esc(it.s)}</div><div><b>${esc(it.f)}</b></div>`,it.o));}
+function drawLink(){const z=$("#z-link");z.innerHTML="";const items=pick(LINK,"link",10);state.link={ok:0,done:0,n:items.length};scoreLine("link");
+  items.forEach((it,i)=>mcq(z,"link",`<div><span class="num">${i+1}.</span><span class="small">Level ${it.l===1?"B2":"C1"}</span></div><div><b>${esc(it.q)}</b></div>`,it.o));}
+function drawHack(){const z=$("#z-hack");z.innerHTML="";const items=shuffle(HACK).slice(0,10);state.hack={ok:0,done:0,n:items.length};scoreLine("hack");
+  items.forEach((it,i)=>mcq(z,"hack",`<div><span class="num">${i+1}.</span><b>${esc(it.q)}</b></div>`,it.o));}
+function drawLevel(){const z=$("#z-level");z.innerHTML="";const items=pick(LEVEL,"level",10);state.level={ok:0,done:0,n:items.length};scoreLine("level");
+  items.forEach((it,i)=>{const d=mcq(z,"level",`<div><span class="num">${i+1}.</span><span class="small">Level ${it.l===1?"B2":"C1"}</span></div><div class="sum"><span class="tag">B1</span><br>${esc(it.f)}</div><div><b>Quelle réécriture est C1 ?</b></div>`,it.o);
+    const c1=it.o.find(o=>o[1]==="c1");const w=document.createElement("div");w.style.marginTop="8px";
+    w.innerHTML=`<div class="small">✍️ À toi : écris ta propre version C1 (sans copier), puis compare.</div><textarea></textarea><button class="btn alt" style="margin-top:6px">Voir le modèle</button><div class="good" style="display:none"></div>`;
+    w.querySelector("button").onclick=()=>{const g=w.querySelector(".good");g.style.display="block";g.innerHTML="<b>Modèle :</b> <i>"+esc(c1[0])+"</i><br><span class='small'>Pourquoi ? "+esc(c1[2])+" Vérifie aussi : convention Document A / document A / (doc. A), verbe juste, pas d'opinion.</span>";};
+    d.appendChild(w);});}
+function drawRefer(){const z=$("#z-refer");z.innerHTML="";const items=shuffle(REFER).slice(0,10);state.refer={ok:0,done:0,n:items.length};scoreLine("refer");
+  items.forEach((it,i)=>{const d=document.createElement("div");d.className="item";const p=document.createElement("div");p.innerHTML=`<span class="num">${i+1}.</span>`;
+    const ex=document.createElement("div");ex.className="expl";ex.style.display="none";let answered=false;
+    it.t.forEach((tk,j)=>{const b=document.createElement("button");b.className="tok";b.innerHTML=esc(tk);b.onclick=()=>{if(answered)return;answered=true;
+      const good=j===it.k;p.querySelectorAll(".tok")[it.k].classList.add("hit");if(!good)b.classList.add("miss");
+      ex.innerHTML=(good?'<div class="ok">✓ Bien vu !</div>':'<div class="ko">✗ L\'erreur était ailleurs (en vert).</div>')+"<div>"+esc(it.e)+"</div>";ex.style.display="block";
+      state.refer.done++;if(good)state.refer.ok++;scoreLine("refer");};p.appendChild(b);});
+    d.appendChild(p);d.appendChild(ex);z.appendChild(d);});}
+function drawSelf(){const z=$("#z-self");z.innerHTML="";const items=shuffle(SELF).slice(0,10);state.self={ok:0,done:0,n:items.length};scoreLine("self");
+  items.forEach((it,i)=>{const d=document.createElement("div");d.className="item";d.innerHTML=`<div><span class="num">${i+1}.</span>${esc(it[0])}</div>`;
+    const tf=document.createElement("div");tf.className="tf";const ex=document.createElement("div");ex.className="expl";ex.style.display="none";
+    [["Vrai",1],["Faux",0]].forEach(([t,v])=>{const b=document.createElement("button");b.className="opt";b.textContent=t;b.onclick=()=>{
+      tf.querySelectorAll("button").forEach(x=>x.disabled=true);const good=v===it[1];
+      tf.querySelectorAll("button")[it[1]?0:1].classList.add("right");if(!good)b.classList.add("wrong");
+      ex.innerHTML=(good?'<div class="ok">✓ Exact.</div>':'<div class="ko">✗ Non.</div>')+"<div>"+esc(it[2])+"</div>";ex.style.display="block";
+      state.self.done++;if(good)state.self.ok++;scoreLine("self");};tf.appendChild(b);});
+    d.appendChild(tf);d.appendChild(ex);z.appendChild(d);});}
+function drawDecode(){const z=$("#z-decode");z.innerHTML="";const items=shuffle(DECODE).slice(0,3);state.decode={ok:0,done:0,n:items.length*3};scoreLine("decode");
+  items.forEach((it,i)=>{const h=document.createElement("div");h.className="item";h.innerHTML=`<div><span class="num">Consigne ${i+1}</span><span class="small">(${it.src})</span></div><div class="sum">${esc(it.p)}</div>`;z.appendChild(h);
+    mcq(h,"decode","<b>a) Quel est le thème X ?</b>",it.x);mcq(h,"decode","<b>b) Quelle est la meilleure problématique ?</b>",it.pr);mcq(h,"decode","<b>c) Quel est le meilleur plan ?</b>",it.pl);});}
+
+
+</script>
+<script>
+(function(){
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+  $$("#tabs").forEach(n=>n.innerHTML="");
+  const nav=$("#tabs");
+  $$("section.tab").forEach((s,i)=>{s.classList.remove("on");const b=document.createElement("button");b.textContent=s.dataset.label;if(s.dataset.cls)b.classList.add(s.dataset.cls);
+    b.onclick=()=>{$$("section.tab").forEach(x=>x.classList.remove("on"));$$("#tabs button").forEach(x=>x.classList.remove("on"));s.classList.add("on");b.classList.add("on");window.scrollTo(0,0);};
+    nav.appendChild(b);if(i===0){s.classList.add("on");b.classList.add("on");}});
+  // personnalisation des textes statiques
+  $$("section.tab p, section.tab td").forEach(el=>{if(/\{[AGLEJR]\.?\}/.test(el.innerHTML))el.innerHTML=P(el.innerHTML);});
+  // tirages
+  levelBar("verb",drawVerb);levelBar("link",drawLink);levelBar("level",drawLevel);
+  $$("[data-new]").forEach(b=>{const k=b.dataset.new;b.onclick={docs:drawDocs,decode:drawDecode,refer:drawRefer,hack:drawHack,self:drawSelf}[k];});
+  drawDocCards();drawDocs();drawDecode();drawVerb();drawLink();drawRefer();drawLevel();drawHack();drawSelf();renderDash();
+  // partage
+  const toast=m=>{const t=$("#toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",2200);};
+  $("#shareBtn").onclick=async()=>{try{if(navigator.share){await navigator.share({title:document.title,url:URL_ONLINE});return;}}catch(e){if(e&&e.name==="AbortError")return;}
+    try{await navigator.clipboard.writeText(URL_ONLINE);toast("✓ Lien copié");}catch(e){const ta=document.createElement("textarea");ta.value=URL_ONLINE;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("✓ Lien copié");}catch(_){toast(URL_ONLINE);}ta.remove();}};
+  $("#helpBtn").onclick=()=>$("#helpModal").classList.add("on");
+  $("#helpClose").onclick=()=>$("#helpModal").classList.remove("on");
+  $("#helpModal").onclick=e=>{if(e.target.id==="helpModal")$("#helpModal").classList.remove("on");};
+})();
+</script>
+</body>
+</html>
