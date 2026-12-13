@@ -83,6 +83,63 @@ textarea{min-height:64px}
 footer{text-align:center;font-size:.82rem;color:#6a7884;padding:16px;border-top:1px solid var(--line);margin-top:20px}
 @media (max-width:520px){header h1{font-size:1.18rem}.voc td.fr{width:42%}.card .big{font-size:1.25rem}}
 </style>
+<script>
+/* ===== AWADash : tableau de bord et médailles (format AWA, Ivan Puig-Otero) ===== */
+(function(){
+var CFG=null,KEY=null;
+var CSS='.awad{border:1px solid #d6dee6;border-radius:12px;padding:12px 14px;margin:16px 0;background:#fff}'+
+'.awad h3{margin:0 0 8px;font-size:1.05rem}.awad table{width:100%;border-collapse:collapse}.awad td{padding:5px 4px;border-top:1px solid #eef1f4;vertical-align:middle;font-size:.92rem}'+
+'.awad .bar{position:relative;height:16px;background:#eef1f4;border-radius:8px;overflow:hidden;min-width:70px}.awad .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:8px}'+
+'.awad .pct{font-weight:700;font-size:.85rem;min-width:44px;text-align:right;white-space:nowrap}.awad .med{font-size:1.35rem;text-align:center;width:38px}.awad .none{color:#b8c4ce;font-size:.9rem}'+
+'.awad details{margin-top:10px;font-size:.9rem}.awad summary{cursor:pointer;font-weight:700;color:#2E6F9E}.awad details p{margin:6px 0}'+
+'.awad .rst{margin-top:10px;border:1px solid #b8c4ce;background:#fff;color:#16324F;border-radius:8px;padding:6px 10px;font-weight:600;cursor:pointer}'+
+'.awad .note{font-size:.8rem;color:#667;margin-top:6px}.awad .trophy{text-align:center;padding:6px 0 10px}.awad .trophy span{font-size:4.5rem;line-height:1;display:block;animation:awadpop .8s ease}'+
+'.awad .trophy b{font-size:1.3rem;color:#b8860b}@keyframes awadpop{0%{transform:scale(.2) rotate(-20deg)}70%{transform:scale(1.15)}100%{transform:scale(1)}}'+
+'#awadToast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#16324F;color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;z-index:9999;display:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}';
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){return {};}}
+function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
+function medal(p){return p>=3?'🥇':p===2?'🥈':p===1?'🥉':'';}
+function col(b){return b>=1?'#d4a017':b>=.8?'#2e9e5b':b>=.5?'#e08a1e':'#d64545';}
+function exs(){return (typeof CFG.exercises==='function'?CFG.exercises():CFG.exercises)||[];}
+function allGold(d){var e=exs();return e.length>0&&e.every(function(x){return ((d[x.k]||{}).p||0)>=3;});}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function toast(m){var t=document.getElementById('awadToast');if(!t){t=document.createElement('div');t.id='awadToast';document.body.appendChild(t);}t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none';},2600);}
+function fanfare(){try{var A=window.AudioContext||window.webkitAudioContext;if(!A)return;var c=new A(),t=c.currentTime;
+ [[523.25,0,.13],[659.25,.14,.13],[783.99,.28,.13],[1046.5,.44,1.1]].forEach(function(n){var o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=n[0];
+ g.gain.setValueAtTime(0,t+n[1]);g.gain.linearRampToValueAtTime(.28,t+n[1]+.02);g.gain.exponentialRampToValueAtTime(.001,t+n[1]+n[2]);o.connect(g);g.connect(c.destination);o.start(t+n[1]);o.stop(t+n[1]+n[2]+.05);});}catch(e){}}
+function html(){var d=load(),rows='',gold=allGold(d);
+ exs().forEach(function(x){var r=d[x.k],cell;
+  if(!r){cell='<td colspan="2" class="none">pas encore fait</td><td class="med"></td>';}
+  else{var b=Math.round(r.b*100);cell='<td><div class="bar"><i style="width:'+Math.max(b,3)+'%;background:'+col(r.b)+'"></i></div></td><td class="pct" style="color:'+col(r.b)+'">'+b+' %</td><td class="med">'+(medal(r.p)||'<span class="none">·</span>')+'</td>';}
+  rows+='<tr><td>'+esc(x.name)+'</td>'+cell+'</tr>';});
+ return (gold?'<div class="trophy"><span>🏆</span><b>Champion!</b></div>':'')+
+ '<h3>🏁 Ton tableau de bord</h3><table>'+rows+'</table>'+
+ '<details><summary>Comment gagner les médailles ?</summary>'+
+ '<p>Chaque ligne garde ton <b>meilleur score</b> : rouge sous 50 %, orange de 50 à 79 %, vert de 80 à 99 %, or à 100 %.</p>'+
+ '<p>Une série à 100 % : 🥉 bronze. Une deuxième série à 100 % : 🥈 argent. Une troisième : 🥇 or. Chaque série est un nouveau tirage : l\'or récompense la régularité, pas la chance.</p>'+
+ '<p>Seule ta <b>première réponse</b> à chaque question compte.</p>'+
+ '<p>Toutes les lignes en or ? 🏆 … monte le son.</p></details>'+
+ '<button class="rst">↺ Remettre mes scores à zéro</button>'+
+ '<div class="note">Tes scores restent sur cet appareil, dans ce navigateur.</div>';}
+function wire(el){var b=el.querySelector('.rst');if(!b)return;var armed=false,h;b.onclick=function(){
+ if(!armed){armed=true;b.textContent='Sûr ? Clique encore pour tout effacer';h=setTimeout(function(){armed=false;b.textContent='↺ Remettre mes scores à zéro';},4000);return;}
+ clearTimeout(h);try{localStorage.removeItem(KEY);}catch(e){}renderAll();toast('✓ Scores remis à zéro');};}
+function render(el){if(!CFG)return;el.classList.add('awad');el.innerHTML=html();wire(el);}
+function renderAll(){var l=document.querySelectorAll('.awa-dash');for(var i=0;i<l.length;i++)render(l[i]);}
+window.AWADash={
+ init:function(cfg){CFG=cfg;KEY='awadash_'+cfg.id;var s=document.createElement('style');s.textContent=CSS;document.head.appendChild(s);renderAll();
+  try{new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.classList&&n.classList.contains('awa-dash')&&!n.classList.contains('awad'))render(n);var q=n.querySelectorAll?n.querySelectorAll('.awa-dash:not(.awad)'):[];for(var i=0;i<q.length;i++)render(q[i]);});});}).observe(document.body,{childList:true,subtree:true});}catch(e){}},
+ mount:function(container){var d=document.createElement('div');d.className='awa-dash';container.appendChild(d);render(d);},
+ report:function(k,ok,total){if(!CFG||!total)return;var d=load(),r=d[k]||{b:0,p:0},before=allGold(d),old=r.p,pct=ok/total;
+  if(pct>r.b)r.b=pct;if(pct>=1&&r.p<3)r.p++;d[k]=r;save(d);
+  var x=exs().filter(function(e){return e.k===k;})[0];
+  if(!before&&allGold(d)){fanfare();toast('🏆 Champion! Toutes les médailles d\'or !');}
+  else if(r.p>old)toast(medal(r.p)+' '+(x?x.name:'')+' : médaille '+['','de bronze','d\'argent','d\'or'][r.p]+' !');
+  renderAll();},
+ render:renderAll};
+})();
+
+</script>
 </head>
 <body>
 <header>
@@ -92,7 +149,7 @@ footer{text-align:center;font-size:.82rem;color:#6a7884;padding:16px;border-top:
 </header>
 <nav id="tabs"></nav>
 <main id="main"></main>
-<footer>© 2026 Ivan Puig-Otero. Tous droits réservés.</footer>
+<footer>© 2026 Ivan Puig-Otero</footer>
 
 <div class="modal" id="modal"><div class="in" id="modalIn"></div></div>
 <div class="toast" id="toast"></div>
@@ -474,7 +531,7 @@ function show(id){
   [...T.children].forEach(b=>b.classList.toggle('on', b.dataset.id===id));
   M.innerHTML='';
   if(TTS) speechSynthesis.cancel();
-  if(id==='intro') intro(); else if(id==='voc') vocab(); else if(id==='theme') theme(); else grammar(G.find(g=>g.id===id));
+  if(id==='intro'){ intro(); AWADash.mount(M); } else if(id==='voc') vocab(); else if(id==='theme') theme(); else grammar(G.find(g=>g.id===id));
   window.scrollTo(0,0);
 }
 
@@ -505,10 +562,12 @@ function grammar(g){
   if(g.good) s.appendChild(el(`<div class="good">${g.good}</div>`));
   if(g.warn) s.appendChild(el(`<div class="warn">${g.warn}</div>`));
   s.appendChild(el(`<h3>QCM</h3>`));
+  const __st={n:g.mcq.length,d:new Set(),ok:0};
   g.mcq.forEach((m,k)=>{
     const it = el(`<div class="item"><div class="q">${k+1}. ${m.q}</div><div class="opts"></div><div class="fb"></div></div>`);
     const O = it.querySelector('.opts'), F = it.querySelector('.fb');
     m.o.forEach((o,j)=>{ const b=el(`<button>${o}</button>`); b.onclick=()=>{
+      if(!__st.d.has(k)){__st.d.add(k);if(j===m.a)__st.ok++;if(__st.d.size===__st.n)AWADash.report('g_'+g.id,__st.ok,__st.n);}
       [...O.children].forEach((x,i)=>{ x.classList.remove('good','bad'); if(i===m.a) x.classList.add('good'); });
       if(j!==m.a) b.classList.add('bad');
       F.innerHTML = `<div class="verdict ${j===m.a?'y':'n'}">${j===m.a?'✓ Bien vu !':'✗ Pas tout à fait.'}</div><p>${m.e[j]}</p>${j!==m.a?`<p><b>Bonne réponse :</b> ${m.o[m.a]} — ${m.e[m.a]}</p>`:''}`;
@@ -613,6 +672,7 @@ function vQcm(B){
 function drawQ(){
   const A = $('#qArea'); if(!A) return; const z = QZ;
   if(z.k>=z.items.length){
+    if(!z.rep){z.rep=1;AWADash.report('qcm',z.score,z.items.length);}
     A.innerHTML = `<div class="box"><p class="score">Score : ${z.score} / ${z.items.length}</p><p>${z.score>=12?'Très bien : tu es prêt(e) pour le test blanc.':z.score>=8?'C’est en bonne voie. Repasse un peu les cartes, ou tente le test blanc.':'Repasse par les cartes avant le test blanc : tu progresseras vite.'}</p></div>
     <div class="row"><button class="btn g" onclick="vstep('test')">Passer au test blanc →</button><button class="btn" onclick="vstep('qcm')">Refaire un QCM</button><button class="btn" onclick="vstep('cards')">Revoir les cartes</button></div>`;
     return;
@@ -652,6 +712,7 @@ function vTest(B){
         : g.pts===0.5 ? `<span class="warnm">⚠ Presque (0,5 / 1)</span> ${safe} → <span class="ex">${w.en}</span> ${sayBtn(w.i)}<div class="small">${g.why==='to'?'Il manque <b>to</b> devant le verbe : au test, tu perdrais un demi-point.':'Il manque l’<b>article</b> : au test, tu perdrais un demi-point.'}</div>`
         : `${mk(false)} ${inp.value?`<s>${safe}</s> → `:''}<span class="ex">${w.en}</span> ${sayBtn(w.i)}${w.note?`<div class="small">${w.note}</div>`:''}`;
     });
+    if(!form.dataset.rep){form.dataset.rep=1;AWADash.report('test',sc,20);}
     res.innerHTML = `<div class="box"><p class="score">Score : ${String(sc).replace('.',',')} / 20</p><p>${sc>=16?'Excellent !':sc>=12?'Bien : revois les mots en rouge.':'Repasse par les cartes, puis retente un tirage.'}</p></div>`;
     res.scrollIntoView({behavior:'smooth', block:'center'});
   };
@@ -729,6 +790,9 @@ body{padding-bottom:64px}
     else copy();
   });
 })();
+</script>
+<script>
+AWADash.init({id:'u6ciel',exercises:()=>[...G.map(g=>({k:'g_'+g.id,name:g.t+' : QCM'})),{k:'qcm',name:'Vocabulaire : QCM'},{k:'test',name:'Vocabulaire : test blanc'}]});
 </script>
 </body>
 </html>

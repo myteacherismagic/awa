@@ -65,6 +65,63 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:18px 16px 26p
 @media (max-width:520px){header h1{font-size:20px}.flash{font-size:20px}}
 .nuc{color:var(--teal);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}/* nuc v1 */
 </style>
+<script>
+/* ===== AWADash : tableau de bord et médailles (format AWA, Ivan Puig-Otero) ===== */
+(function(){
+var CFG=null,KEY=null;
+var CSS='.awad{border:1px solid #d6dee6;border-radius:12px;padding:12px 14px;margin:16px 0;background:#fff}'+
+'.awad h3{margin:0 0 8px;font-size:1.05rem}.awad table{width:100%;border-collapse:collapse}.awad td{padding:5px 4px;border-top:1px solid #eef1f4;vertical-align:middle;font-size:.92rem}'+
+'.awad .bar{position:relative;height:16px;background:#eef1f4;border-radius:8px;overflow:hidden;min-width:70px}.awad .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:8px}'+
+'.awad .pct{font-weight:700;font-size:.85rem;min-width:44px;text-align:right;white-space:nowrap}.awad .med{font-size:1.35rem;text-align:center;width:38px}.awad .none{color:#b8c4ce;font-size:.9rem}'+
+'.awad details{margin-top:10px;font-size:.9rem}.awad summary{cursor:pointer;font-weight:700;color:#2E6F9E}.awad details p{margin:6px 0}'+
+'.awad .rst{margin-top:10px;border:1px solid #b8c4ce;background:#fff;color:#16324F;border-radius:8px;padding:6px 10px;font-weight:600;cursor:pointer}'+
+'.awad .note{font-size:.8rem;color:#667;margin-top:6px}.awad .trophy{text-align:center;padding:6px 0 10px}.awad .trophy span{font-size:4.5rem;line-height:1;display:block;animation:awadpop .8s ease}'+
+'.awad .trophy b{font-size:1.3rem;color:#b8860b}@keyframes awadpop{0%{transform:scale(.2) rotate(-20deg)}70%{transform:scale(1.15)}100%{transform:scale(1)}}'+
+'#awadToast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#16324F;color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;z-index:9999;display:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}';
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){return {};}}
+function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
+function medal(p){return p>=3?'🥇':p===2?'🥈':p===1?'🥉':'';}
+function col(b){return b>=1?'#d4a017':b>=.8?'#2e9e5b':b>=.5?'#e08a1e':'#d64545';}
+function exs(){return (typeof CFG.exercises==='function'?CFG.exercises():CFG.exercises)||[];}
+function allGold(d){var e=exs();return e.length>0&&e.every(function(x){return ((d[x.k]||{}).p||0)>=3;});}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function toast(m){var t=document.getElementById('awadToast');if(!t){t=document.createElement('div');t.id='awadToast';document.body.appendChild(t);}t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none';},2600);}
+function fanfare(){try{var A=window.AudioContext||window.webkitAudioContext;if(!A)return;var c=new A(),t=c.currentTime;
+ [[523.25,0,.13],[659.25,.14,.13],[783.99,.28,.13],[1046.5,.44,1.1]].forEach(function(n){var o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=n[0];
+ g.gain.setValueAtTime(0,t+n[1]);g.gain.linearRampToValueAtTime(.28,t+n[1]+.02);g.gain.exponentialRampToValueAtTime(.001,t+n[1]+n[2]);o.connect(g);g.connect(c.destination);o.start(t+n[1]);o.stop(t+n[1]+n[2]+.05);});}catch(e){}}
+function html(){var d=load(),rows='',gold=allGold(d);
+ exs().forEach(function(x){var r=d[x.k],cell;
+  if(!r){cell='<td colspan="2" class="none">pas encore fait</td><td class="med"></td>';}
+  else{var b=Math.round(r.b*100);cell='<td><div class="bar"><i style="width:'+Math.max(b,3)+'%;background:'+col(r.b)+'"></i></div></td><td class="pct" style="color:'+col(r.b)+'">'+b+' %</td><td class="med">'+(medal(r.p)||'<span class="none">·</span>')+'</td>';}
+  rows+='<tr><td>'+esc(x.name)+'</td>'+cell+'</tr>';});
+ return (gold?'<div class="trophy"><span>🏆</span><b>Champion!</b></div>':'')+
+ '<h3>🏁 Ton tableau de bord</h3><table>'+rows+'</table>'+
+ '<details><summary>Comment gagner les médailles ?</summary>'+
+ '<p>Chaque ligne garde ton <b>meilleur score</b> : rouge sous 50 %, orange de 50 à 79 %, vert de 80 à 99 %, or à 100 %.</p>'+
+ '<p>Une série à 100 % : 🥉 bronze. Une deuxième série à 100 % : 🥈 argent. Une troisième : 🥇 or. Chaque série est un nouveau tirage : l\'or récompense la régularité, pas la chance.</p>'+
+ '<p>Seule ta <b>première réponse</b> à chaque question compte.</p>'+
+ '<p>Toutes les lignes en or ? 🏆 … monte le son.</p></details>'+
+ '<button class="rst">↺ Remettre mes scores à zéro</button>'+
+ '<div class="note">Tes scores restent sur cet appareil, dans ce navigateur.</div>';}
+function wire(el){var b=el.querySelector('.rst');if(!b)return;var armed=false,h;b.onclick=function(){
+ if(!armed){armed=true;b.textContent='Sûr ? Clique encore pour tout effacer';h=setTimeout(function(){armed=false;b.textContent='↺ Remettre mes scores à zéro';},4000);return;}
+ clearTimeout(h);try{localStorage.removeItem(KEY);}catch(e){}renderAll();toast('✓ Scores remis à zéro');};}
+function render(el){if(!CFG)return;el.classList.add('awad');el.innerHTML=html();wire(el);}
+function renderAll(){var l=document.querySelectorAll('.awa-dash');for(var i=0;i<l.length;i++)render(l[i]);}
+window.AWADash={
+ init:function(cfg){CFG=cfg;KEY='awadash_'+cfg.id;var s=document.createElement('style');s.textContent=CSS;document.head.appendChild(s);renderAll();
+  try{new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.classList&&n.classList.contains('awa-dash')&&!n.classList.contains('awad'))render(n);var q=n.querySelectorAll?n.querySelectorAll('.awa-dash:not(.awad)'):[];for(var i=0;i<q.length;i++)render(q[i]);});});}).observe(document.body,{childList:true,subtree:true});}catch(e){}},
+ mount:function(container){var d=document.createElement('div');d.className='awa-dash';container.appendChild(d);render(d);},
+ report:function(k,ok,total){if(!CFG||!total)return;var d=load(),r=d[k]||{b:0,p:0},before=allGold(d),old=r.p,pct=ok/total;
+  if(pct>r.b)r.b=pct;if(pct>=1&&r.p<3)r.p++;d[k]=r;save(d);
+  var x=exs().filter(function(e){return e.k===k;})[0];
+  if(!before&&allGold(d)){fanfare();toast('🏆 Champion! Toutes les médailles d\'or !');}
+  else if(r.p>old)toast(medal(r.p)+' '+(x?x.name:'')+' : médaille '+['','de bronze','d\'argent','d\'or'][r.p]+' !');
+  renderAll();},
+ render:renderAll};
+})();
+
+</script>
 </head>
 <body>
 <header><div class="unit">Unit 11, Love at First Swipe · Final task</div><h1>Rules of Attraction: 1994 vs 2026</h1></header>
@@ -109,6 +166,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:18px 16px 26p
 <li><b><i>Language lab</i> p. 113</b> : <i>used to / be used to</i> (ex. 6), pour opposer les habitudes de 1994 à celles de 2026, et le génitif (ex. 2).</li>
 <li><b><i>Your project</i> p. 112</b> : le projet du manuel sur le même thème, pour trouver des idées.</li>
 </ul></div>
+<div class="awa-dash"></div>
 </section>
 
 <section id="vocab" class="hidden">
@@ -240,7 +298,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:18px 16px 26p
   <button class="primary" data-close>Fermer</button>
 </div></div>
 
-<footer>© 2026 Ivan Puig-Otero. Tous droits réservés.</footer>
+<footer>© 2026 Ivan Puig-Otero</footer>
 <script>
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -367,7 +425,7 @@ function vPick(b){if(vAns)return;vAns=true;const it=vq[vi],o=b.dataset.o,good=o=
   const trap=!good&&it.trap&&o===it.trap;
   $('vfb').innerHTML=`<div class="fb ${good?'good':'bad'}">${good?'<span class="ok">✓ Correct.</span>':`<span class="ko">✗ ${trap?"C'est le piège !":'Non.'}</span> Réponse : <b>${esc(it.en)}</b>.`} ${it.note?esc(it.note):''} ${sayBtn(it.en)}</div>`;
   $('vqNext').textContent=vi<14?'Next →':'Voir mon score';$('vqNext').classList.remove('hidden');$('vqCount').textContent=`Mot ${vi+1} / 15 · score : ${vs}`;}
-$('vqNext').onclick=()=>{vi++;if(vi<15)vRender();else{$('vq').classList.add('hidden');$('vqNext').classList.add('hidden');$('vqEnd').classList.remove('hidden');$('vqBar').style.width='100%';$('vqScore').textContent=vs+' / 15';$('vqMsg').textContent=vs>=13?'Très bien ! Tu es prêt(e) pour le test blanc.':vs>=9?'Pas mal. Repasse les cartes « À revoir », ou tente le test blanc.':'Retourne aux cartes avant le test blanc.';}};
+$('vqNext').onclick=()=>{vi++;if(vi<15)vRender();else{$('vq').classList.add('hidden');$('vqNext').classList.add('hidden');$('vqEnd').classList.remove('hidden');$('vqBar').style.width='100%';AWADash.report('qcm',vs,15);$('vqScore').textContent=vs+' / 15';$('vqMsg').textContent=vs>=13?'Très bien ! Tu es prêt(e) pour le test blanc.':vs>=9?'Pas mal. Repasse les cartes « À revoir », ou tente le test blanc.':'Retourne aux cartes avant le test blanc.';}};
 $('vqRestart').onclick=vqStart;
 // mock test
 let bt=[];
@@ -376,7 +434,7 @@ function btNew(){bt=shuffle(V).slice(0,20);$('btRes').classList.add('hidden');$(
 $('btNew').onclick=()=>{btNew();window.scrollTo({top:$('st-blank').offsetTop-60});};
 $('btCheck').onclick=()=>{let s=0;bt.forEach((it,i)=>{const r=checkV(it,$('bt'+i).value);if(r.ok)s++;
   $('btf'+i).innerHTML=r.ok?`<div class="fb good"><span class="ok">✓</span> ${esc(it.en)}</div>`:`<div class="fb bad"><span class="ko">✗</span> Réponse : <b>${esc(it.en)}</b>${(it.alt||[]).length?' (ou '+esc(it.alt.join(' / '))+')':''}. ${r.msg?esc(r.msg):''} ${it.note?esc(it.note):''}</div>`;});
-  $('btRes').classList.remove('hidden');$('btScore').textContent=s+' / 20';$('btMsg').textContent=s>=17?'Excellent !':s>=12?'Bien. Revois les mots marqués ✗ avec les cartes, puis refais un tirage.':'Reprends les cartes, puis refais un tirage.';$('btCheck').disabled=true;};
+  $('btRes').classList.remove('hidden');if(!bt._rep){bt._rep=1;AWADash.report('test',s,20);}$('btScore').textContent=s+' / 20';$('btMsg').textContent=s>=17?'Excellent !':s>=12?'Bien. Revois les mots marqués ✗ avec les cartes, puis refais un tirage.':'Reprends les cartes, puis refais un tirage.';$('btCheck').disabled=true;};
 
 /* ================= PHRASES ================= */
 const PH=[
@@ -418,7 +476,7 @@ function gPick(j){if(gAns)return;gAns=true;const it=GQ[gOrder[gi]],good=it.o[j][
   if(good)gs++;
   $('gfb').innerHTML=`<div class="fb ${good?'good':'bad'}">${good?'<span class="ok">✓ Correct.</span> ':'<span class="ko">✗ Non.</span> '}${it.o[j][2]}${good?'':`<br><b>Bonne réponse : ${esc(it.o[c][0])}</b> – ${it.o[c][2]}`}</div>`;
   $('gqNext').textContent=gi<GQ.length-1?'Next →':'Voir mon score';$('gqNext').classList.remove('hidden');$('gqCount').textContent=`Question ${gi+1} / ${GQ.length} · score : ${gs}`;}
-$('gqNext').onclick=()=>{gi++;if(gi<GQ.length)gRender();else{$('gq').classList.add('hidden');$('gqNext').classList.add('hidden');$('gqEnd').classList.remove('hidden');$('gqScore').textContent=gs+' / '+GQ.length;$('gqMsg').textContent=gs>=5?'Excellent !':gs>=3?'Bien. Relis les paires ✓ / ✗ et recommence.':'Relis la règle, puis recommence.';}};
+$('gqNext').onclick=()=>{gi++;if(gi<GQ.length)gRender();else{$('gq').classList.add('hidden');$('gqNext').classList.add('hidden');$('gqEnd').classList.remove('hidden');AWADash.report('gram',gs,GQ.length);$('gqScore').textContent=gs+' / '+GQ.length;$('gqMsg').textContent=gs>=5?'Excellent !':gs>=3?'Bien. Relis les paires ✓ / ✗ et recommence.':'Relis la règle, puis recommence.';}};
 $('gqRestart').onclick=gStart; gStart();
 const norm=s=>{s=s.toLowerCase().replace(/[’‘`]/g,"'");
   s=s.replace(/\bwon't\b/g,'will not').replace(/\bcan't\b/g,'cannot').replace(/n't\b/g,' not').replace(/'ll\b/g,' will').replace(/'re\b/g,' are').replace(/'m\b/g,' am').replace(/'s not\b/g,' is not');
@@ -459,7 +517,7 @@ function pRender(){const it=PQ[pi];pAns=false;$('pqCount').textContent=`Question
     $('pfb').innerHTML=`<div class="fb ${good?'good':'bad'}">${good?'<span class="ok">✓ Correct.</span> ':'<span class="ko">✗ Non.</span> '}${it.o[j][2]}${good?'':`<br><b>Bonne réponse : ${esc(it.o[c][0])}</b> – ${it.o[c][2]}`}</div>`;
     $('pqNext').textContent=pi<PQ.length-1?'Next →':'Voir mon score';$('pqNext').classList.remove('hidden');});
   $('pqNext').classList.add('hidden');}
-$('pqNext').onclick=()=>{pi++;if(pi<PQ.length)pRender();else{$('pq').classList.add('hidden');$('pqNext').classList.add('hidden');$('pqEnd').classList.remove('hidden');$('pqScore').textContent=ps+' / '+PQ.length;}};
+$('pqNext').onclick=()=>{pi++;if(pi<PQ.length)pRender();else{$('pq').classList.add('hidden');$('pqNext').classList.add('hidden');$('pqEnd').classList.remove('hidden');AWADash.report('phono',ps,PQ.length);$('pqScore').textContent=ps+' / '+PQ.length;}};
 $('pqRestart').onclick=pStart; pStart();
 </script>
 <!-- awa-share v1 -->
@@ -494,6 +552,9 @@ body{padding-bottom:64px}
     else copy();
   });
 })();
+</script>
+<script>
+AWADash.init({id:'u11ft',exercises:[{k:'gram',name:'Grammaire : QCM'},{k:'qcm',name:'Vocabulaire : QCM'},{k:'test',name:'Vocabulaire : test blanc'},{k:'phono',name:'Prononciation : Check yourself'}]});
 </script>
 </body>
 </html>
