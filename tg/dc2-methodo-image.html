@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Ivan Puig-Otero">
+<title>DC2 – How to describe and analyse an image</title>
+<style>
+:root{--navy:#16324F;--teal:#2E6F9E;--red:#A83232;--green:#2E7D4F;--grey:#F4F6F7;--line:#D9DEE3;--ink:#1d2733;--muted:#5a6672;--yellow:#FFF8DC;--redsoft:#FBECEC;--bluesoft:#E8F1F8;--greensoft:#E7F3EC}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:hidden}
+body{background:var(--grey);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.55}
+header{background:var(--navy);color:#fff;padding:18px 16px 14px}
+header .unit{font-size:13px;letter-spacing:2px;text-transform:uppercase;opacity:.85}
+header h1{margin:4px 0 0;font-size:24px;line-height:1.2}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px 40px}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;position:sticky;top:0;background:var(--grey);z-index:5}
+nav button{flex:1 1 auto}
+button{font:inherit;cursor:pointer;border-radius:10px;border:2px solid var(--teal);background:#fff;color:var(--teal);padding:9px 14px;font-weight:600}
+button.on,button.primary{background:var(--teal);color:#fff}
+button.navy{background:var(--navy);border-color:var(--navy);color:#fff}
+button:disabled{opacity:.6;cursor:default}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+h2{color:var(--navy);font-size:22px;margin:6px 0 10px}
+h3{color:var(--teal);font-size:18px;margin:14px 0 8px}
+.hidden{display:none !important}
+.ok{color:var(--green);font-weight:800}.ko{color:var(--red);font-weight:800}
+.tr{display:block;font-size:14px;font-style:italic;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:16px}
+td,th{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--navy);color:#fff}
+.tablewrap{overflow-x:auto}
+.box-distinguish{background:var(--redsoft);border:2px solid var(--red);border-radius:12px;padding:10px 14px;margin:12px 0}
+.box-distinguish b.t{color:var(--red)}
+.box-info{background:var(--bluesoft);border-radius:12px;padding:10px 14px;margin:12px 0}
+.box-subtle{background:var(--yellow);border:1px solid #e8d48a;border-radius:12px;padding:10px 14px;margin:12px 0}
+.pair{border-left:4px solid var(--teal);padding:6px 12px;margin:10px 0;background:#fff}
+.pair p{margin:3px 0}
+.why{color:var(--muted);font-size:15px}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;border-color:var(--line);color:var(--ink);font-weight:500}
+.opt.right{background:var(--greensoft);border-color:var(--green)}
+.opt.wrong{background:var(--redsoft);border-color:var(--red)}
+.fb{border-radius:10px;padding:10px 12px;margin-top:10px;font-size:16px}
+.fb.good{background:var(--greensoft);border-left:5px solid var(--green)}
+.fb.bad{background:var(--redsoft);border-left:5px solid var(--red)}
+.fb.note{background:var(--bluesoft);border-left:5px solid var(--teal)}
+input.t,textarea.t{font:inherit;width:100%;padding:9px 10px;border:2px solid var(--line);border-radius:10px}
+input.t:focus,textarea.t:focus{outline:none;border-color:var(--teal)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.steps button{font-size:15px;padding:7px 10px}
+.progress{height:9px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0}
+.bar{height:100%;background:var(--teal);width:0;transition:width .3s}
+.flash{min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:2px solid var(--teal);border-radius:16px;background:#fff;padding:18px;cursor:pointer;font-size:24px;font-weight:700;color:var(--navy)}
+.flash small{font-size:14px;font-weight:500;color:var(--muted);margin-top:8px}
+.say{border:none;background:none;padding:0 4px;font-size:18px;cursor:pointer}
+.score{font-size:40px;font-weight:800;color:var(--navy)}
+.modal-bg{position:fixed;inset:0;background:rgba(10,20,30,.55);display:flex;align-items:flex-start;justify-content:center;padding:20px 12px;z-index:50;overflow-y:auto}
+.modal{background:#fff;border-radius:14px;max-width:640px;width:100%;padding:18px}
+.helpbtns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.status{font-size:14px;color:var(--muted)}
+.keys li{list-style:none;margin:3px 0}
+.keys{padding-left:0}
+footer{text-align:center;font-size:13px;color:var(--muted);padding:18px 16px 26px}
+@media (max-width:520px){header h1{font-size:20px}.flash{font-size:20px}}
+</style>
+<script>
+/* ===== AWADash : tableau de bord et médailles (format AWA, Ivan Puig-Otero) ===== */
+(function(){
+var CFG=null,KEY=null;
+var CSS='.awad{border:1px solid #d6dee6;border-radius:12px;padding:12px 14px;margin:16px 0;background:#fff}'+
+'.awad h3{margin:0 0 8px;font-size:1.05rem}.awad table{width:100%;border-collapse:collapse}.awad td{padding:5px 4px;border-top:1px solid #eef1f4;vertical-align:middle;font-size:.92rem}'+
+'.awad .bar{position:relative;height:16px;background:#eef1f4;border-radius:8px;overflow:hidden;min-width:70px}.awad .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:8px}'+
+'.awad .pct{font-weight:700;font-size:.85rem;min-width:44px;text-align:right;white-space:nowrap}.awad .med{font-size:1.35rem;text-align:center;width:38px}.awad .none{color:#b8c4ce;font-size:.9rem}'+
+'.awad details{margin-top:10px;font-size:.9rem}.awad summary{cursor:pointer;font-weight:700;color:#2E6F9E}.awad details p{margin:6px 0}'+
+'.awad .rst{margin-top:10px;border:1px solid #b8c4ce;background:#fff;color:#16324F;border-radius:8px;padding:6px 10px;font-weight:600;cursor:pointer}'+
+'.awad .note{font-size:.8rem;color:#667;margin-top:6px}.awad .trophy{text-align:center;padding:6px 0 10px}.awad .trophy span{font-size:4.5rem;line-height:1;display:block;animation:awadpop .8s ease}'+
+'.awad .trophy b{font-size:1.3rem;color:#b8860b}@keyframes awadpop{0%{transform:scale(.2) rotate(-20deg)}70%{transform:scale(1.15)}100%{transform:scale(1)}}'+
+'#awadToast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#16324F;color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;z-index:9999;display:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}';
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){return {};}}
+function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
+function medal(p){return p>=3?'🥇':p===2?'🥈':p===1?'🥉':'';}
+function col(b){return b>=1?'#d4a017':b>=.8?'#2e9e5b':b>=.5?'#e08a1e':'#d64545';}
+function exs(){return (typeof CFG.exercises==='function'?CFG.exercises():CFG.exercises)||[];}
+function allGold(d){var e=exs();return e.length>0&&e.every(function(x){return ((d[x.k]||{}).p||0)>=3;});}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function toast(m){var t=document.getElementById('awadToast');if(!t){t=document.createElement('div');t.id='awadToast';document.body.appendChild(t);}t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none';},2600);}
+function fanfare(){try{var A=window.AudioContext||window.webkitAudioContext;if(!A)return;var c=new A(),t=c.currentTime;
+ [[523.25,0,.13],[659.25,.14,.13],[783.99,.28,.13],[1046.5,.44,1.1]].forEach(function(n){var o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=n[0];
+ g.gain.setValueAtTime(0,t+n[1]);g.gain.linearRampToValueAtTime(.28,t+n[1]+.02);g.gain.exponentialRampToValueAtTime(.001,t+n[1]+n[2]);o.connect(g);g.connect(c.destination);o.start(t+n[1]);o.stop(t+n[1]+n[2]+.05);});}catch(e){}}
+function html(){var d=load(),rows='',gold=allGold(d);
+ exs().forEach(function(x){var r=d[x.k],cell;
+  if(!r){cell='<td colspan="2" class="none">pas encore fait</td><td class="med"></td>';}
+  else{var b=Math.round(r.b*100);cell='<td><div class="bar"><i style="width:'+Math.max(b,3)+'%;background:'+col(r.b)+'"></i></div></td><td class="pct" style="color:'+col(r.b)+'">'+b+' %</td><td class="med">'+(medal(r.p)||'<span class="none">·</span>')+'</td>';}
+  rows+='<tr><td>'+esc(x.name)+'</td>'+cell+'</tr>';});
+ return (gold?'<div class="trophy"><span>🏆</span><b>Champion!</b></div>':'')+
+ '<h3>🏁 Ton tableau de bord</h3><table>'+rows+'</table>'+
+ '<details><summary>Comment gagner les médailles ?</summary>'+
+ '<p>Chaque ligne garde ton <b>meilleur score</b> : rouge sous 50 %, orange de 50 à 79 %, vert de 80 à 99 %, or à 100 %.</p>'+
+ '<p>Une série à 100 % : 🥉 bronze. Une deuxième série à 100 % : 🥈 argent. Une troisième : 🥇 or. Chaque série est un nouveau tirage : l\'or récompense la régularité, pas la chance.</p>'+
+ '<p>Seule ta <b>première réponse</b> à chaque question compte.</p>'+
+ '<p>Toutes les lignes en or ? 🏆 … monte le son.</p></details>'+
+ '<button class="rst">↺ Remettre mes scores à zéro</button>'+
+ '<div class="note">Tes scores restent sur cet appareil, dans ce navigateur.</div>';}
+function wire(el){var b=el.querySelector('.rst');if(!b)return;var armed=false,h;b.onclick=function(){
+ if(!armed){armed=true;b.textContent='Sûr ? Clique encore pour tout effacer';h=setTimeout(function(){armed=false;b.textContent='↺ Remettre mes scores à zéro';},4000);return;}
+ clearTimeout(h);try{localStorage.removeItem(KEY);}catch(e){}renderAll();toast('✓ Scores remis à zéro');};}
+function render(el){if(!CFG)return;el.classList.add('awad');el.innerHTML=html();wire(el);}
+function renderAll(){var l=document.querySelectorAll('.awa-dash');for(var i=0;i<l.length;i++)render(l[i]);}
+window.AWADash={
+ init:function(cfg){CFG=cfg;KEY='awadash_'+cfg.id;var s=document.createElement('style');s.textContent=CSS;document.head.appendChild(s);renderAll();
+  try{new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.classList&&n.classList.contains('awa-dash')&&!n.classList.contains('awad'))render(n);var q=n.querySelectorAll?n.querySelectorAll('.awa-dash:not(.awad)'):[];for(var i=0;i<q.length;i++)render(q[i]);});});}).observe(document.body,{childList:true,subtree:true});}catch(e){}},
+ mount:function(container){var d=document.createElement('div');d.className='awa-dash';container.appendChild(d);render(d);},
+ report:function(k,ok,total){if(!CFG||!total)return;var d=load(),r=d[k]||{b:0,p:0},before=allGold(d),old=r.p,pct=ok/total;
+  if(pct>r.b)r.b=pct;if(pct>=1&&r.p<3)r.p++;d[k]=r;save(d);
+  var x=exs().filter(function(e){return e.k===k;})[0];
+  if(!before&&allGold(d)){fanfare();toast('🏆 Champion! Toutes les médailles d\'or !');}
+  else if(r.p>old)toast(medal(r.p)+' '+(x?x.name:'')+' : médaille '+['','de bronze','d\'argent','d\'or'][r.p]+' !');
+  renderAll();},
+ render:renderAll};
+})();
+
+</script>
+<style>
+header .sub{font-size:14px;opacity:.85;margin-top:4px}
+nav#tabs button{background:var(--bg);color:var(--fg);border-color:var(--fg);font-size:15px;padding:7px 10px}
+nav#tabs button.on{background:var(--fg);color:#fff}
+nav#tabs button[data-dark].on{background:#2E6F9E;border-color:#2E6F9E}
+.band{background:var(--bg);border-left:6px solid var(--fg)}
+.band h2{color:var(--fg)}
+.xmas{background:#eef7ee;border-left:6px solid #2E7D4F}
+.flash span b{color:#A83232}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.opt.bigcard{text-align:center;font-size:24px;font-weight:800;padding:22px 6px;margin:0;border-radius:14px}
+.secTag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:0 6px;margin-left:4px}
+details{margin:8px 0}summary{cursor:pointer;font-weight:700;color:var(--teal)}
+</style>
+</head>
+<body>
+<header><div class="unit">TG · Préparation au devoir commun DC2 du jeudi 14 janvier 2027</div><h1>How to describe and analyse an image</h1><div class="sub">Cartoon · painting · photograph · awareness campaign</div></header>
+<div class="wrap">
+<nav id="tabs"></nav>
+
+<!-- ============ MODE D'EMPLOI ============ -->
+<section id="howto">
+  <div class="card xmas">
+    <p style="margin:0">🎄 <b>Season's Greetings!</b> Profitez bien des fêtes, reposez-vous, mangez bien… <i>and drink responsibly</i> 😉</p>
+  </div>
+  <div class="card">
+    <h2>Mode d'emploi</h2>
+    <p>Cette page t'aide à apprendre ta <b>fiche méthodo « How to describe and analyse an image »</b>, pour le contrôle de la rentrée puis pour le devoir commun du <b>jeudi 14 janvier</b>. Garde la fiche à côté de toi : <b>les onglets ont les mêmes couleurs que ses parties</b>.</p>
+    <div class="box-info"><b>📅 Ton rythme :</b> la fiche compte <b>79 lignes</b>. D'ici la rentrée du lundi 4 janvier, ça fait <b>5 lignes par jour</b>.<br><b>Bonne nouvelle :</b> tu en connais déjà une bonne partie (<i>There is, We can see, On the left, At the top, First, Then, Finally, In my opinion, I think that, a slogan, a portrait…</i>). En réalité, il te reste <b>3 ou 4 expressions vraiment nouvelles par jour</b>. Dix minutes, pas plus.</div>
+    <ol>
+      <li><b>Onglets 0 à 5</b> (une partie de la fiche chacun) : <b>Découvrir</b> → <b>Mémoriser</b> avec les cartes → <b>Mini-test</b>. Tu n'écris qu'au mini-test.</li>
+      <li><b>⚠️ Pièges</b> : présent simple ou <i>be + V-ing</i>, verbes d'état, <i>in / on / at</i>, faux amis.</li>
+      <li><b>🎯 Test final</b> : un QCM facultatif, puis un test blanc de 20 expressions tirées dans toute la fiche.</li>
+    </ol>
+    <p>Dans les expressions longues, le mot en <b>gras</b> est celui qui porte l'accent : appuie dessus quand tu le dis. Clique sur 🔊 pour écouter.</p>
+    <div class="helpbtns">
+      <button class="navy" data-help="open">📵 Je n'arrive pas à ouvrir la page, pourquoi ?</button>
+      <button class="navy" data-help="sound">🔇 Je n'entends rien, pourquoi ?</button>
+    </div>
+  </div>
+  <div class="awa-dash"></div>
+</section>
+
+<div id="secs"></div>
+
+<!-- ============ PIÈGES ============ -->
+<section id="traps" class="hidden">
+  <div class="card band" style="--bg:#EAECEE;--fg:#566573"><h2>⚠️ Traps</h2><p>15 questions tirées au hasard. Chaque réponse est expliquée.</p>
+    <details><summary>📌 Rappel : présent simple ou be + V-ing ?</summary>
+      <p>Ce qui est <b>fixe</b> (décor, paysage, couleurs) → <b>présent simple</b> : <i>The scene <b>takes place</b> near a forest.</i></p>
+      <p>Une <b>action en cours</b> des personnages → <b>be + V-ing</b> : <i>A man <b>is talking</b> to the others.</i></p>
+      <p>Les <b>verbes d'état</b> (apparence, pensée, sentiment : <i>seem, know, believe, want…</i>) → <b>toujours au présent simple</b>.</p>
+    </details>
+    <details><summary>📌 Rappel : in, on ou at ?</summary>
+      <p><b>in</b> the picture, <b>in</b> a newspaper, <b>in</b> a museum, <b>in</b> the foreground, <b>in</b> 2006, <b>in</b> November</p>
+      <p><b>on</b> a website, <b>on</b> social media, <b>on</b> TV, <b>on</b> the left, <b>on</b> 4 July</p>
+      <p><b>at</b> the top, <b>at</b> the bottom</p>
+    </details>
+  </div>
+  <div class="card">
+    <div class="status" id="tqCount"></div><div class="progress"><div class="bar" id="tqBar"></div></div>
+    <div id="tq"></div><div class="row"><button class="primary hidden" id="tqNext">Next →</button></div>
+    <div id="tqEnd" class="hidden"><div class="score" id="tqScore"></div><p id="tqMsg"></p><button class="primary" id="tqRestart">Nouveau tirage</button></div>
+  </div>
+</section>
+
+<!-- ============ TEST FINAL ============ -->
+<section id="final" class="hidden">
+  <div class="card"><h2>🎯 Final test</h2>
+    <p class="status"><span class="ttsStatus"></span></p>
+    <div class="steps" id="fsteps"><button data-fstep="choice" class="on">1. Choisir</button><button data-fstep="qcm">2. QCM (facultatif)</button><button data-fstep="blank">3. Test blanc</button></div>
+  </div>
+  <div id="f-choice" class="card"><h2>Your choice</h2><p>Tu as travaillé les onglets 0 à 5 ? Que préfères-tu ?</p>
+    <div class="row"><button class="primary" data-fgo="blank">Je me sens au point → test blanc</button><button data-fgo="qcm">Je préfère une étape intermédiaire → QCM d'abord</button></div></div>
+  <div id="f-qcm" class="card hidden"><h2>Multiple choice (optional)</h2>
+    <div class="status" id="vqCount"></div><div class="progress"><div class="bar" id="vqBar"></div></div>
+    <div id="vq"></div><div class="row"><button class="primary hidden" id="vqNext">Next →</button></div>
+    <div id="vqEnd" class="hidden"><div class="score" id="vqScore"></div><p id="vqMsg"></p><div class="row"><button class="primary" data-fgo="blank">Passer au test blanc →</button><button id="vqRestart">Refaire un QCM</button></div></div></div>
+  <div id="f-blank" class="card hidden"><h2>Mock test</h2><p>Écris l'expression anglaise. 20 expressions tirées au hasard dans toute la fiche.</p>
+    <div id="bt"></div>
+    <div class="row"><button class="primary" id="btCheck">Corriger</button><button id="btNew">Nouveau tirage</button></div>
+    <div id="btRes" class="hidden"><div class="score" id="btScore"></div><p id="btMsg"></p></div></div>
+</section>
+</div>
+
+<!-- MODALS -->
+<div class="modal-bg hidden" id="m-open"><div class="modal">
+  <h2>📵 Je n'arrive pas à ouvrir la page</h2><p style="background:#e8f1f8;border-left:4px solid #2E6F9E;padding:8px 10px;border-radius:6px"><b>✅ Le plus simple : ouvre le lien en ligne</b> dans le navigateur de ton téléphone ou de ton ordinateur :<br><a href="https://myteacherismagic.github.io/awa/tg/dc2-methodo-image.html" target="_blank" rel="noopener" style="word-break:break-all">https://myteacherismagic.github.io/awa/tg/dc2-methodo-image.html</a></p><p><b>Tu as reçu le fichier lui-même ?</b> Alors :</p>
+  <p>Le plus souvent, la page s'est ouverte dans un <b>aperçu</b> (appli Pronote, ENT ou Fichiers) : elle s'affiche, mais les boutons ne marchent pas.</p>
+  <ul>
+    <li><b>iPhone</b> : ouvre l'ENT ou Pronote dans <b>Safari</b> (pas dans l'appli), puis touche le fichier.</li>
+    <li><b>Android</b> : télécharge le fichier, puis dans l'appli <b>Fichiers</b>, appui long → <b>Ouvrir avec</b> → <b>Chrome</b> (ou Firefox).</li>
+    <li><b>En dernier recours, la solution la plus sûre</b> : un ordinateur (PC ou Mac), double-clic sur le fichier.</li>
+  </ul>
+  <button class="primary" data-close>Fermer</button>
+</div></div>
+<div class="modal-bg hidden" id="m-sound"><div class="modal">
+  <h2>🔇 Je n'entends rien</h2>
+  <ul>
+    <li>Vérifie le <b>volume</b> et, sur iPhone, désactive le <b>mode silencieux</b> (bouton sur le côté).</li>
+    <li>Le son vient de la <b>voix de synthèse de ton appareil</b>, pas d'internet : il faut une voix anglaise installée.</li>
+    <li><b>iPhone</b> : Réglages → Accessibilité → Contenu énoncé → Voix → Anglais.</li>
+    <li><b>Android</b> : Paramètres → Gestion globale ou Système → Langue et saisie → Synthèse vocale → installer l'anglais.</li>
+    <li><b>Windows</b> : Paramètres → Heure et langue → Voix → ajouter une voix anglaise.</li>
+    <li><b>Mac</b> : Réglages Système → Accessibilité → Contenu énoncé → Voix du système.</li>
+    <li>Les chemins peuvent varier selon les appareils. Sur ordinateur, <b>Chrome</b> et <b>Edge</b> proposent souvent déjà des voix anglaises.</li>
+    <li>Si rien ne marche : pas de panique, <b>tout le reste de la page fonctionne</b>.</li>
+  </ul>
+  <button class="primary" data-close>Fermer</button>
+</div></div>
+
+<footer>© 2026 Ivan Puig-Otero</footer>
+
+<script>
+/* ===== DATA : TG DC2 – How to describe and analyse an image ===== */
+/* Each item: fr, en (display, **bold** = stressed word), acc (extra accepted answers), t (two bespoke traps [text, explanation]), n (note) */
+const SECTIONS=[
+ {id:'s0',num:'0',title:'Identify the document',fr:'Identifier le document',bg:'#E8DAEF',fg:'#6C3483',items:[
+  {fr:"un dessin de presse",en:"a cartoon",t:[["a press drawing","Calque du français : en anglais, on dit a cartoon."],["a comic","a comic = une BD, pas un dessin de presse."]]},
+  {fr:"un tableau (une œuvre peinte)",en:"a painting",t:[["a table","Faux ami : a table = une table (ou un tableau de chiffres)."],["a tableau","Mot français : en anglais, on dit a painting."]]},
+  {fr:"une photo",en:"a photograph",acc:["a photo"],t:[["a photographer","a photographer = un(e) photographe, la personne."],["a photography","photography = la photographie (l'art), sans article."]]},
+  {fr:"une campagne de sensibilisation",en:"an **awareness** campaign",t:[["a sensibilisation campaign","sensibilisation n'existe pas en anglais : on dit awareness."],["a sensitivity campaign","sensitivity = la sensibilité (d'une personne), pas la sensibilisation."]]},
+  {fr:"Il a été dessiné par…",en:"It was **drawn** by…",t:[["It was designed by…","Faux ami : design = concevoir. Dessiner = draw, drew, drawn."],["It was drawed by…","draw est irrégulier : draw, drew, drawn."]]},
+  {fr:"Il a été peint par…",en:"It was **painted** by…",t:[["It was paint by…","Au passif, il faut le participe passé : painted."],["It was pictured by…","to picture = imaginer, se représenter."]]},
+  {fr:"Elle a été prise (une photo) par…",en:"It was **taken** by…",t:[["It was took by…","take est irrégulier : take, took, taken."],["It was catched by…","catch est irrégulier (caught), et on ne « attrape » pas une photo : on la prend (take)."]]},
+  {fr:"Il a été publié dans… en…",en:"It was **published** in… in…",t:[["It was published on… on…","in + journal, in + année. On réserve on pour un site web ou une date précise."],["It has been published in… in…","Date passée et terminée : prétérit (was published), pas present perfect."]]},
+  {fr:"Cela date de…",en:"It dates **back** to…",acc:["it dates from"],t:[["It dates of…","Calque : dater de = date back to (ou date from)."],["It is dated of…","Calque à éviter."]]},
+  {fr:"Il traite de…",en:"It **deals** with…",acc:["it is about","it's about"],t:[["It talks about…","Un document ne parle pas : à l'écrit, préfère deals with ou is about."],["It treats of…","Calque du français, à éviter."]]},
+  {fr:"une légende (sous une image)",en:"a caption",t:[["a legend","Faux ami : a legend = une légende (mythe, personnage célèbre)."],["a subtitle","a subtitle = un sous-titre (film)."]]},
+  {fr:"une bulle (de dialogue)",en:"a **speech** bubble",t:[["a talk bubble","On dit a speech bubble."],["a ball","a ball = une balle, un ballon."]]},
+  {fr:"une bulle de pensée",en:"a **thought** bubble",t:[["a think bubble","On utilise le nom thought, pas le verbe think."],["a mind bubble","On dit a thought bubble."]]},
+  {fr:"une inscription sur laquelle on peut lire…",en:"a label which **reads**…",acc:["a label reading","a caption which reads","a sign which reads"],t:[["a label on which is written…","Calque du français, très peu idiomatique : which reads…"],["a label which writes…","Une inscription ne « écrit » pas : elle reads (= porte l'inscription)."]]},
+  {fr:"un slogan",en:"a slogan",t:[["a slogon","Orthographe : slogan."],["a slogant","Orthographe : slogan."]]},
+  {fr:"un logo",en:"a logo",t:[["a logos","Le pluriel est logos, le singulier logo."],["a logue","Orthographe : logo."]]}
+ ]},
+ {id:'s1',num:'1',title:'Description',fr:'Décrire ce que je vois',bg:'#D6EAF8',fg:'#1F618D',items:[
+  {fr:"Il y a (+ singulier)",en:"There is",t:[["It has","Calque de « il a » : il y a = there is."],["There has","Il y a = there is (be), jamais have."]]},
+  {fr:"Il y a (+ pluriel)",en:"There are",t:[["There is","Avec un pluriel : there are."],["There have","Il y a = there are (be), jamais have."]]},
+  {fr:"On peut voir…",en:"We can see…",t:[["We can to see…","Après can : base verbale, sans to."],["We can seeing…","Après can : base verbale (see)."]]},
+  {fr:"Sur l'image, on peut voir…",en:"In the **picture**, we can see…",t:[["On the picture, we can see…","Piège n° 1 ! Sur l'image = IN the picture."],["At the picture, we can see…","Sur l'image = IN the picture."]]},
+  {fr:"L'image représente…",en:"The picture represents…",t:[["The picture is representing…","Verbe d'état : présent simple, jamais be + V-ing."],["The picture represent…","3e personne du singulier : represents."]]},
+  {fr:"L'image montre…",en:"The picture shows…",t:[["The picture is showing…","Pour décrire le contenu d'une image : présent simple (shows)."],["The picture show…","3e personne du singulier : shows."]]},
+  {fr:"Cela met en scène…",en:"It portrays…",t:[["It puts in scene…","Calque du français : on dit portrays."],["It stages…","stage = monter (une pièce, un événement), pas « représenter »."]]},
+  {fr:"La scène se déroule à…",en:"The **scene** takes place in…",t:[["The scene takes part in…","take part in = participer à."],["The scene is unrolling in…","Calque de « se dérouler » : on dit takes place."]]},
+  {fr:"Cela ressemble à une photo",en:"It looks like a **photograph**",acc:["it looks like a photo"],t:[["It looks a photograph","look like + nom (look + adjectif : it looks real)."],["It resembles to a photograph","resemble est transitif : resembles sth, sans to."]]},
+  {fr:"Cela ressemble à un dessin",en:"It looks like a **drawing**",t:[["It looks like a design","Faux ami : a design = une conception, un motif."],["It seems a drawing","On dit looks like a drawing."]]},
+  {fr:"Le personnage principal est…",en:"The **main** character is…",t:[["The principal personage is…","Calques : main (principal) et character (personnage)."],["The main personage is…","Un personnage = a character."]]},
+  {fr:"Au premier plan",en:"In the foreground",t:[["In the first plan","Calque : premier plan = foreground."],["On the foreground","IN the foreground."]]},
+  {fr:"Au second plan",en:"In the middle ground",acc:["in the middle-ground","in the midground"],t:[["In the second plan","Calque : on dit middle ground."],["In the middle plan","On dit middle ground."]]},
+  {fr:"À l'arrière-plan",en:"In the background",t:[["In the back plan","Calque : on dit background."],["At the background","IN the background."]]},
+  {fr:"Au centre",en:"In the centre",acc:["in the center","in the middle"],t:[["At the centre","IN the centre."],["On the centre","IN the centre."]]},
+  {fr:"À gauche",en:"On the left",t:[["At the left","ON the left."],["In the left","ON the left."]]},
+  {fr:"À droite",en:"On the right",t:[["At the right","ON the right."],["In the right","ON the right."]]},
+  {fr:"En haut",en:"At the top",t:[["In the high","Calque : en haut = at the top."],["At the up","up n'est pas un nom ici : at the top."]]},
+  {fr:"En bas",en:"At the bottom",t:[["At the down","down n'est pas un nom ici : at the bottom."],["In the low","Calque : en bas = at the bottom."]]},
+  {fr:"Dans le coin en haut à gauche",en:"In the top left-hand **corner**",acc:["in the top left corner","in the upper left-hand corner","in the upper left corner"],t:[["In the left high corner","Ordre : top + left-hand + corner."],["At the top left-hand angle","Un coin = a corner (an angle = un angle géométrique)."]]},
+  {fr:"Les personnages sont en train de…",en:"The **characters** are + V-ing",re:/^the characters are( v ing| \+ v ing| [a-z]+ing)?$/,t:[["The personages are + V-ing","Un personnage = a character."],["The characters are in train of…","Calque : en train de = be + V-ing."]]},
+  {fr:"Ils semblent être…",en:"They **seem** to be…",t:[["They are seeming to be…","seem est un verbe d'état : jamais en -ing."],["They seem being…","seem to + base verbale : seem to be."]]}
+ ]},
+ {id:'s2',num:'2',title:'Colours, atmosphere & tone',fr:'Couleurs, ambiance et ton',bg:'#FADBD8',fg:'#A93226',items:[
+  {fr:"des couleurs chaudes",en:"warm colours",acc:["warm colors"],t:[["hot colours","hot = brûlant ; pour des couleurs, on dit warm."],["heated colours","heated = chauffé, ou houleux (a heated debate)."]]},
+  {fr:"des couleurs froides",en:"cold colours",acc:["cold colors","cool colours","cool colors"],t:[["fresh colours","Calque de « couleurs fraîches » : on dit cold ou cool."],["freezing colours","freezing = glacial (température)."]]},
+  {fr:"des couleurs vives",en:"bright colours",acc:["bright colors","vivid colours","vivid colors"],t:[["lively colours","lively = vivant, animé (une personne, une ville)."],["alive colours","alive = vivant (≠ mort), jamais devant un nom."]]},
+  {fr:"des couleurs sombres",en:"dark colours",acc:["dark colors","gloomy colours","gloomy colors"],t:[["obscure colours","Faux ami : obscure = peu connu."],["shadow colours","shadow est un nom (l'ombre) : dark colours."]]},
+  {fr:"des couleurs pâles",en:"pale colours",acc:["pale colors"],t:[["pales colours","L'adjectif est invariable : pale colours."],["pally colours","pally = copain (familier) !"]]},
+  {fr:"des couleurs délavées",en:"faded colours",acc:["faded colors"],t:[["washed colours","On dit faded (ou washed-out)."],["delaved colours","delaved n'existe pas."]]},
+  {fr:"L'ambiance (de la scène) est…",en:"The atmosphere is…",t:[["The environment is…","the environment = l'environnement, le cadre naturel."],["The ambiancy is…","ambiancy n'existe pas : atmosphere."]]},
+  {fr:"Le ton (du document) est ironique",en:"The tone is **ironic**",t:[["The ton is ironic","Orthographe : tone (a ton = une tonne)."],["The tune is ironic","a tune = un air de musique."]]}
+ ]},
+ {id:'s3',num:'3',title:'Interpretation',fr:'Interpréter',bg:'#D5F5E3',fg:'#1E8449',items:[
+  {fr:"Il semble que…",en:"It seems that…",t:[["It is seeming that…","seem est un verbe d'état : jamais en -ing."],["It seems as…","On dit it seems that (ou it seems as if, + phrase)."]]},
+  {fr:"Cela suggère que…",en:"It suggests that…",t:[["It suggest that…","3e personne du singulier : suggests."],["It is suggesting that…","Pour décrire le message d'un document : présent simple."]]},
+  {fr:"Cela symbolise…",en:"It symbolises…",acc:["it symbolizes"],t:[["It symbolises of…","symbolise est transitif : pas de of."],["It is symbolising…","Présent simple pour le message permanent d'une image."]]},
+  {fr:"Cela pourrait représenter…",en:"It may **represent**…",acc:["it might represent","it could represent"],t:[["It may represents…","Après un modal (may) : base verbale, sans -s."],["It may to represent…","Après un modal (may) : pas de to."]]},
+  {fr:"L'artiste veut montrer…",en:"The artist wants to **show**…",t:[["The artist wants show…","want + to + base verbale."],["The artist is wanting to show…","want est un verbe d'état : jamais en -ing."]]},
+  {fr:"Le message de l'image est…",en:"The **message** of the picture is…",acc:["the message of the image is","the picture's message is"],t:[["The massage of the picture is…","a massage = un massage ! Message s'écrit avec un e."],["The message of the picture are…","message est singulier : is."]]},
+  {fr:"Cela critique…",en:"It criticises…",acc:["it criticizes"],t:[["It critics…","a critic = un critique (personne). Le verbe : criticise."],["It criticals…","critical est un adjectif."]]},
+  {fr:"Cela dénonce…",en:"It denounces…",t:[["It denunces…","Orthographe : denounces."],["It denounce…","3e personne du singulier : denounces."]]},
+  {fr:"Cela met en lumière…",en:"It highlights…",t:[["It puts in light…","Calque : on dit highlights."],["It enlightens…","enlighten = éclairer (l'esprit de quelqu'un), instruire."]]},
+  {fr:"Cela vise à…",en:"It aims to…",acc:["it aims at"],t:[["It aims of…","aim to + V ou aim at + V-ing."],["It vises to…","viser = aim : vise n'existe pas dans ce sens."]]},
+  {fr:"Cela fait réagir le spectateur",en:"It makes the **viewer** react",t:[["It makes the viewer to react","make sb do sth : pas de to."],["It makes react the viewer","Ordre : make + personne + verbe."]]},
+  {fr:"Cela peut choquer le spectateur",en:"It can **shock** the viewer",t:[["It can shocks the viewer","Après can : base verbale, sans -s."],["It can to shock the viewer","Après can : pas de to."]]},
+  {fr:"Cela fait réfléchir les gens à…",en:"It makes people **think** about…",t:[["It makes people to think about…","make sb do sth : pas de to."],["It makes reflect people about…","Ordre : make + personne + verbe ; réfléchir = think."]]},
+  {fr:"Le spectateur peut ressentir…",en:"The viewer may **feel**…",t:[["The viewer may resent…","Faux ami : resent = en vouloir à, ne pas supporter."],["The viewer may to feel…","Après may : pas de to."]]}
+ ]},
+ {id:'s4',num:'4',title:'Toolbox',fr:'Quel type de document ?',bg:'#FDEBD0',fg:'#AF601A',items:[
+  {g:'✏️ A cartoon',fr:"une caricature",en:"a caricature",t:[["a carricature","Un seul r : caricature."],["a caricatur","Orthographe : caricature."]]},
+  {g:'✏️ A cartoon',fr:"exagérer",en:"exaggerate",t:[["exagerate","Deux g : exaggerate."],["exaggered","exaggered n'existe pas."]]},
+  {g:'✏️ A cartoon',fr:"une exagération",en:"an exaggeration",t:[["an exageration","Deux g : exaggeration."],["an exaggerating","Le nom : exaggeration."]]},
+  {g:'✏️ A cartoon',fr:"une inversion des rôles",en:"a **reversal** of roles",acc:["a role reversal"],t:[["an inversion of roles","On dit a reversal of roles (ou a role reversal)."],["a reverse of roles","reverse = l'envers, le contraire."]]},
+  {g:'✏️ A cartoon',fr:"un jeu de mots",en:"a pun",acc:["a play on words"],t:[["a game of words","Calque : on dit a pun (ou a play on words)."],["a word game","a word game = un jeu de lettres (Scrabble…)."]]},
+  {g:'✏️ A cartoon',fr:"Le dessin est satirique",en:"The cartoon is **satirical**",acc:["the cartoon is satiric"],t:[["The press drawing is satirical","Un dessin de presse = a cartoon."],["The cartoon is satyrical","Orthographe : satirical (a satyr = un satyre !)."]]},
+  {g:'🖼️ A painting',fr:"un peintre",en:"a painter",t:[["a paint","paint = la peinture (le produit)."],["a painting","a painting = un tableau."]]},
+  {g:'🖼️ A painting',fr:"une peinture à l'huile",en:"an **oil** painting",t:[["a painting at oil","Calque : on dit an oil painting."],["a painting with oil","On dit an oil painting."]]},
+  {g:'🖼️ A painting',fr:"un portrait",en:"a portrait",t:[["a portray","portray est un verbe (représenter)."],["a portret","Orthographe : portrait."]]},
+  {g:'🖼️ A painting',fr:"un paysage",en:"a landscape",t:[["a paysage","Mot français."],["a country","a country = un pays."]]},
+  {g:'🖼️ A painting',fr:"les coups de pinceau",en:"the brushstrokes",acc:["the brush strokes"],t:[["the brush blows","Calque : un coup de pinceau = a brushstroke."],["the pencil strokes","a pencil = un crayon (a brush = un pinceau)."]]},
+  {g:'🖼️ A painting',fr:"l'ombre et la lumière",en:"light and shadow",acc:["light and shade"],t:[["shadow and lightning","lightning = un éclair !"],["the dark and the clear","On dit light and shadow."]]},
+  {g:'📷 A photograph',fr:"un gros plan",en:"a close-up",t:[["a big plan","Calque : a plan = un projet."],["a fat shot","Calque : on dit a close-up."]]},
+  {g:'📷 A photograph',fr:"un plan large",en:"a wide shot",t:[["a large plan","Faux ami : large = grand ; a plan = un projet."],["a large shot","On dit a wide shot."]]},
+  {g:'📷 A photograph',fr:"un plan moyen",en:"a medium shot",t:[["a middle plan","Calque : on dit a medium shot."],["an average shot","average = moyen (statistique)."]]},
+  {g:'📷 A photograph',fr:"un plan américain",en:"a medium **long** shot",t:[["an American plan","Calque : le « plan américain » n'existe pas sous ce nom en anglais."],["a cowboy plan","cowboy shot est du jargon de cinéma ; plan = shot."]]},
+  {g:'📷 A photograph',fr:"une contre-plongée",en:"a **low**-angle shot",acc:["a low angle shot"],t:[["a high-angle shot","Attention : high-angle = plongée (on voit d'en haut)."],["a counter-dive","Calque !"]]},
+  {g:'📷 A photograph',fr:"une plongée",en:"a **high**-angle shot",acc:["a high angle shot"],t:[["a low-angle shot","Attention : low-angle = contre-plongée (on voit d'en bas)."],["a dive","a dive = un plongeon."]]},
+  {g:'📷 A photograph',fr:"une prise de vue à hauteur d'œil",en:"an **eye**-level shot",acc:["an eye level shot"],t:[["an eye-height take","On dit an eye-level shot."],["an eye-high shot","On dit an eye-level shot."]]},
+  {g:'📷 A photograph',fr:"Le visage est coupé par le cadre",en:"The **face** is cropped out",acc:["the face is cut off"],t:[["The face is cropped in","crop out = couper, faire sortir du cadre."],["The face is outframed","outframed n'existe pas."]]},
+  {g:'📷 A photograph',fr:"sans tête (personne cadrée sans visage)",en:"headless",t:[["without-head","On dit headless."],["headness","headness n'existe pas."]]},
+  {g:'📷 A photograph',fr:"un fond uni",en:"a plain background",t:[["a united background","Faux ami : united = uni (réuni)."],["a uni background","uni (familier) = la fac, en anglais !"]]},
+  {g:'📷 A photograph',fr:"en noir et blanc",en:"in black and white",t:[["in white and black","Ordre fixe : black and white."],["on black and white","IN black and white."]]},
+  {g:'📷 A photograph',fr:"en couleur",en:"in colour",acc:["in color"],t:[["on colour","IN colour."],["in colours","in colour, au singulier."]]},
+  {g:'📷 A photograph',fr:"mis en scène (photo posée)",en:"staged",t:[["put in scene","Calque : on dit staged."],["scened","scened n'existe pas."]]},
+  {g:'📷 A photograph',fr:"pris sur le vif",en:"candid",t:[["taken on the live","Calque : on dit candid."],["alive","alive = vivant."]]},
+  {g:'📢 An awareness campaign',fr:"sensibiliser à…",en:"raise **awareness** of…",acc:["raise awareness about"],t:[["sensibilise to…","sensibilise n'existe pas : raise awareness of."],["raise sensitivity to…","sensitivity = la sensibilité (d'une personne)."]]},
+  {g:'📢 An awareness campaign',fr:"le public visé",en:"the target audience",t:[["the aimed public","Calque : on dit the target audience."],["the visited public","viser ≠ visiter !"]]},
+  {g:'📢 An awareness campaign',fr:"un slogan accrocheur",en:"a catchy slogan",t:[["a hooking slogan","Calque : on dit catchy."],["a catching slogan","catching = contagieux !"]]},
+  {g:'📢 An awareness campaign',fr:"un appel à agir",en:"a call to **action**",t:[["a call for acting","On dit a call to action."],["an appeal to agir","agir = act : a call to action."]]},
+  {g:'📢 An awareness campaign',fr:"un hashtag",en:"a hashtag",t:[["a sharp","Le signe # se dit hash (le dièse musical : sharp)."],["a hashtagg","Orthographe : hashtag."]]}
+ ]},
+ {id:'s5',num:'5',title:'For the exam',fr:'Pour le devoir',bg:'#FCF3CF',fg:'#9A7D0A',items:[
+  {fr:"D'abord",en:"First",acc:["firstly","first of all"],t:[["At first","Faux ami : at first = au début (puis ça a changé)."],["Firstable","Firstable n'existe pas (on entend first of all)."]]},
+  {fr:"Puis",en:"Then",acc:["next"],t:[["Than","than = que (comparaison : bigger than)."],["After","after seul n'est pas un connecteur : then (ou afterwards)."]]},
+  {fr:"Enfin (dernier point)",en:"Finally",acc:["lastly"],t:[["At last","at last = enfin ! (soulagement, après une longue attente)."],["At the end","at the end (of) = à la fin de."]]},
+  {fr:"D'une part…",en:"On the **one** hand…",t:[["In one hand…","ON the one hand."],["From one part…","Calque : on dit on the one hand."]]},
+  {fr:"D'autre part…",en:"On the **other** hand…",t:[["In the other hand…","ON the other hand."],["From another part…","Calque : on dit on the other hand."]]},
+  {fr:"Pour conclure",en:"To conclude",acc:["in conclusion"],t:[["For concluding","Calque : to conclude."],["For conclude","Calque : to conclude."]]},
+  {fr:"À mon avis",en:"In my **opinion**",t:[["At my opinion","IN my opinion."],["According to me","À éviter : according to + une source extérieure (according to the article)."]]},
+  {fr:"Je pense que…",en:"I think that…",t:[["I am thinking that…","Pour une opinion : I think (pas de -ing)."],["I think what…","Je pense QUE = I think THAT."]]},
+  {fr:"C'est un débat houleux",en:"It is a **heated** debate",acc:["it's a heated debate"],t:[["It is a hot debate","On dit a heated debate."],["It is a stormy debat","Orthographe : debate."]]},
+  {fr:"C'est une question brûlante",en:"It is a **burning** issue",acc:["it's a burning issue"],t:[["It is a burned issue","On dit burning (= pressant)."],["It is a burnt question","burnt = brûlé (un toast) !"]]},
+  {fr:"C'est un sujet d'actualité",en:"It is a **topical** issue",acc:["it's a topical issue"],t:[["It is a typical issue","Faux ami : typical = typique !"],["It is an actual issue","Faux ami : actual = réel, véritable."]]},
+  {fr:"Ce document est efficace parce que…",en:"This document is **effective** because…",t:[["This document is efficient because…","Faux ami : efficient = qui a un bon rendement (an efficient engine)."],["This document is efficace because…","Mot français : effective."]]},
+  {fr:"Ce document n'est pas totalement efficace parce que…",en:"This document is not totally **effective** because…",acc:["this document isn't totally effective because"],t:[["This document is not totally efficient because…","Faux ami : efficient = qui a un bon rendement."],["This document is not totally efficacy because…","efficacy est un nom (l'efficacité)."]]}
+ ]}
+];
+
+/* ===== PIÈGES (QCM) ===== */
+const TRAPS=[
+ // tenses
+ {k:'tense',q:"Décor fixe : « The scene ____ near a forest. »",o:[["takes place",1,"Ce qui est fixe (décor, paysage) : présent simple."],["is taking place",0,"be + V-ing sert aux actions en cours des personnages, pas au décor."],["take place",0,"3e personne du singulier : takes."]]},
+ {k:'tense',q:"Couleurs : « The trees ____ yellow and orange. »",o:[["are",1,"Ce qui est fixe : présent simple."],["are being",0,"be est ici un verbe d'état : pas de forme en -ing."],["is",0,"Sujet pluriel (the trees) : are."]]},
+ {k:'tense',q:"Action en cours : « In the foreground, two children ____ a ball. »",o:[["are kicking",1,"Action en cours réalisée par les personnages : be + V-ing."],["are kick",0,"be + V-ing : il faut le -ing."],["kicking",0,"Il manque l'auxiliaire be : are kicking."]]},
+ {k:'tense',q:"Action en cours : « On the right, an old man ____ on a bench. »",o:[["is sitting",1,"Ce que fait le personnage : be + V-ing."],["is sit",0,"be + V-ing : sitting (avec deux t)."],["sitting",0,"Il manque l'auxiliaire be : is sitting."]]},
+ {k:'tense',q:"Verbe d'état : « The woman ____ worried. »",o:[["seems",1,"seem est un verbe d'état (apparence) : présent simple."],["is seeming",0,"Verbe d'état : jamais be + V-ing."],["seem",0,"3e personne du singulier : seems."]]},
+ {k:'tense',q:"Verbe d'état : « The cartoonist ____ that walls never solve anything. »",o:[["believes",1,"believe est un verbe d'état (pensée) : présent simple."],["is believing",0,"Verbe d'état : jamais be + V-ing."],["believe",0,"3e personne du singulier : believes."]]},
+ {k:'tense',q:"Verbe d'état : « The poster ____ a young man on a bike. »",o:[["shows",1,"Ce que montre l'image : présent simple."],["is show",0,"Forme impossible : be + base verbale."],["showing",0,"Il manque un verbe conjugué : shows."]]},
+ // prepositions (cards)
+ {k:'prep',q:"____ the picture, we can see a forest.",o:[["In",1,"Sur l'image = IN the picture. Piège n° 1 !"],["On",0,"« Sur l'image » : en anglais, on est DANS l'image (in)."],["At",0,"at sert pour un point précis (at the top)."]]},
+ {k:'prep',q:"It was published ____ a newspaper.",o:[["in",1,"in a newspaper, in a magazine."],["on",0,"on sert pour un site web ou les réseaux sociaux."],["at",0,"On dit in a newspaper."]]},
+ {k:'prep',q:"It was published ____ a website.",o:[["on",1,"on a website, on social media, on TV."],["in",0,"in sert pour un journal ou un magazine."],["at",0,"On dit on a website."]]},
+ {k:'prep',q:"The campaign went viral ____ social media.",o:[["on",1,"on social media."],["in",0,"On dit on social media."],["at",0,"On dit on social media."]]},
+ {k:'prep',q:"____ the foreground, there is a boat.",o:[["In",1,"in the foreground, in the background."],["On",0,"On dit IN the foreground."],["At",0,"On dit IN the foreground."]]},
+ {k:'prep',q:"____ the left, a man is waving.",o:[["On",1,"on the left, on the right."],["In",0,"On dit ON the left."],["At",0,"On dit ON the left."]]},
+ {k:'prep',q:"____ the top of the poster, there is a slogan.",o:[["At",1,"at the top, at the bottom."],["On",0,"On dit AT the top."],["In",0,"On dit AT the top."]]},
+ {k:'prep',q:"The cartoon was published ____ 2006.",o:[["in",1,"in + année, in + mois."],["on",0,"on sert pour une date précise (on 4 July)."],["at",0,"at sert pour une heure (at 6 p.m.)."]]},
+ {k:'prep',q:"The Declaration of Independence was signed ____ 4 July 1776.",o:[["on",1,"on + date précise (jour)."],["in",0,"in sert pour un mois ou une année seuls."],["at",0,"at sert pour une heure."]]},
+ {k:'prep',q:"The poster was published ____ November.",o:[["in",1,"in + mois (sans jour)."],["on",0,"on seulement avec un jour précis : on 25 November."],["at",0,"at sert pour une heure."]]},
+ {k:'prep',q:"The painting is displayed ____ a museum.",o:[["in",1,"in a museum."],["at",0,"On dit in a museum (à l'intérieur)."],["on",0,"On dit in a museum."]]},
+ {k:'prep',q:"The ad was shown ____ TV.",o:[["on",1,"on TV, on the radio."],["in",0,"On dit on TV."],["at",0,"On dit on TV."]]},
+ // false friends & co
+ {k:'ff',q:"« Ce document est efficace. »",o:[["This document is effective.",1,"effective = efficace, qui produit l'effet voulu."],["This document is efficient.",0,"Faux ami : efficient = qui a un bon rendement (an efficient engine)."],["This document is efficacious.",0,"Le mot existe mais il est rare et médical : effective."]]},
+ {k:'ff',q:"« C'est un sujet d'actualité. »",o:[["It is a topical issue.",1,"topical = d'actualité."],["It is a typical issue.",0,"Faux ami : typical = typique."],["It is an actual issue.",0,"Faux ami : actual = réel, véritable."]]},
+ {k:'ff',q:"« Le document traite de l'immigration. »",o:[["The document deals with immigration.",1,"deals with = traite de (ou is about)."],["The document talks about immigration.",0,"Un document ne parle pas : à l'écrit, préfère deals with."],["The document treats of immigration.",0,"Calque du français."]]},
+ {k:'ff',q:"« un panneau sur lequel on peut lire “No Entry” »",o:[["a sign which reads “No Entry”",1,"read = porter l'inscription."],["a sign on which is written “No Entry”",0,"Calque du français, très peu idiomatique."],["a sign which writes “No Entry”",0,"Un panneau n'écrit pas : il reads."]]},
+ {k:'ff',q:"« la légende sous la photo »",o:[["the caption under the photo",1,"a caption = une légende (sous une image)."],["the legend under the photo",0,"Faux ami : a legend = un mythe, une légende (personnage)."],["the subtitle under the photo",0,"a subtitle = un sous-titre (film)."]]},
+ {k:'ff',q:"« Le spectateur peut ressentir de la colère. »",o:[["The viewer may feel anger.",1,"ressentir = feel."],["The viewer may resent anger.",0,"Faux ami : resent = en vouloir à, ne pas supporter."],["The viewer may to feel anger.",0,"Après may : pas de to."]]},
+ {k:'ff',q:"« La scène est paisible, mais le ton du dessin est ironique. »",o:[["…but the tone of the cartoon is ironic.",1,"Le ton = l'attitude de l'auteur : tone."],["…but the atmosphere of the cartoon is ironic.",0,"atmosphere = l'ambiance de la scène (peaceful, tense…), pas l'ironie de l'auteur."],["…but the ton of the cartoon is ironic.",0,"a ton = une tonne !"]]}
+];
+
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const md=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const plain=t=>String(t).replace(/\*\*/g,'');
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const ALL=[];SECTIONS.forEach(s=>s.items.forEach(it=>{it.sec=s;ALL.push(it);}));
+
+/* ---------- speech ---------- */
+let voice=null, ttsOK=('speechSynthesis' in window);
+function pickVoice(){ if(!ttsOK) return; const v=speechSynthesis.getVoices(); voice=v.find(x=>/en[-_]GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null; updStatus(v.length);}
+function updStatus(n){const t=!ttsOK?"🔇 Cet appareil ne sait pas lire à voix haute.":voice?"🔊 Voix anglaise : "+voice.name:(n?"🔇 Aucune voix anglaise trouvée sur cet appareil.":"🔊 Lecture à voix haute disponible.");
+  document.querySelectorAll('.ttsStatus').forEach(e=>e.textContent=t); document.querySelectorAll('.autoRow').forEach(e=>e.classList.toggle('hidden',!ttsOK));}
+function speakable(t){return plain(t).replace(/\+ ?V-ing/g,' ').replace(/\(.*?\)/g,' ').replace(/…|\.\.\./g,' ').replace(/[\u2190-\u21FF]/g,' ').replace(/\s+/g,' ').trim();}
+function say(t){
+  if(!ttsOK){$('m-sound').classList.remove('hidden');return;}
+  const vs=speechSynthesis.getVoices();
+  if(!voice && vs.length){$('m-sound').classList.remove('hidden');return;}
+  speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(speakable(t)); u.lang='en-GB'; if(voice)u.voice=voice; u.rate=0.9; speechSynthesis.speak(u);
+}
+document.addEventListener('click',e=>{const s=e.target.closest('.say'); if(s){e.preventDefault();e.stopPropagation();say(s.dataset.t);}});
+let autoRead=true; try{autoRead=localStorage.getItem('dc2m_autoread')!=='off';}catch(e){}
+function drawAuto(){document.querySelectorAll('.autoBtn').forEach(b=>b.textContent=autoRead?"🔊 Lecture auto : activée":"🔇 Lecture auto : coupée");}
+document.addEventListener('click',e=>{if(e.target.closest('.autoBtn')){autoRead=!autoRead;if(!autoRead&&ttsOK)speechSynthesis.cancel();try{localStorage.setItem('dc2m_autoread',autoRead?'on':'off');}catch(x){}drawAuto();}});
+const sayBtn=t=>`<button class="say" data-t="${esc(t)}" aria-label="Écouter">🔊</button>`;
+
+/* ---------- checking ---------- */
+const isArt=w=>/^(a|an|the)$/.test(w);
+function canon(s){s=plain(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘`]/g,"'");
+  s=s.replace(/\bit's\b/g,'it is').replace(/\bisn't\b/g,'is not').replace(/\bthey're\b/g,'they are');
+  s=s.replace(/…|\.\.\./g,' ').replace(/[.,!?;:"“”()\/]/g,' ').replace(/-/g,' ').replace(/\+/g,' + ');
+  s=s.replace(/\s+/g,' ').trim().replace(/^to /,''); return s;}
+function check(item,input){
+  const raw=input.trim(); if(!raw)return false;
+  const A=canon(raw);
+  if(item.re && item.re.test(A.replace(/\s*\+\s*/g,' + ').replace(/ \+ v ing/,' + v ing'))) return true;
+  if(item.re && item.re.test(A)) return true;
+  for(const acc of [item.en].concat(item.acc||[])){const E=canon(acc);
+    if(A===E) return true;
+    const ew=E.split(' '),aw=A.split(' ');
+    if(isArt(ew[0])&&ew.slice(1).join(' ')===A) return true;
+    if(isArt(aw[0])&&isArt(ew[0])&&aw.slice(1).join(' ')===ew.slice(1).join(' ')) return true;
+  }
+  return false;}
+
+/* ---------- build tabs ---------- */
+const TABS=[{id:'howto',label:"Mode d'emploi",bg:'#fff',fg:'#2E6F9E'}].concat(SECTIONS.map(s=>({id:s.id,label:s.num+'. '+s.title,bg:s.bg,fg:s.fg})),[{id:'traps',label:'⚠️ Pièges',bg:'#EAECEE',fg:'#566573'},{id:'final',label:'🎯 Test final',bg:'#16324F',fg:'#fff',dark:1}]);
+$('tabs').innerHTML=TABS.map((t,i)=>`<button data-tab="${t.id}" class="${i?'':'on'}" style="--bg:${t.bg};--fg:${t.fg}" ${t.dark?'data-dark="1"':''}>${esc(t.label)}</button>`).join('');
+function showTab(id){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===id));
+  TABS.forEach(t=>$(t.id).classList.toggle('hidden',t.id!==id)); if(id==='traps'&&!tqOrder.length)tqStart(); window.scrollTo({top:0});}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+
+/* ---------- sections ---------- */
+const OPENING=`<div class="box-info"><b>✍️ My opening sentence</b><br>This document is a <b>(black and white / colour) (cartoon / poster / photograph / painting)</b> by (author), <b>published in</b> (a newspaper) / <b>on</b> (a website, social media) / <b>displayed in</b> (a museum) <b>on</b> (date) / <b>in</b> (year). <b>It is part of</b> an awareness campaign launched by (organisation).<br><i>Ex. : This document is a colour cartoon by Jeff Parker, <b>published in</b> the American newspaper Florida Today <b>in</b> 2006.</i></div>`;
+const TENSE=`<div class="box-distinguish"><b class="t">⚠ À distinguer : présent simple ou be + V-ing ?</b><br>Décor fixe → présent simple : <i>The trees <b>are</b> yellow.</i> · Action en cours → be + V-ing : <i>A man <b>is talking</b>.</i> · Verbes d'état → présent simple : <i>They <b>seem</b> worried.</i> L'onglet ⚠️ Pièges t'entraîne là-dessus.</div>`;
+const ATM=`<div class="box-distinguish"><b class="t">⚠ À distinguer : atmosphere ou tone ?</b><br><b>atmosphere</b> = l'ambiance de la scène (peaceful, tense…) ; <b>tone</b> = le ton de l'auteur (ironic, serious…). Une scène peut être paisible et le ton ironique !</div>`;
+const EFF=`<div class="box-distinguish"><b class="t">⚠ À distinguer : effective ou efficient ?</b><br>Un document qui fait réagir son public est <b>effective</b>. <b>Efficient</b> = qui a un bon rendement (<i>an efficient engine</i>).</div>`;
+const EXTRA={s0:OPENING,s1:TENSE,s2:ATM,s5:EFF};
+const MINI=12;
+$('secs').innerHTML=SECTIONS.map(s=>{
+  const groups=[];s.items.forEach(it=>{const g=it.g||'';let G=groups.find(x=>x.g===g);if(!G){G={g,items:[]};groups.push(G);}G.items.push(it);});
+  const table=groups.map(G=>(G.g?`<h3>${esc(G.g)}</h3>`:'')+`<div class="tablewrap"><table><tr><th>Français</th><th>English</th></tr>${G.items.map(it=>`<tr><td>${esc(it.fr)}</td><td>${md(it.en)}${(it.acc||[]).length?` <span class="why">(ou ${esc(it.acc.join(' / '))})</span>`:''} ${sayBtn(it.en)}</td></tr>`).join('')}</table></div>`).join('');
+  const n=Math.min(MINI,s.items.length);
+  return `<section id="${s.id}" class="hidden" data-sec="${s.id}">
+  <div class="card band" style="--bg:${s.bg};--fg:${s.fg}"><h2>${s.num}. ${esc(s.title)}</h2><p style="margin:0">${esc(s.fr)} · ${s.items.length} expressions</p>
+   <p class="status"><span class="ttsStatus"></span> · <a href="#" data-help="sound">Je n'entends rien ?</a></p>
+   <div class="steps"><button data-st="d" class="on">1. Découvrir</button><button data-st="m">2. Mémoriser</button><button data-st="t">3. Mini-test</button></div></div>
+  <div class="card st-d"><h2>1. Discover</h2><p>Lis les expressions. Clique sur 🔊 pour écouter. Rien à écrire.</p>${table}${EXTRA[s.id]||''}<div class="row"><button class="primary" data-go="m">Étape suivante : mémoriser →</button></div></div>
+  <div class="card st-m hidden"><h2>2. Memorise</h2>
+   <div class="row autoRow"><button class="autoBtn"></button></div>
+   <p>Le français est au recto : dis l'anglais dans ta tête, puis touche la carte pour vérifier.</p>
+   <div class="row"><button class="primary memoGo">Commencer les cartes</button></div>
+   <div class="memoArea hidden"><div class="status memoCount"></div><div class="progress"><div class="bar memoBar"></div></div>
+    <div class="flash" style="border-color:${s.fg}"></div>
+    <div class="row memoBtns"><button class="primary knew">✓ Je savais</button><button class="again">↻ À revoir</button></div></div>
+   <div class="memoDone hidden"><p class="ok">Bravo, paquet terminé !</p><button class="primary" data-go="t">Étape suivante : mini-test →</button></div></div>
+  <div class="card st-t hidden"><h2>3. Mini-test</h2><p>Écris l'expression anglaise. ${n} expressions tirées au hasard.</p>
+   <div class="mt"></div><div class="row"><button class="primary mtCheck">Corriger</button><button class="mtNew">Nouveau tirage</button></div>
+   <div class="mtRes hidden"><div class="score mtScore"></div><p class="mtMsg"></p></div></div>
+ </section>`;}).join('');
+
+SECTIONS.forEach(s=>{
+  const root=document.querySelector(`[data-sec="${s.id}"]`), q=c=>root.querySelector(c);
+  function step(x){root.querySelectorAll('[data-st]').forEach(b=>b.classList.toggle('on',b.dataset.st===x));['d','m','t'].forEach(k=>q('.st-'+k).classList.toggle('hidden',k!==x));if(x==='t'&&!q('.mt').innerHTML)mtNew();window.scrollTo({top:0});}
+  root.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>step(b.dataset.st));
+  root.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>step(b.dataset.go));
+  // cards
+  let deck=[],total=0,known=0,flipped=false;
+  function show(){flipped=false;q('.memoCount').textContent=`${known} / ${total} expressions sues · ${deck.length} restantes`;q('.memoBar').style.width=(known/total*100)+'%';
+    if(!deck.length){q('.memoArea').classList.add('hidden');q('.memoDone').classList.remove('hidden');return;}
+    q('.flash').innerHTML=`${esc(deck[0].fr)}<small>Touche la carte pour la retourner</small>`;q('.memoBtns').classList.add('hidden');}
+  q('.memoGo').onclick=()=>{deck=shuffle(s.items);total=deck.length;known=0;q('.memoArea').classList.remove('hidden');q('.memoDone').classList.add('hidden');show();};
+  q('.flash').onclick=()=>{if(!deck.length||flipped)return;flipped=true;const c=deck[0];q('.flash').innerHTML=`<span>${md(c.en)} ${sayBtn(c.en)}</span><small>${esc(c.fr)}</small>`;q('.memoBtns').classList.remove('hidden');if(autoRead&&ttsOK&&voice)say(c.en);};
+  q('.knew').onclick=()=>{known++;deck.shift();show();};
+  q('.again').onclick=()=>{deck.push(deck.shift());show();};
+  // mini-test
+  let mt=[],rep=false;
+  function mtNew(){mt=shuffle(s.items).slice(0,Math.min(MINI,s.items.length));rep=false;q('.mtRes').classList.add('hidden');q('.mtCheck').disabled=false;
+    q('.mt').innerHTML=mt.map((it,i)=>`<div style="margin:10px 0"><label><b>${i+1}.</b> ${esc(it.fr)}</label><input class="t" data-i="${i}" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="f"></div></div>`).join('');}
+  q('.mtNew').onclick=()=>{mtNew();};
+  q('.mtCheck').onclick=()=>{let sc=0;q('.mt').querySelectorAll('input').forEach(inp=>{const it=mt[+inp.dataset.i],ok=check(it,inp.value);if(ok)sc++;
+      inp.nextElementSibling.innerHTML=ok?`<div class="fb good"><span class="ok">✓</span> ${md(it.en)}</div>`:`<div class="fb bad"><span class="ko">✗</span> Réponse : ${md(it.en)}${(it.acc||[]).length?' (ou '+esc(it.acc.join(' / '))+')':''} ${sayBtn(it.en)}</div>`;});
+    q('.mtRes').classList.remove('hidden');if(!rep){rep=true;AWADash.report(s.id,sc,mt.length);}q('.mtScore').textContent=sc+' / '+mt.length;
+    q('.mtMsg').textContent=sc===mt.length?'Parfait ! Fais un nouveau tirage pour viser la médaille suivante.':sc>=mt.length*0.8?'Très bien. Revois les expressions marquées ✗, puis refais un tirage.':'Repasse les cartes, puis refais un tirage.';q('.mtCheck').disabled=true;};
+});
+
+/* ---------- PIÈGES ---------- */
+let tqOrder=[],ti=0,ts=0,tAns=false;const TN=15;
+function tqStart(){tqOrder=shuffle(TRAPS).slice(0,TN);ti=0;ts=0;$('tqEnd').classList.add('hidden');$('tq').classList.remove('hidden');tRender();}
+function tRender(){const it=tqOrder[ti];tAns=false;$('tqCount').textContent=`Question ${ti+1} / ${TN} · score : ${ts}`;$('tqBar').style.width=(ti/TN*100)+'%';
+  const opts=shuffle(it.o.map((x,j)=>j)), cards=it.k==='prep';
+  $('tq').innerHTML=`<p><b>${esc(it.q)}</b></p><div class="${cards?'cards3':''}">`+opts.map(j=>`<button class="opt${cards?' bigcard':''}" data-j="${j}">${esc(it.o[j][0])}</button>`).join('')+`</div><div id="tfb"></div>`;
+  $('tq').querySelectorAll('.opt').forEach(b=>b.onclick=()=>tPick(+b.dataset.j));$('tqNext').classList.add('hidden');}
+function tPick(j){if(tAns)return;tAns=true;const it=tqOrder[ti],good=it.o[j][1]===1,c=it.o.findIndex(x=>x[1]===1);
+  $('tq').querySelectorAll('.opt').forEach(b=>{b.disabled=true;const k=+b.dataset.j;if(k===c)b.classList.add('right');if(k===j&&!good)b.classList.add('wrong');});
+  if(good)ts++;
+  const others=it.o.map((x,k)=>k).filter(k=>k!==j&&k!==c).map(k=>`<br><span class="ko">✗</span> <i>${esc(it.o[k][0])}</i> : ${esc(it.o[k][2])}`).join('');
+  $('tfb').innerHTML=`<div class="fb ${good?'good':'bad'}">${good?'<span class="ok">✓ Correct.</span> ':'<span class="ko">✗ C\'est le piège !</span> '}${esc(it.o[j][2])}${good?'':`<br><span class="ok">✓</span> <b>${esc(it.o[c][0])}</b> : ${esc(it.o[c][2])}`}${others}</div>`;
+  $('tqNext').textContent=ti<TN-1?'Next →':'Voir mon score';$('tqNext').classList.remove('hidden');$('tqCount').textContent=`Question ${ti+1} / ${TN} · score : ${ts}`;}
+$('tqNext').onclick=()=>{ti++;if(ti<TN)tRender();else{$('tq').classList.add('hidden');$('tqNext').classList.add('hidden');$('tqEnd').classList.remove('hidden');$('tqBar').style.width='100%';AWADash.report('traps',ts,TN);$('tqScore').textContent=ts+' / '+TN;$('tqMsg').textContent=ts===TN?'Aucun piège ne t\'a eu ! Nouveau tirage pour la médaille suivante.':ts>=12?'Très bien. Relis les explications, puis refais un tirage.':'Relis les rappels en haut de l\'onglet, puis refais un tirage.';}};
+$('tqRestart').onclick=tqStart;
+
+/* ---------- TEST FINAL ---------- */
+function fGo(x){document.querySelectorAll('#fsteps button').forEach(b=>b.classList.toggle('on',b.dataset.fstep===x));['choice','qcm','blank'].forEach(k=>$('f-'+k).classList.toggle('hidden',k!==x));
+  if(x==='qcm')vqStart(); if(x==='blank'&&!$('bt').innerHTML)btNew(); window.scrollTo({top:0});}
+document.querySelectorAll('#fsteps button').forEach(b=>b.onclick=()=>fGo(b.dataset.fstep));
+document.addEventListener('click',e=>{const g=e.target.closest('[data-fgo]');if(g)fGo(g.dataset.fgo);});
+let vq=[],vi=0,vs=0,vAns=false;const VN=15;
+function vqStart(){vq=shuffle(ALL).slice(0,VN);vi=0;vs=0;$('vqEnd').classList.add('hidden');$('vq').classList.remove('hidden');vRender();}
+function vRender(){const it=vq[vi];vAns=false;$('vqCount').textContent=`Expression ${vi+1} / ${VN} · score : ${vs}`;$('vqBar').style.width=(vi/VN*100)+'%';
+  const opts=shuffle([[plain(it.en),1,'']].concat(it.t.map(x=>[x[0],0,x[1]])));
+  $('vq').innerHTML=`<p><b>${esc(it.fr)}</b></p>`+opts.map((o,j)=>`<button class="opt" data-j="${j}">${esc(o[0])}</button>`).join('')+`<div id="vfb"></div>`;
+  $('vq').querySelectorAll('.opt').forEach(b=>b.onclick=()=>vPick(b,opts));$('vqNext').classList.add('hidden');}
+function vPick(b,opts){if(vAns)return;vAns=true;const it=vq[vi],o=opts[+b.dataset.j],good=o[1]===1;
+  $('vq').querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(opts[+x.dataset.j][1]===1)x.classList.add('right');});
+  if(good)vs++;else b.classList.add('wrong');
+  const traps=it.t.map(x=>`<br><span class="ko">✗</span> <i>${esc(x[0])}</i> : ${esc(x[1])}`).join('');
+  $('vfb').innerHTML=`<div class="fb ${good?'good':'bad'}">${good?'<span class="ok">✓ Correct.</span>':'<span class="ko">✗ C\'est le piège !</span>'} Réponse : ${md(it.en)} ${sayBtn(it.en)}${traps}</div>`;
+  $('vqNext').textContent=vi<VN-1?'Next →':'Voir mon score';$('vqNext').classList.remove('hidden');$('vqCount').textContent=`Expression ${vi+1} / ${VN} · score : ${vs}`;}
+$('vqNext').onclick=()=>{vi++;if(vi<VN)vRender();else{$('vq').classList.add('hidden');$('vqNext').classList.add('hidden');$('vqEnd').classList.remove('hidden');$('vqBar').style.width='100%';AWADash.report('qcm',vs,VN);$('vqScore').textContent=vs+' / '+VN;$('vqMsg').textContent=vs>=13?'Très bien ! Tu es prêt(e) pour le test blanc.':vs>=9?'Pas mal. Repasse les cartes des onglets, ou tente le test blanc.':'Retourne aux cartes avant le test blanc.';}};
+$('vqRestart').onclick=vqStart;
+let bt=[],btRep=false;
+function btNew(){bt=shuffle(ALL).slice(0,20);btRep=false;$('btRes').classList.add('hidden');$('btCheck').disabled=false;
+  $('bt').innerHTML=bt.map((it,i)=>`<div style="margin:10px 0"><label for="bt${i}"><b>${i+1}.</b> ${esc(it.fr)} <span class="secTag" style="background:${it.sec.bg};color:${it.sec.fg}">${it.sec.num}</span></label><input class="t" id="bt${i}" autocomplete="off" autocapitalize="off" spellcheck="false"><div id="btf${i}"></div></div>`).join('');}
+$('btNew').onclick=()=>{btNew();window.scrollTo({top:$('f-blank').offsetTop-60});};
+$('btCheck').onclick=()=>{let sc=0;bt.forEach((it,i)=>{const ok=check(it,$('bt'+i).value);if(ok)sc++;
+  $('btf'+i).innerHTML=ok?`<div class="fb good"><span class="ok">✓</span> ${md(it.en)}</div>`:`<div class="fb bad"><span class="ko">✗</span> Réponse : ${md(it.en)}${(it.acc||[]).length?' (ou '+esc(it.acc.join(' / '))+')':''} ${sayBtn(it.en)}</div>`;});
+  $('btRes').classList.remove('hidden');if(!btRep){btRep=true;AWADash.report('test',sc,20);}$('btScore').textContent=sc+' / 20';$('btMsg').textContent=sc>=17?'Excellent ! Tu es prêt(e) pour la rentrée.':sc>=12?'Bien. Le petit numéro coloré indique l\'onglet à revoir pour chaque ✗.':'Reprends les onglets dont le numéro revient souvent dans tes ✗, puis refais un tirage.';$('btCheck').disabled=true;};
+
+/* ---------- modals ---------- */
+document.addEventListener('click',e=>{
+  const h=e.target.closest('[data-help]'); if(h){e.preventDefault();$(h.dataset.help==='open'?'m-open':'m-sound').classList.remove('hidden');}
+  if(e.target.closest('[data-close]')||e.target.classList.contains('modal-bg')) document.querySelectorAll('.modal-bg').forEach(m=>m.classList.add('hidden'));
+});
+if(ttsOK){pickVoice(); speechSynthesis.onvoiceschanged=pickVoice;} else updStatus(0);
+drawAuto();
+
+</script>
+<!-- awa-share v1 -->
+<style>
+#awa-share-btn{position:fixed;right:12px;bottom:12px;z-index:9999;background:#2E6F9E;color:#fff;border:0;border-radius:999px;padding:9px 14px;font:600 14px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer}
+#awa-share-btn:active{background:#16324F}
+#awa-share-toast{position:fixed;left:50%;bottom:62px;transform:translateX(-50%);z-index:9999;background:#2E7D4F;color:#fff;padding:8px 14px;border-radius:8px;font:14px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;display:none;max-width:90%;text-align:center;word-break:break-all}
+body{padding-bottom:64px}
+@media print{#awa-share-btn,#awa-share-toast{display:none!important}}
+</style>
+<button id="awa-share-btn" type="button">🔗 Partager</button>
+<div id="awa-share-toast"></div>
+<script>
+(function(){
+  var URL_ONLINE="https://myteacherismagic.github.io/awa/tg/dc2-methodo-image.html";
+  var btn=document.getElementById('awa-share-btn'),toast=document.getElementById('awa-share-toast');
+  function say(m){toast.textContent=m;toast.style.display='block';clearTimeout(say.t);say.t=setTimeout(function(){toast.style.display='none'},3000)}
+  function fallback(){
+    var t=document.createElement('textarea');t.value=URL_ONLINE;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';
+    document.body.appendChild(t);t.select();
+    var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+    document.body.removeChild(t);
+    say(ok?'✓ Lien copié : colle-le où tu veux':URL_ONLINE);
+  }
+  function copy(){
+    if(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext){
+      navigator.clipboard.writeText(URL_ONLINE).then(function(){say('✓ Lien copié : colle-le où tu veux')},fallback);
+    } else fallback();
+  }
+  btn.addEventListener('click',function(){
+    if(navigator.share){navigator.share({title:document.title,url:URL_ONLINE}).catch(function(e){if(e&&e.name!=='AbortError')copy();});}
+    else copy();
+  });
+})();
+</script>
+<script>
+AWADash.init({id:'dc2methodo',exercises:[{k:'s0',name:'0. Identify – mini-test'},{k:'s1',name:'1. Description – mini-test'},{k:'s2',name:'2. Colours & tone – mini-test'},{k:'s3',name:'3. Interpretation – mini-test'},{k:'s4',name:'4. Toolbox – mini-test'},{k:'s5',name:'5. For the exam – mini-test'},{k:'traps',name:'⚠️ Pièges'},{k:'qcm',name:'🎯 QCM (facultatif)'},{k:'test',name:'🎯 Test blanc'}]});
+</script>
+</body>
+</html>
